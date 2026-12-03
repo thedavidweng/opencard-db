@@ -82,4 +82,4 @@ PR 表单。
 - **`last_verified` 填你核对官方页面的日期**（`YYYY-MM-DD`），用于标记数据新鲜度，
   不能填未来日期。
 
-更多领域词汇见 [CONTEXT.md](../CONTEXT.md) 与 [docs/contributing.md](contributing.md)。
+更多领域词汇见 [GLOSSARY.md](../GLOSSARY.md) 与 [docs/contributing.md](contributing.md)。

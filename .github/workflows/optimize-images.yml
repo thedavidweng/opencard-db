@@ -66,7 +66,7 @@ jobs:
         with:
           ref: ${{ github.head_ref }}
           repository: ${{ github.event.pull_request.head.repo.full_name }}
-          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: false
           # fetch-depth: 0 lets the verification chain `git show <base.sha>:<path>`
           # the pre-PR WebP + card JSON (archive-on-replace, old-art provenance).
           # Same-repo PRs share history so base.sha resolves; fork checkouts lack
@@ -117,7 +117,10 @@ jobs:
         if: >-
           steps.changes.outputs.dirty == 'true' &&
           github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          gh auth setup-git
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # images/ = new WebP + archived old art; data/ = converted_sha256,

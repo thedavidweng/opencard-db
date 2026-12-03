@@ -11,7 +11,7 @@
 | UnionPay | `diamond`, `platinum`, `gold`, `standard`, `none` |
 | Amex / Discover | usually `none` (product names like Gold/Cobalt go in `name`) |
 
-Issuer and Network are independent. See ADR-0005 and `CONTEXT.md`.
+Issuer and Network are independent. See ADR-0005 and `GLOSSARY.md`.
 
 ## Benefit categories
 
