@@ -20,16 +20,16 @@
   },
   "apr": {
     "purchase": {
-      "min": 19.49,
-      "max": 29.49,
+      "min": 19.74,
+      "max": 29.74,
       "type": "variable"
     },
     "cash_advance": {
-      "min": 29.74,
-      "max": 29.74,
-      "type": null
+      "min": 29.99,
+      "max": 29.99,
+      "type": "variable"
     },
-    "notes": "APR for purchases: 19.49% to 29.49% variable based on creditworthiness. 0% introductory APR on balance transfers for first 12 billing cycles within 45 days of account opening, then 19.49% to 29.49%. APR for cash advances: 29.74%. APRs vary with the market based on the Prime Rate. Minimum monthly interest charge $1.00. Balance transfer fee: 5% (min. $5). Cash advance fee: 5% (min. $10)."
+    "notes": "APR for purchases: 19.74% to 29.74% variable based on creditworthiness. 0% introductory APR on balance transfers for first 12 billing cycles within 45 days of account opening, then 19.74% to 29.74%. APR for cash advances: 29.99%. APRs vary with the market based on the Prime Rate. Minimum monthly interest charge $1.00. Balance transfer fee: 5% (min. $5). Cash advance fee: 5% (min. $10). Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.74%–29.74%; cash advance APR 29.99%. Pricing only unless the card notes identify other rechecked fields."
   },
   "fx_fee": {
     "percent": 0.0,
@@ -63,13 +63,13 @@
     "rate_type": "points_multiplier"
   },
   "signup_bonus": {
-    "amount": 100000.0,
+    "amount": 80000,
     "unit": "points",
-    "spend_required": 5000.0,
+    "spend_required": 5000,
     "spend_currency": "USD",
     "months": 3,
-    "description": "Earn 100,000 bonus points after spending $5,000 on purchases and paying the annual fee in full, both within the first 90 days.",
-    "as_of": "2026-07-24"
+    "description": "Published Barclays offer: 80,000 TrueBlue points after USD 5,000 in purchases and payment of the annual fee in full, both within the first 90 days.",
+    "as_of": "2026-12-04"
   },
   "benefits": [
     {
@@ -220,6 +220,6 @@
   "sources": [
     "https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/"
   ],
-  "notes": "Name corrected from 'See if you pre' to 'JetBlue Premier Card' based on page H1 heading. network_tier corrected from 'world' to 'world_elite' based on footnote 5: 'JetBlue Premier World Elite Mastercard'. Annual fee waiver_conditions updated to note $150 per authorized user. All rates/fees/benefits verified from fetched page.",
+  "notes": "Name corrected from 'See if you pre' to 'JetBlue Premier Card' based on page H1 heading. network_tier corrected from 'world' to 'world_elite' based on footnote 5: 'JetBlue Premier World Elite Mastercard'. Annual fee waiver_conditions updated to note $150 per authorized user. All rates/fees/benefits verified from fetched page. The specifically cited Barclays JetBlue Premier public offer was rechecked on 2026-12-04; other offers and fields were not reverified.",
   "segment": "personal"
 }
