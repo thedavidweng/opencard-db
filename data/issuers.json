@@ -42,6 +42,15 @@
       ]
     },
     {
+      "id": "bank-of-nanjing",
+      "name": "南京银行",
+      "aliases": [],
+      "domains": [
+        "njcb.com.cn",
+        "unionpay.com"
+      ]
+    },
+    {
       "id": "barclays",
       "name": "Barclays",
       "aliases": [

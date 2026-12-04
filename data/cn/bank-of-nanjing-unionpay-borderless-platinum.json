@@ -1,0 +1,74 @@
+{
+  "id": "cn-bank-of-nanjing-unionpay-borderless-platinum",
+  "schema_version": "1.0.0",
+  "name": "南京银行银联无界白金数字信用卡",
+  "localized_names": {
+    "zh-Hans": "南京银行银联无界白金数字信用卡",
+    "en": "Bank of Nanjing UnionPay Borderless Platinum Digital Credit Card"
+  },
+  "country": "cn",
+  "issuer": "南京银行",
+  "issuer_id": "bank-of-nanjing",
+  "network": "unionpay",
+  "network_tier": "platinum",
+  "type": "credit",
+  "segment": "personal",
+  "status": "active",
+  "annual_fee": {
+    "amount": 0,
+    "currency": "CNY",
+    "first_year": 0,
+    "waiver_conditions": "发卡行产品页列为终身免年费。"
+  },
+  "fx_fee": {
+    "percent": null,
+    "notes": null
+  },
+  "credit_required": {
+    "score_band": null,
+    "notes": "主卡申请人须年满18周岁，在南京银行经营区域内长期工作或居住，有稳定合法收入及良好信用记录；以发卡行审批为准。"
+  },
+  "rewards": {
+    "currency": "cashback",
+    "currency_label": "消费返现",
+    "rate_type": "cashback_percent",
+    "structure": "single",
+    "base_rate": {
+      "points_per_dollar": 0.1,
+      "description": "符合奖励规则的消费返现0.1%（1‰），每月最高返现人民币1,000元；该类消费不另计积分。"
+    },
+    "categories": [],
+    "redemption_notes": null
+  },
+  "signup_bonus": null,
+  "benefits": [
+    {
+      "id": "unionpay-platinum",
+      "title": "银联白金卡权益",
+      "category": "other",
+      "source": "network",
+      "description": "发卡行注明适用银联白金级权益；具体范围与可用性以发卡行及银联公布为准。"
+    },
+    {
+      "id": "digital-issuance",
+      "title": "默认核发电子卡",
+      "category": "other",
+      "source": "issuer",
+      "description": "申请时可选择另领实体卡。"
+    }
+  ],
+  "travel_perks": null,
+  "official_url": "https://www.njcb.com.cn/njcb/grjr/_301371/ylkcpjs/ylwjbjszxyk/index.html",
+  "image": {
+    "url": null,
+    "attribution": "© 南京银行",
+    "local_path": null
+  },
+  "bin_hints": [],
+  "last_verified": "2026-12-04",
+  "sources": [
+    "https://www.njcb.com.cn/njcb/grjr/_301371/ylkcpjs/ylwjbjszxyk/index.html",
+    "https://www.unionpay.com/upowhtml/cn/templates/newInfo-nosub/a5817a4b821640e5a850c5b9da5687c7/20200831161901.html"
+  ],
+  "notes": "可通过发卡行信用卡客服电话咨询申请。银联公告仅用于说明无界卡项目，不用于证明南京银行的费用、奖励或开卡条款。"
+}
