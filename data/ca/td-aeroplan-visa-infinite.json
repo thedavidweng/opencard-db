@@ -16,20 +16,25 @@
   "annual_fee": {
     "amount": 139,
     "currency": "CAD",
-    "first_year": 139,
-    "waiver_conditions": null
+    "first_year": 0,
+    "waiver_conditions": "Public offer effective Sept. 1, 2026: first-year primary fee rebate requires activation and first eligible purchase within three months and is subject to offer eligibility."
   },
   "apr": {
     "purchase": {
       "min": 21.99,
       "max": 21.99,
-      "type": "variable"
+      "type": null
     },
-    "notes": "Purchase interest rate 21.99%; cash advance rate 22.99% per TD product page."
+    "cash_advance": {
+      "min": 22.99,
+      "max": 22.99,
+      "type": null
+    },
+    "notes": "Regular rates in the TD Canadian Aeroplan comparison table."
   },
   "fx_fee": {
     "percent": 2.5,
-    "notes": "Foreign currency conversion fee typically applies; confirm current TD terms."
+    "notes": "The issuer’s card-specific information box documents a 2.5% conversion fee; this is separate from the newer product page’s reward and welcome terms."
   },
   "credit_required": {
     "score_band": "good_to_excellent",
@@ -45,27 +50,35 @@
     },
     "categories": [
       {
-        "label": "Air Canada and eligible Aeroplan partners (elevated earn)",
+        "label": "Eligible gas, EV charging, grocery and direct Air Canada purchases, including Air Canada Vacations (one combined annual spend cap)",
         "points_per_dollar": 1.5,
-        "cap": null
+        "cap": {
+          "amount": 80000,
+          "currency": "CAD",
+          "period": "year"
+        }
       },
       {
-        "label": "Grocery and gas (elevated earn per TD grid)",
+        "label": "Participating Hyatt properties (separate annual cap; offer through July 15, 2029)",
         "points_per_dollar": 1.5,
-        "cap": null
+        "cap": {
+          "amount": 80000,
+          "currency": "CAD",
+          "period": "year"
+        }
       }
     ],
-    "redemption_notes": "Redeem via Aeroplan for flights, hotels, and partners.",
+    "redemption_notes": "The standard 1 point per CAD resumes on spending above each cap. Hyatt promotional Aeroplan earn replaces base earn and does not stack with the other card bonus category. Separately offered partner points are not card earn.",
     "rate_type": "points_multiplier"
   },
   "signup_bonus": {
-    "amount": null,
+    "amount": 50000,
     "unit": "points",
-    "spend_required": null,
+    "spend_required": 12000,
     "spend_currency": "CAD",
-    "months": null,
-    "description": "Welcome Aeroplan bonus varies by offer; see TD apply page.",
-    "as_of": "2026-07-23"
+    "months": 12,
+    "description": "10,000 points after the first eligible purchase; 15,000 more after CAD 3,000 in 90 days; 25,000 anniversary points after CAD 12,000 in 365 days and an account open and active for 12 months, subject to offer and Aeroplan eligibility.",
+    "as_of": "2026-12-04"
   },
   "benefits": [
     {
@@ -116,11 +129,13 @@
     "local_path": null
   },
   "bin_hints": [],
-  "last_verified": "2026-07-25",
+  "last_verified": "2026-12-04",
   "sources": [
     "https://www.td.com/ca/en/personal-banking/products/credit-cards/aeroplan/aeroplan-visa-infinite-card",
+    "https://www.td.com/ca/en/personal-banking/products/credit-cards/aeroplan",
+    "https://www.td.com/content/dam/tdct/document/pdf/personal-banking/1353-23416-4456-ib-ap-roc-w2-en.pdf",
     "https://www.td.com/ca/en/personal-banking/products/credit-cards"
   ],
-  "notes": "Exact earn grid and annual fee subject to TD updates; co-brand partner is Aeroplan / Air Canada. Official TD Aeroplan Visa Infinite product-page artwork was checked 2026-10-20; the image displays the TD Aeroplan Visa Infinite card. This artwork-only check does not reverify the stored financial terms.",
+  "notes": "Exact earn grid and annual fee subject to TD updates; co-brand partner is Aeroplan / Air Canada. Official TD Aeroplan Visa Infinite product-page artwork was checked 2026-10-20; the image displays the TD Aeroplan Visa Infinite card. This artwork-only check does not reverify the stored financial terms. On December 4, 2026 rechecked published fees, pricing, new earn categories and caps, and the public welcome offer; historical art attribution retained.",
   "segment": "personal"
 }

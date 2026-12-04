@@ -1,31 +1,36 @@
 {
   "id": "ca-scotiabank-passport-visa-infinite",
   "schema_version": "1.0.0",
-  "name": "Scotiabank Passport™ Visa Infinite*",
+  "name": "Scotiabank Passport Visa Infinite + Card",
   "localized_names": {
-    "en": "Scotiabank Passport™ Visa Infinite*",
+    "en": "Scotiabank Passport Visa Infinite + Card",
     "fr": "Visa Infinite* Scotiabank PassportMC"
   },
   "country": "ca",
   "issuer": "Scotiabank",
   "issuer_id": "scotiabank",
   "network": "visa",
-  "network_tier": "infinite",
+  "network_tier": "infinite_plus",
   "type": "credit",
   "status": "active",
   "annual_fee": {
     "amount": 150,
     "currency": "CAD",
     "first_year": 150,
-    "waiver_conditions": null
+    "waiver_conditions": "Eligible Ultimate Package accounts may receive an annual fee rebate; an eligible Preferred Package may receive a CAD 40 rebate. Conditions apply."
   },
   "apr": {
     "purchase": {
       "min": 20.99,
       "max": 20.99,
-      "type": "variable"
+      "type": null
     },
-    "notes": "Purchase interest rate 20.99%; cash advance rate 22.99% per Scotiabank product page."
+    "cash_advance": {
+      "min": 22.99,
+      "max": 22.99,
+      "type": null
+    },
+    "notes": "Regular rates published by Scotiabank; the cash-advance rate also covers balance transfers and cash-like transactions."
   },
   "fx_fee": {
     "percent": 0,
@@ -45,13 +50,28 @@
     },
     "categories": [
       {
-        "label": "Grocery and dining (elevated earn per Scene+ Passport grid)",
+        "label": "Hotel and rental car bookings via Scene+ Travel (1 base point plus 3 extra)",
+        "points_per_dollar": 4,
+        "cap": null
+      },
+      {
+        "label": "Participating Scene+ grocery banners, including Sobeys, Safeway and Foodland",
         "points_per_dollar": 3,
         "cap": null
       },
       {
-        "label": "Entertainment and streaming (elevated earn per Scene+ grid)",
-        "points_per_dollar": 5,
+        "label": "Eligible dining and other eligible groceries",
+        "points_per_dollar": 2,
+        "cap": null
+      },
+      {
+        "label": "Eligible entertainment",
+        "points_per_dollar": 2,
+        "cap": null
+      },
+      {
+        "label": "Eligible transit and rideshare",
+        "points_per_dollar": 2,
         "cap": null
       }
     ],
@@ -59,22 +79,21 @@
     "rate_type": "points_multiplier"
   },
   "signup_bonus": {
-    "amount": null,
+    "amount": 35000,
     "unit": "points",
-    "spend_required": null,
+    "spend_required": 10000,
     "spend_currency": "CAD",
-    "months": null,
-    "description": "Welcome Scene+ bonus varies; see Scotiabank offer page.",
-    "as_of": "2026-07-23"
+    "months": 6,
+    "description": "Public offer for openings November 2, 2026 to January 3, 2027: 15,000 points after CAD 3,000 in three months, then another 20,000 after CAD 10,000 in six months. The separately advertised annual spend bonus is not part of the structured signup total.",
+    "as_of": "2026-12-04"
   },
   "benefits": [
     {
       "id": "lounge-access",
-      "title": "Visa Infinite lounge / lounge program access",
+      "title": "Visa Airport Companion: six lounge visits",
       "category": "lounge",
-      "source": "network",
-      "description": "Access benefits associated with Visa Infinite Canada and Scotiabank Passport lounge offering; confirm guest policies and enrollment.",
-      "network_tier_required": "infinite"
+      "source": "issuer",
+      "description": "Primary cardholder membership with six complimentary visits per year from enrollment; visits may be used for the holder or a travel companion. Powered by DragonPass."
     },
     {
       "id": "travel-medical",
@@ -99,13 +118,28 @@
       "category": "other",
       "source": "issuer",
       "description": "Purchases in foreign currency without Scotiabank foreign transaction fee."
+    },
+    {
+      "id": "gigsky-visa-infinite-plus",
+      "title": "GigSky Visa Infinite + data benefit",
+      "category": "other",
+      "source": "network",
+      "description": "The issuer lists one 10 GB global mobile-data plan valid for 15 consecutive days each year, plus eligible Travel Essentials. Registration and terms apply.",
+      "network_tier_required": "infinite_plus"
+    },
+    {
+      "id": "annual-spend-bonus",
+      "title": "Annual spending bonus",
+      "category": "acceleration",
+      "source": "issuer",
+      "description": "10,000 Scene+ points at CAD 40,000 of eligible annual spend; 2,000 additional points per additional CAD 10,000, subject to issuer terms."
     }
   ],
   "travel_perks": {
     "lounge_access": {
-      "program": "Visa Infinite / Scotiabank Passport lounge benefits",
-      "visits_per_year": null,
-      "notes": "Confirm current lounge network and visit allowances on Scotiabank site."
+      "program": "Visa Airport Companion (DragonPass)",
+      "visits_per_year": 6,
+      "notes": "Primary cardholder; year starts at enrolment. Visits may be used for a travel companion under programme terms."
     },
     "tsa_precheck_credit": null,
     "global_entry_credit": null,
@@ -122,11 +156,13 @@
     "local_path": null
   },
   "bin_hints": [],
-  "last_verified": "2026-07-25",
+  "last_verified": "2026-12-04",
   "sources": [
     "https://www.scotiabank.com/ca/en/personal/credit-cards/visa/passport-infinite-card.html",
-    "https://www.scotiabank.com/ca/en/personal/rates-prices/credit-card-rates.html"
+    "https://www.scotiabank.com/ca/en/personal/rates-prices/credit-card-rates.html",
+    "https://www.scotiabank.com/ca/en/personal/notices/credit-cards/frequently-asked-questions.html",
+    "https://www.visa.ca/en_CA/pay-with-visa/cards/credit-cards/infinite.html"
   ],
-  "notes": "Scene+ earn rates and lounge details change; re-verify before production comparisons.",
+  "notes": "Scotiabank confirms automatic account rename on April 25, 2026, not a new account; the stable record ID is retained. Rechecked the pricing, rewards, offer, lounge allowance and Visa Infinite + rename on December 4, 2026.",
   "segment": "personal"
 }
