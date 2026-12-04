@@ -1,0 +1,56 @@
+{
+  "id": "cn-cmb-jcb-all-currency",
+  "schema_version": "1.0.0",
+  "name": "招商银行JCB全币种国际信用卡",
+  "localized_names": {
+    "zh-Hans": "招商银行JCB全币种国际信用卡",
+    "en": "China Merchants Bank JCB All-Currency Credit Card"
+  },
+  "country": "cn",
+  "issuer": "招商银行",
+  "issuer_id": "cmb",
+  "network": "jcb",
+  "network_tier": "none",
+  "type": "credit",
+  "segment": "personal",
+  "status": "active",
+  "annual_fee": {
+    "amount": 0,
+    "currency": "CNY",
+    "first_year": 0,
+    "waiver_conditions": "官方申请页注明卡片有效期内免年费。"
+  },
+  "fx_fee": {
+    "percent": 0,
+    "notes": "仅指该卡外币消费折算人民币还款时免外汇兑换手续费；不代表免取现费用。"
+  },
+  "credit_required": {
+    "score_band": null,
+    "notes": "官方申请页对该通道注明申请人须有稳定工作；发卡以银行审核为准。"
+  },
+  "rewards": {
+    "currency": "cmb_points",
+    "currency_label": "招商银行积分",
+    "structure": "single",
+    "base_rate": {
+      "points_per_dollar": 0.05,
+      "description": "招行全币种国际信用卡的官方用卡指南列明：外币消费折算人民币入账后，每人民币20元积1分；不代表消费金额按小数积分。"
+    },
+    "categories": [],
+    "redemption_notes": null,
+    "rate_type": "points_multiplier"
+  },
+  "signup_bonus": null,
+  "benefits": [],
+  "travel_perks": null,
+  "official_url": "https://crdcardapply.paas.cmbchina.com/CrdCardApply/LoginChannelSelect.aspx?cardsel=7904&undefined=",
+  "image": null,
+  "bin_hints": [],
+  "last_verified": "2026-12-04",
+  "sources": [
+    "https://crdcardapply.paas.cmbchina.com/CrdCardApply/LoginChannelSelect.aspx?cardsel=7904&undefined=",
+    "https://cc.cmbchina.com/card/ty/apply-prods.htm",
+    "https://xyk.cmbchina.com/LatteSubsite/wx/oversea/qa.html"
+  ],
+  "notes": "招行申请明细表产品编号 JJ7904，申请页注明仅供境外消费使用。美国、加拿大或其他市场的 JCB 产品不在此记录。"
+}
