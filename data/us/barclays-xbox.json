@@ -21,12 +21,16 @@
   },
   "apr": {
     "purchase": {
-      "min": 19.24,
+      "min": 19.49,
       "max": 29.99,
       "type": "variable"
     },
-    "cash_advance": null,
-    "notes": "Purchases - 19.24% to 29.99%, based on your creditworthiness and other factors. This APR will vary with the market based on the Prime Rate. Balance transfers - 19.24% to 29.99%."
+    "cash_advance": {
+      "min": 29.99,
+      "max": 29.99,
+      "type": "variable"
+    },
+    "notes": "Purchases - 19.49% to 29.99%, based on your creditworthiness and other factors. This APR will vary with the market based on the Prime Rate. Balance transfers - 19.49% to 29.99%. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.49%–29.99%; cash advance APR 29.99%. Pricing only unless the card notes identify other rechecked fields."
   },
   "fx_fee": {
     "percent": 3.0,

@@ -21,12 +21,16 @@
   },
   "apr": {
     "purchase": {
-      "min": 19.24,
-      "max": 29.49,
+      "min": 19.49,
+      "max": 29.74,
       "type": "variable"
     },
-    "cash_advance": null,
-    "notes": "Variable APR 19.24%–29.49% for purchases (based on creditworthiness). 0% introductory APR for the first fifteen billing cycles on balance transfers made within 45 days of account opening, then 19.24% to 29.49%. Balance transfer fee: $5 or 5% of each transfer, whichever is greater. APRs vary with the market based on the Prime Rate."
+    "cash_advance": {
+      "min": 29.99,
+      "max": 29.99,
+      "type": "variable"
+    },
+    "notes": "Variable APR 19.49%–29.74% for purchases (based on creditworthiness). 0% introductory APR for the first fifteen billing cycles on balance transfers made within 45 days of account opening, then 19.49% to 29.74%. Balance transfer fee: $5 or 5% of each transfer, whichever is greater. APRs vary with the market based on the Prime Rate. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.49%–29.74%; cash advance APR 29.99%. Pricing only unless the card notes identify other rechecked fields."
   },
   "fx_fee": {
     "percent": 0.0,
