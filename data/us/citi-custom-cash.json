@@ -12,7 +12,7 @@
   "network_tier": "world",
   "type": "credit",
   "segment": "personal",
-  "status": "active",
+  "status": "discontinued",
   "annual_fee": {
     "amount": 0,
     "currency": "USD",
@@ -57,15 +57,7 @@
     ],
     "redemption_notes": "Earn 5% cash back on your highest eligible spend category each billing cycle up to $500 spent, then typically 1%."
   },
-  "signup_bonus": {
-    "amount": null,
-    "unit": "USD",
-    "spend_required": null,
-    "spend_currency": "USD",
-    "months": null,
-    "description": "Citi stopped accepting new Citi Custom Cash applications as of 2026-05-28; no welcome bonus is currently offered to new applicants.",
-    "as_of": "2026-07-25"
-  },
+  "signup_bonus": null,
   "benefits": [
     {
       "id": "mastercard-id-theft",
@@ -83,9 +75,10 @@
     "local_path": null
   },
   "bin_hints": [],
-  "last_verified": "2026-07-25",
+  "last_verified": "2026-12-04",
   "sources": [
     "https://www.citi.com/credit-cards/citi-custom-cash-credit-card"
   ],
-  "notes": "Citi is no longer accepting new Citi Custom Cash applications as of 2026-05-28; existing cardmembers retain the card. APR range not shown on the official page (application closed); left null pending re-verification against disclosures. 5% top-category (up to $500/billing cycle) + 1% base earn structure confirmed."
+  "notes": "Citi is no longer accepting new Citi Custom Cash applications as of 2026-05-28; existing cardmembers retain the card. APR range not shown on the official page (application closed); left null pending re-verification against disclosures. 5% top-category (up to $500/billing cycle) + 1% base earn structure confirmed. Lifecycle verified 2026-12-04: Citi states new applications stopped 2026-05-28 and existing cardmembers can continue using the card with their benefits. Citi Double Cash is suggested as an alternative for applicants, not an account conversion. Existing financial data are not newly verified by this notice.",
+  "discontinued_date": "2026-05-28"
 }
