@@ -1,1 +1,88 @@
-ewogICJpZCI6ICJ1cy1zeW5jaHJvbnktamNwZW5uZXktbWFzdGVyY2FyZCIsCiAgInNjaGVtYV92ZXJzaW9uIjogIjEuMC4wIiwKICAibmFtZSI6ICJKQ1Blbm5leSBNYXN0ZXJjYXJkIiwKICAibG9jYWxpemVkX25hbWVzIjogewogICAgImVuIjogIkpDUGVubmV5IE1hc3RlcmNhcmQiCiAgfSwKICAiY291bnRyeSI6ICJ1cyIsCiAgImlzc3VlciI6ICJTeW5jaHJvbnkiLAogICJpc3N1ZXJfaWQiOiAic3luY2hyb255IiwKICAibmV0d29yayI6ICJtYXN0ZXJjYXJkIiwKICAibmV0d29ya190aWVyIjogIm5vbmUiLAogICJ0eXBlIjogImNyZWRpdCIsCiAgInNlZ21lbnQiOiAicGVyc29uYWwiLAogICJzdGF0dXMiOiAiYWN0aXZlIiwKICAiYW5udWFsX2ZlZSI6IHsKICAgICJhbW91bnQiOiAwLAogICAgImN1cnJlbmN5IjogIlVTRCIsCiAgICAiZmlyc3RfeWVhciI6IDAsCiAgICAid2FpdmVyX2NvbmRpdGlvbnMiOiBudWxsCiAgfSwKICAiYXByIjogewogICAgInB1cmNoYXNlIjogewogICAgICAibWluIjogMzMuNDksCiAgICAgICJtYXgiOiAzMy40OSwKICAgICAgInR5cGUiOiAidmFyaWFibGUiCiAgICB9LAogICAgImNhc2hfYWR2YW5jZSI6IHsKICAgICAgIm1pbiI6IDMzLjQ5LAogICAgICAibWF4IjogMzMuNDksCiAgICAgICJ0eXBlIjogInZhcmlhYmxlIgogICAgfSwKICAgICJub3RlcyI6ICJTeW5jaHJvbnnigJlzIGNvbWJpbmVkIEpDUGVubmV5IGRpc2Nsb3N1cmUsIE9jdG9iZXIgMSwgMjAyNiBwcmljaW5nOiAzMy40OSUgdmFyaWFibGUgcHVyY2hhc2UgQVBSIGFuZCAzOS45OSUgdmFyaWFibGUgcGVuYWx0eSBBUFIgZm9yIG5ldyBhY2NvdW50cy4gTWFzdGVyY2FyZCBjYXNoIGFkdmFuY2VzIGFyZSAzMy40OSUgdmFyaWFibGU7IHRoZSBkaXNjbG9zdXJlIHNlcGFyYXRlbHkgbGlzdHMgY2FzaCBhZHZhbmNlIGFuZCBmb3JlaWduIHRyYW5zYWN0aW9uIGZlZXMuIgogIH0sCiAgImZ4X2ZlZSI6IHsKICAgICJwZXJjZW50IjogMywKICAgICJub3RlcyI6ICJGb3JlaWduIHRyYW5zYWN0aW9uIGZlZSAzJSBvZiBlYWNoIHRyYW5zYWN0aW9uLiIKICB9LAogICJjcmVkaXRfcmVxdWlyZWQiOiB7CiAgICAic2NvcmVfYmFuZCI6IG51bGwsCiAgICAibm90ZXMiOiBudWxsCiAgfSwKICAicmV3YXJkcyI6IHsKICAgICJjdXJyZW5jeSI6ICJqY3Blbm5leV9jYXNocGFzcyIsCiAgICAiY3VycmVuY3lfbGFiZWwiOiAiSkNQZW5uZXkgQ2FzaFBhc3MgUmV3YXJkcyIsCiAgICAic3RydWN0dXJlIjogIm11bHRpIiwKICAgICJiYXNlX3JhdGUiOiB7CiAgICAgICJwb2ludHNfcGVyX2RvbGxhciI6IDEsCiAgICAgICJkZXNjcmlwdGlvbiI6ICIxJSBiYWNrIGluIENhc2hQYXNzIFJld2FyZHMgZXZlcnl3aGVyZSBlbHNlIE1hc3RlcmNhcmQgaXMgYWNjZXB0ZWQuIgogICAgfSwKICAgICJjYXRlZ29yaWVzIjogWwogICAgICB7CiAgICAgICAgImxhYmVsIjogIlF1YWxpZnlpbmcgSkNQZW5uZXkgcHVyY2hhc2VzIChJbnNpZGVyIGFuZCBFbGl0ZSB0aWVycykiLAogICAgICAgICJwb2ludHNfcGVyX2RvbGxhciI6IDcuNSwKICAgICAgICAiY2FwIjogbnVsbAogICAgICB9LAogICAgICB7CiAgICAgICAgImxhYmVsIjogIlF1YWxpZnlpbmcgSkNQZW5uZXkgcHVyY2hhc2VzIGFmdGVyICQxLDAwMCBpbiBhIGNhbGVuZGFyIHllYXIgKFZJUCkiLAogICAgICAgICJwb2ludHNfcGVyX2RvbGxhciI6IDEwLAogICAgICAgICJjYXAiOiBudWxsCiAgICAgIH0KICAgIF0sCiAgICAicmVkZW1wdGlvbl9ub3RlcyI6ICIyMDAgcG9pbnRzID0gJDEwIENhc2hQYXNzIFJld2FyZC4iLAogICAgInJhdGVfdHlwZSI6ICJjYXNoYmFja19wZXJjZW50IgogIH0sCiAgInNpZ251cF9ib251cyI6IHsKICAgICJhbW91bnQiOiAxMCwKICAgICJ1bml0IjogIkpDUGVubmV5IENhc2hQYXNzIiwKICAgICJzcGVuZF9yZXF1aXJlZCI6IG51bGwsCiAgICAic3BlbmRfY3VycmVuY3kiOiAiVVNEIiwKICAgICJtb250aHMiOiBudWxsLAogICAgImRlc2NyaXB0aW9uIjogIkEgVVNEIDEwIHN0b3JlLW9ubHkgV2VsY29tZSBDYXNoUGFzcyBpcyBjcmVkaXRlZCB0byBhcHByb3ZlZCBhcHBsaWNhbnRzIHdobyB3ZXJlIG5laXRoZXIgZXhpc3RpbmcgbG95YWx0eSBtZW1iZXJzIG5vciBleGlzdGluZyBKQ1Blbm5leSBjcmVkaXQgY2FyZGhvbGRlcnMsIHVuZGVyIHRoZSBpc3N1ZXLigJlzIHByb2dyYW0gdGVybXMuIFRoaXMgaXMgbm90IGNhc2ggb3IgYSBnZW5lcmFsIHN0YXRlbWVudCBjcmVkaXQuIFNlcGFyYXRlbHksIG5ldyBKQ1Blbm5leSBNYXN0ZXJjYXJkIGFjY291bnRzIGVhcm4gNSUgYmFjayBpbiBDYXNoUGFzcyBSZXdhcmRzIG9uIGVsaWdpYmxlIGdhcy1zdGF0aW9uIGFuZCBncm9jZXJ5LXN0b3JlIHB1cmNoYXNlcyBkdXJpbmcgdGhlIGZpcnN0IDkwIGRheXMgYWZ0ZXIgYWNjb3VudCBvcGVuaW5nLiBQdXJjaGFzZXMgYXQgc3VwZXJjZW50ZXJzIG9yIHdhcmVob3VzZSBjbHVicyBtYXkgbm90IHF1YWxpZnkuIiwKICAgICJhc19vZiI6ICIyMDI2LTEyLTA0IgogIH0sCiAgImJlbmVmaXRzIjogW10sCiAgInRyYXZlbF9wZXJrcyI6IG51bGwsCiAgIm9mZmljaWFsX3VybCI6ICJodHRwczovL2pjcGNyZWRpdGNhcmQuY29tLyIsCiAgImltYWdlIjogbnVsbCwKICAiYmluX2hpbnRzIjogW10sCiAgImxhc3RfdmVyaWZpZWQiOiAiMjAyNi0xMC0yMiIsCiAgInNvdXJjZXMiOiBbCiAgICAiaHR0cHM6Ly9qY3BjcmVkaXRjYXJkLmNvbS8iLAogICAgImh0dHBzOi8vd3d3LnN5bmNocm9ueWJhbmt0ZXJtcy5jb20vc3lmdGVybXMvcGRmL0pDUGVubmV5X01hc3RlcmNhcmRfQWNjb3VudF9BZ3JlZW1lbnRfYW5kX1ByaWNpbmdfQWRkZW5kdW0ucGRmIiwKICAgICJodHRwczovL2FwcGx5LnN5Zi5jb20vY3MvZ3JvdXBzL3B1YmxpYy9kb2N1bWVudHMvZXRfdGNkb2MvZTA5MDQ2NC5wZGYiLAogICAgImh0dHBzOi8vamNwY3JlZGl0Y2FyZC5jb20vYXBwbHkvIgogIF0sCiAgIm5vdGVzIjogIklzc3VlZCBieSBTeW5jaHJvbnkgQmFuay4gTm8gTWFzdGVyY2FyZCBwYWNrYWdlIGlzIHN0YXRlZCwgc28gbmV0d29ya190aWVyIGlzIG5vbmUuIE9uIDIwMjYtMTItMDQgcmVjaGVja2VkIHRoZSBhcHBsaWNhYmxlIGNvbHVtbiBvZiB0aGUgbGlua2VkIGNvbWJpbmVkIGFncmVlbWVudCBhbmQgdGhlIFdlbGNvbWUgQ2FzaFBhc3MgZWxpZ2liaWxpdHk7IG90aGVyIGNhcmQgZGV0YWlscyBhcmUgdW5jaGFuZ2VkLiIKfQo=
+{
+  "id": "us-synchrony-jcpenney-mastercard",
+  "schema_version": "1.0.0",
+  "name": "JCPenney Mastercard",
+  "localized_names": {
+    "en": "JCPenney Mastercard"
+  },
+  "country": "us",
+  "issuer": "Synchrony",
+  "issuer_id": "synchrony",
+  "network": "mastercard",
+  "network_tier": "none",
+  "type": "credit",
+  "segment": "personal",
+  "status": "active",
+  "annual_fee": {
+    "amount": 0,
+    "currency": "USD",
+    "first_year": 0,
+    "waiver_conditions": null
+  },
+  "apr": {
+    "purchase": {
+      "min": 33.49,
+      "max": 33.49,
+      "type": "variable"
+    },
+    "cash_advance": {
+      "min": 33.49,
+      "max": 33.49,
+      "type": "variable"
+    },
+    "notes": "Synchrony’s combined JCPenney disclosure, October 1, 2026 pricing: 33.49% variable purchase APR and 39.99% variable penalty APR for new accounts. Mastercard cash advances are 33.49% variable; the disclosure separately lists cash advance and foreign transaction fees."
+  },
+  "fx_fee": {
+    "percent": 3,
+    "notes": "Foreign transaction fee 3% of each transaction."
+  },
+  "credit_required": {
+    "score_band": null,
+    "notes": null
+  },
+  "rewards": {
+    "currency": "jcpenney_cashpass",
+    "currency_label": "JCPenney CashPass Rewards",
+    "structure": "multi",
+    "base_rate": {
+      "points_per_dollar": 1,
+      "description": "1% back in CashPass Rewards everywhere else Mastercard is accepted."
+    },
+    "categories": [
+      {
+        "label": "Qualifying JCPenney purchases (Insider and Elite tiers)",
+        "points_per_dollar": 7.5,
+        "cap": null
+      },
+      {
+        "label": "Qualifying JCPenney purchases after $1,000 in a calendar year (VIP)",
+        "points_per_dollar": 10,
+        "cap": null
+      }
+    ],
+    "redemption_notes": "200 points = $10 CashPass Reward.",
+    "rate_type": "cashback_percent"
+  },
+  "signup_bonus": {
+    "amount": 10,
+    "unit": "JCPenney CashPass",
+    "spend_required": null,
+    "spend_currency": "USD",
+    "months": null,
+    "description": "A USD 10 store-only Welcome CashPass is credited to approved applicants who were neither existing loyalty members nor existing JCPenney credit cardholders, under the issuer’s program terms. This is not cash or a general statement credit. Separately, new JCPenney Mastercard accounts earn 5% back in CashPass Rewards on eligible gas-station and grocery-store purchases during the first 90 days after account opening. Purchases at supercenters or warehouse clubs may not qualify.",
+    "as_of": "2026-12-04"
+  },
+  "benefits": [],
+  "travel_perks": null,
+  "official_url": "https://jcpcreditcard.com/",
+  "image": null,
+  "bin_hints": [],
+  "last_verified": "2026-10-22",
+  "sources": [
+    "https://jcpcreditcard.com/",
+    "https://www.synchronybankterms.com/syfterms/pdf/JCPenney_Mastercard_Account_Agreement_and_Pricing_Addendum.pdf",
+    "https://apply.syf.com/cs/groups/public/documents/et_tcdoc/e090464.pdf",
+    "https://jcpcreditcard.com/apply/"
+  ],
+  "notes": "Issued by Synchrony Bank. No Mastercard package is stated, so network_tier is none. On 2026-12-04 rechecked the applicable column of the linked combined agreement and the Welcome CashPass eligibility; other card details are unchanged."
+}
