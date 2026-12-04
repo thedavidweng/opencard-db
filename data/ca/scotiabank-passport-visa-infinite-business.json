@@ -55,11 +55,11 @@
   "signup_bonus": {
     "amount": 40000,
     "unit": "points",
-    "spend_required": 5000,
+    "spend_required": 60000,
     "spend_currency": "CAD",
-    "months": 3,
-    "description": "30,000 bonus Scene+ points after $5,000 in eligible business purchases in the first 3 months, plus 10,000 points after $60,000 in the first 12 months.",
-    "as_of": "2026-10-22"
+    "months": 12,
+    "description": "30,000 points after CAD 5,000 in three months; an additional 10,000 after CAD 60,000 in 12 months. The structured requirement describes the total, not the first milestone.",
+    "as_of": "2026-12-04"
   },
   "benefits": [
     {
@@ -78,5 +78,5 @@
   "sources": [
     "https://www.scotiabank.com/ca/en/business-banking/banking-solutions/credit-cards/scotiabank-passport-visa-infinite-business-card.html"
   ],
-  "notes": "Network tier is Visa Infinite per the card name."
+  "notes": "Network tier is Visa Infinite per the card name. Checked two welcome-offer milestones on 2026-12-04; no other financial changes asserted."
 }
