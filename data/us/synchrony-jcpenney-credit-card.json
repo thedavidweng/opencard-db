@@ -21,11 +21,11 @@
   },
   "apr": {
     "purchase": {
-      "min": 33.24,
-      "max": 33.24,
+      "min": 33.49,
+      "max": 33.49,
       "type": "variable"
     },
-    "notes": "New accounts as of 01/01/26: variable purchase APR 33.24%; variable penalty APR 39.99%; minimum interest charge $2."
+    "notes": "Synchrony’s combined JCPenney disclosure, October 1, 2026 pricing: 33.49% variable purchase APR and 39.99% variable penalty APR for new accounts. Mastercard-specific cash-advance and FX terms do not apply to this closed-loop card."
   },
   "fx_fee": {
     "percent": null,
@@ -53,7 +53,15 @@
     "redemption_notes": "200 points = $10 CashPass Reward.",
     "rate_type": "cashback_percent"
   },
-  "signup_bonus": null,
+  "signup_bonus": {
+    "amount": 10,
+    "unit": "JCPenney CashPass",
+    "spend_required": null,
+    "spend_currency": "USD",
+    "months": null,
+    "description": "A USD 10 store-only Welcome CashPass is credited to approved applicants who were neither existing loyalty members nor existing JCPenney credit cardholders, under the issuer’s program terms. This is not cash or a general statement credit.",
+    "as_of": "2026-12-04"
+  },
   "benefits": [],
   "travel_perks": null,
   "official_url": "https://jcpcreditcard.com/",
@@ -61,7 +69,8 @@
   "bin_hints": [],
   "last_verified": "2026-10-22",
   "sources": [
-    "https://jcpcreditcard.com/"
+    "https://jcpcreditcard.com/",
+    "https://apply.syf.com/cs/groups/public/documents/et_tcdoc/e090464.pdf"
   ],
-  "notes": "Issued by Synchrony Bank and usable at JCPenney stores and jcp.com. It is a closed-loop private-label card that does not run on a payment network, so network is other and network_tier is none."
+  "notes": "Issued by Synchrony Bank and usable at JCPenney stores and jcp.com. It is a closed-loop private-label card that does not run on a payment network, so network is other and network_tier is none. On 2026-12-04 rechecked the applicable column of the linked combined agreement and the Welcome CashPass eligibility; other card details are unchanged."
 }
