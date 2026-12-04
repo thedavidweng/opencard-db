@@ -69,7 +69,7 @@
     "spend_required": null,
     "spend_currency": "USD",
     "months": null,
-    "description": "A USD 10 store-only Welcome CashPass is credited to approved applicants who were neither existing loyalty members nor existing JCPenney credit cardholders, under the issuer’s program terms. This is not cash or a general statement credit.",
+    "description": "A USD 10 store-only Welcome CashPass is credited to approved applicants who were neither existing loyalty members nor existing JCPenney credit cardholders, under the issuer’s program terms. This is not cash or a general statement credit. Separately, new JCPenney Mastercard accounts earn 5% back in CashPass Rewards on eligible gas-station and grocery-store purchases during the first 90 days after account opening. Purchases at supercenters or warehouse clubs may not qualify.",
     "as_of": "2026-12-04"
   },
   "benefits": [],
@@ -81,7 +81,8 @@
   "sources": [
     "https://jcpcreditcard.com/",
     "https://www.synchronybankterms.com/syfterms/pdf/JCPenney_Mastercard_Account_Agreement_and_Pricing_Addendum.pdf",
-    "https://apply.syf.com/cs/groups/public/documents/et_tcdoc/e090464.pdf"
+    "https://apply.syf.com/cs/groups/public/documents/et_tcdoc/e090464.pdf",
+    "https://jcpcreditcard.com/apply/"
   ],
   "notes": "Issued by Synchrony Bank. No Mastercard package is stated, so network_tier is none. On 2026-12-04 rechecked the applicable column of the linked combined agreement and the Welcome CashPass eligibility; other card details are unchanged."
 }
