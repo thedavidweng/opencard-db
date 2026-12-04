@@ -3,7 +3,7 @@
   "schema_version": "1.0.0",
   "name": "招商银行经典白金卡",
   "localized_names": {
-    "zh-Hans": "招商银行经典白金卡",
+    "zh-Hans": "招商银行经典版白金信用卡",
     "en": "China Merchants Bank Classic Platinum Card"
   },
   "country": "cn",
@@ -11,14 +11,19 @@
   "issuer_id": "cmb",
   "network": "unionpay",
   "network_tier": "platinum",
-  "additional_networks": [],
+  "additional_networks": [
+    {
+      "network": "visa",
+      "network_tier": "none"
+    }
+  ],
   "type": "credit",
-  "status": "active",
+  "status": "discontinued",
   "annual_fee": {
     "amount": 3600,
     "currency": "CNY",
     "first_year": 3600,
-    "waiver_conditions": "消费达标或指定条件可减免年费；以招行当期规则为准。"
+    "waiver_conditions": "主卡3600元/年；附属卡2000元/年。芯片版当年主卡消费满18万元后可用10000永久积分兑换主卡年费，附属卡当年满10万元后可用5000永久积分兑换附属卡年费。磁条版主卡可用10000永久积分兑换、附属卡可用5000永久积分兑换，不套用芯片版消费条件。以招行公告为准。"
   },
   "apr": {
     "purchase": {
@@ -30,7 +35,7 @@
   },
   "fx_fee": {
     "percent": null,
-    "notes": "境外交易与货币兑换费用以招行及银联/合作网络规则为准。"
+    "notes": "招行产品礼遇页注明截至2027年6月30日的限时零外汇兑换手续费礼遇；不作为永久费率。"
   },
   "credit_required": {
     "score_band": "unknown",
@@ -48,15 +53,7 @@
     "redemption_notes": "积分兑换礼品、航空里程等，以招行积分商城为准。",
     "rate_type": "points_multiplier"
   },
-  "signup_bonus": {
-    "amount": null,
-    "unit": null,
-    "spend_required": null,
-    "spend_currency": "CNY",
-    "months": null,
-    "description": "开卡礼与首刷礼以招行当期活动为准。",
-    "as_of": "2026-07-23"
-  },
+  "signup_bonus": null,
   "benefits": [
     {
       "id": "airport-lounge",
@@ -64,15 +61,7 @@
       "title_zh": "机场贵宾厅",
       "category": "lounge",
       "source": "issuer",
-      "description": "指定次数机场/高铁贵宾厅或休息室权益，具体次数与合作机构以招行公告为准。"
-    },
-    {
-      "id": "annual-fee-waiver",
-      "title": "消费达标免年费",
-      "title_zh": "消费达标免年费",
-      "category": "waiver",
-      "source": "issuer",
-      "description": "满足招行规定的刷卡金额或其他条件可减免年费。"
+      "description": "每个礼遇周期6次合作机场贵宾厅服务，可携带1位同航班嘉宾并另扣1次礼遇。"
     },
     {
       "id": "travel-insurance",
@@ -80,26 +69,24 @@
       "title_zh": "旅行意外保险",
       "category": "insurance",
       "source": "issuer",
-      "description": "使用本卡支付交通费用等条件下的旅行意外保障，保额与条款以保单/招行说明为准。",
+      "description": "招行产品页列示最高1500万元航空意外险、最高2000元旅行不便险。须以本卡支付全额相关票款或至少80%团费，其他条件及除外责任以保单为准。",
       "details": {
         "conditions": "详见招商银行信用卡保险说明"
       }
     },
     {
-      "id": "unionpay-platinum-perks",
-      "title": "银联白金权益包",
-      "title_zh": "银联白金权益包",
-      "category": "other",
-      "source": "network",
-      "description": "银联白金级网络权益（如有），以银联与招行当期说明为准。",
-      "network_tier_required": "platinum"
+      "id": "annual-fee-waiver",
+      "title": "分别按芯片版或磁条版兑换年费",
+      "category": "waiver",
+      "source": "issuer",
+      "description": "标准年费相同，积分兑换条件依卡片版本不同；详见年费说明。"
     }
   ],
   "travel_perks": {
     "lounge_access": {
-      "program": "招行/合作贵宾厅",
-      "visits_per_year": null,
-      "notes": "次数与机场列表以招行最新规则为准。"
+      "program": "招商银行合作机场贵宾厅",
+      "visits_per_year": 6,
+      "notes": "每个礼遇周期6次；同航班同行嘉宾计为另一次。"
     },
     "tsa_precheck_credit": null,
     "global_entry_credit": null,
@@ -107,18 +94,19 @@
     "hotel_status": null,
     "other": []
   },
-  "official_url": "https://creditcard.cmbchina.com/",
+  "official_url": "https://market.cmbchina.com/MPage/online/220531140005639/jdb01/index.html",
   "image": {
     "url": null,
     "attribution": "© 招商银行",
     "local_path": null
   },
   "bin_hints": [],
-  "last_verified": "2026-07-23",
+  "last_verified": "2026-12-04",
   "sources": [
-    "https://creditcard.cmbchina.com/",
-    "https://www.cmbchina.com/"
+    "https://market.cmbchina.com/MPage/online/220531140005639/jdb01/index.html",
+    "https://cc.cmbchina.com/notice/20250701gg1.htm",
+    "https://cc.cmbchina.com/detail/20260617gg_news.htm"
   ],
-  "notes": "经典白金系列具体产品线、年费与贵宾厅次数请以招行产品页为准；本记录为代表性银联白金结构样例。",
+  "notes": "招行产品礼遇页明确经典版白金信用卡已不支持申请，现有卡权益继续按公告执行。招行银联–Visa双标公告确认磁条版及芯片版的银联与境外Visa支付；未把2025年9月1日换卡安排的生效日当作停发日。未核实Visa侧单独等级。",
   "segment": "personal"
 }
