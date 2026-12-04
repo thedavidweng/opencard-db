@@ -21,8 +21,8 @@
   },
   "apr": {
     "purchase": {
-      "min": 19.49,
-      "max": 27.49,
+      "min": 19.74,
+      "max": 27.74,
       "type": "variable"
     },
     "cash_advance": {
@@ -30,7 +30,7 @@
       "max": 29.24,
       "type": "variable"
     },
-    "notes": "Prime + 12.74% to Prime + 20.74% (APR 19.49% to 27.49% as of 03/31/2026). Penalty APR up to 29.99%."
+    "notes": "The live issuer page states the new-account purchase and balance-transfer variable range. Cash-advance rates were not reverified. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.74%–27.74%. Pricing only unless the card notes identify other rechecked fields."
   },
   "fx_fee": {
     "percent": 0,

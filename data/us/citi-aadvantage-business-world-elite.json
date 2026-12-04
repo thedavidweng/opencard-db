@@ -21,16 +21,16 @@
   },
   "apr": {
     "purchase": {
-      "min": 19.49,
-      "max": 28.49,
+      "min": 19.74,
+      "max": 28.74,
       "type": "variable"
     },
     "cash_advance": {
-      "min": 29.74,
-      "max": 29.74,
+      "min": 29.99,
+      "max": 29.99,
       "type": "variable"
     },
-    "notes": "The variable APR for purchases is 19.49% – 28.49%, based on your creditworthiness. The variable APR for cash advances is 29.74%. The variable Penalty APR is up to 29.99%. Minimum interest charge – $0.50. Cash advance fee – either $10 or 5% of the amount of each cash advance, whichever is greater."
+    "notes": "The variable APR for purchases is 19.74% – 28.74%, based on your creditworthiness. The variable APR for cash advances is 29.99%. The variable Penalty APR is up to 29.99%. Minimum interest charge – $0.50. Cash advance fee – either $10 or 5% of the amount of each cash advance, whichever is greater. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.74%–28.74%; cash advance APR 29.99%. Pricing only unless the card notes identify other rechecked fields."
   },
   "fx_fee": {
     "percent": 0.0,
@@ -69,13 +69,13 @@
     "rate_type": "miles_multiplier"
   },
   "signup_bonus": {
-    "amount": 65000,
-    "unit": "AAdvantage® bonus miles",
-    "spend_required": 4000,
+    "amount": 75000,
+    "unit": "aadvantage_miles",
+    "spend_required": 5000,
     "spend_currency": "USD",
-    "months": 4,
-    "description": "Earn 65,000 American Airlines AAdvantage® bonus miles. Bonus miles earned after you or your employees spend $4,000 in purchases within the first 4 months of account opening.",
-    "as_of": "2026-07-24"
+    "months": 5,
+    "description": "This American Airlines application channel advertises 75,000 miles after USD 5,000 of eligible purchases by the business or employees in the first five months. Other channels may differ.",
+    "as_of": "2026-12-04"
   },
   "benefits": [
     {

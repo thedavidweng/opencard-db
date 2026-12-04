@@ -21,16 +21,16 @@
   },
   "apr": {
     "purchase": {
-      "min": 17.49,
-      "max": 31.49,
+      "min": 17.74,
+      "max": 31.74,
       "type": "variable"
     },
     "cash_advance": {
-      "min": 32.49,
-      "max": 32.49,
+      "min": 32.74,
+      "max": 32.74,
       "type": "variable"
     },
-    "notes": "Variable Purchase APR of 17.49% - 31.49% based on your credit worthiness at the time of account opening and the Prime Rate. Variable Cash Advance APR of 32.49%, based on Prime Rate. Minimum Interest Charge is $3.00. Balance Transfer Fee of the greater of $10 or 5% of the transfer. Cash Advance Fee of the greater of $10 or 5% of the advance."
+    "notes": "AAA/Comenity’s published disclosure as of October 2026 gives a purchase APR of 17.74%–31.74%, cash advance 32.74%, and up to 33.74% penalty APR, variable based on Prime. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 17.74%–31.74%; cash advance APR 32.74%. Pricing only unless the card notes identify other rechecked fields."
   },
   "fx_fee": {
     "percent": 0.0,

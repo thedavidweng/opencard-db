@@ -21,8 +21,8 @@
   },
   "apr": {
     "purchase": {
-      "min": 18.49,
-      "max": 27.49,
+      "min": 18.74,
+      "max": 27.74,
       "type": "variable"
     },
     "cash_advance": {
@@ -30,7 +30,7 @@
       "max": 30.74,
       "type": "variable"
     },
-    "notes": "18.49% to 27.49% variable APR on purchases and balance transfers. Cash advance APR 30.74%."
+    "notes": "18.74% to 27.74% variable APR on purchases and balance transfers. Cash advance APR 30.74%. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 18.74%–27.74%. Pricing only unless the card notes identify other rechecked fields."
   },
   "fx_fee": {
     "percent": 0,
