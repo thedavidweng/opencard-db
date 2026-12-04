@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.4.3](https://github.com/thedavidweng/opencard-db/compare/v0.4.2...v0.4.3) (2026-12-04)
+
+
+### Cards
+
+* **add:** cn-bank-of-nanjing-amex-dream ([#666](https://github.com/thedavidweng/opencard-db/issues/666)) ([7c77a17](https://github.com/thedavidweng/opencard-db/commit/7c77a17a981132fb628309f630a25169edae8d0b))
+* **add:** cn-bank-of-nanjing-unionpay-borderless-platinum ([#660](https://github.com/thedavidweng/opencard-db/issues/660)) ([2e653dc](https://github.com/thedavidweng/opencard-db/commit/2e653dcc7b74252c876a7b60aebaec43552ebd49))
+* **add:** cn-cmb-jcb-all-currency ([#664](https://github.com/thedavidweng/opencard-db/issues/664)) ([5b0c285](https://github.com/thedavidweng/opencard-db/commit/5b0c285eeb6b8c2ca4ab837c2c738b1fdf835361))
+* **add:** us-banco-popular-avianca-vida-visa ([#659](https://github.com/thedavidweng/opencard-db/issues/659)) ([fea3517](https://github.com/thedavidweng/opencard-db/commit/fea3517f2cfd2afdecb8679c7d9c0e92c25a12ba))
+* **add:** us-banco-popular-avianca-vuela-visa ([#657](https://github.com/thedavidweng/opencard-db/issues/657)) ([bc7c4ea](https://github.com/thedavidweng/opencard-db/commit/bc7c4ea2269a1d6aabe8e1c31bd3397626c58906))
+* **add:** us-capital-one-discover-it-balance-transfer ([#665](https://github.com/thedavidweng/opencard-db/issues/665)) ([c36fc0d](https://github.com/thedavidweng/opencard-db/commit/c36fc0d3e58835c52b5f6a8246ed911148686c1a))
+* **add:** us-penfed-promise-visa ([#658](https://github.com/thedavidweng/opencard-db/issues/658)) ([a3fc25b](https://github.com/thedavidweng/opencard-db/commit/a3fc25b2f9445c52dba32ee22d7ffc63687960d8))
+* **update:** cn-cmb-classic-platinum ([#668](https://github.com/thedavidweng/opencard-db/issues/668)) ([88b3ea5](https://github.com/thedavidweng/opencard-db/commit/88b3ea5bb936d925d4178f3fe826ef58a77a2273))
+* **update:** us-citi-custom-cash ([#672](https://github.com/thedavidweng/opencard-db/issues/672)) ([23b6489](https://github.com/thedavidweng/opencard-db/commit/23b64897c250d588e3d8a42a9dbe47275b9385d2))
+* **update:** us-synchrony-jcpenney-mastercard ([#678](https://github.com/thedavidweng/opencard-db/issues/678)) ([056ff49](https://github.com/thedavidweng/opencard-db/commit/056ff49984da4482d36641139aae3cc23b9459dd))
+
 ## [0.4.2](https://github.com/thedavidweng/opencard-db/compare/v0.4.1...v0.4.2) (2026-10-29)
 
 
