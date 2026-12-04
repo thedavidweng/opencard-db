@@ -21,16 +21,16 @@
   },
   "apr": {
     "purchase": {
-      "min": 18.49,
-      "max": 33.24,
+      "min": 18.74,
+      "max": 33.49,
       "type": "variable"
     },
     "cash_advance": {
-      "min": 33.24,
-      "max": 33.24,
+      "min": 33.49,
+      "max": 33.49,
       "type": "variable"
     },
-    "notes": "Variable purchase APR 18.49% (Account Type 1), 30.24% (Type 2) or 33.24% (Type 3) based on creditworthiness; cash advance APR 33.24%; penalty APR 34.24%. Cash advance fee $10 or 5%."
+    "notes": "Synchrony’s combined October 1, 2026 disclosure shows account types 1, 2 and 3 at 18.74%, 30.49% and 33.49%, respectively; variable cash-advance APR 33.49%; variable penalty APR 34.49%. Other PayPal Cashback offer paths may differ. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 18.74%–33.49%; cash advance APR 33.49%. Pricing only unless the card notes identify other rechecked fields."
   },
   "fx_fee": {
     "percent": 3,
@@ -67,7 +67,7 @@
   "last_verified": "2026-10-22",
   "sources": [
     "https://www.paypal.com/us/digital-wallet/manage-money/paypal-cashback-mastercard",
-    "https://www.synchronybankterms.com/gecrbterms/html/PayPalCashbackApplyTerms_combo.htm"
+    "https://www.synchronybankterms.com/syfterms/html/PayPalCashbackApplyTerms_combo.htm"
   ],
   "notes": "Issued by Synchrony Bank. The account agreement covers the PayPal Cashback Mastercard or PayPal Cashback World Mastercard; the package is assigned on approval and not stated up front, so network_tier is none. Requires a PayPal account."
 }

@@ -21,8 +21,8 @@
   },
   "apr": {
     "purchase": {
-      "min": 16.49,
-      "max": 26.49,
+      "min": 16.74,
+      "max": 26.74,
       "type": "variable"
     },
     "cash_advance": {
@@ -30,7 +30,7 @@
       "max": 30.74,
       "type": "variable"
     },
-    "notes": "0% intro APR for 15 months from account opening on purchases, and for 15 months from the date of first transfer on balance transfers completed within 90 days of account opening, then 16.49% to 26.49% variable APR. Cash advance APR 30.74%."
+    "notes": "0% intro APR for 15 months from account opening on purchases, and for 15 months from the date of first transfer on balance transfers completed within 90 days of account opening, then 16.74% to 26.74% variable APR. Cash advance APR 30.74%. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 16.74%–26.74%. Pricing only unless the card notes identify other rechecked fields."
   },
   "fx_fee": {
     "percent": 3,

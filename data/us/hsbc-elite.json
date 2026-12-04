@@ -17,20 +17,20 @@
     "amount": 495,
     "currency": "USD",
     "first_year": 495,
-    "waiver_conditions": "$0 annual fee for primary cardholder and authorized users when the cardholder holds a Private Banking Account relationship at the time of application and on each subsequent account anniversary date to qualify for the annual fee rebate."
+    "waiver_conditions": "USD 495 standard; USD 0 for qualifying U.S. Private Banking relationships at application and anniversary; USD 295 for eligible Premier Elite or U.S. HSBC employees at application and anniversary. No authorized-user fee."
   },
   "apr": {
     "purchase": {
-      "min": 19.99,
-      "max": 24.99,
+      "min": 20.24,
+      "max": 25.24,
       "type": "variable"
     },
     "cash_advance": {
-      "min": 28.99,
-      "max": 28.99,
+      "min": 29.24,
+      "max": 29.24,
       "type": "variable"
     },
-    "notes": "Variable Purchase APR 19.99% to 24.99% depending on creditworthiness; variable Balance Transfer APR 19.99% to 24.99%; variable Cash APR 28.99%. Maximum APR 29.99%. Transaction fee of $10 or 5% (whichever is greater) per balance transfer, check, or cash advance. Minimum interest charge $1.00."
+    "notes": "Variable Purchase APR 20.24% to 25.24% depending on creditworthiness; variable Balance Transfer APR 20.24% to 25.24%; variable Cash APR 29.24%. Maximum APR 29.99%. Transaction fee of $10 or 5% (whichever is greater) per balance transfer, check, or cash advance. Minimum interest charge $1.00. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 20.24%–25.24%; cash advance APR 29.24%. Pricing only unless the card notes identify other rechecked fields."
   },
   "fx_fee": {
     "percent": 0,
@@ -64,13 +64,13 @@
     "redemption_notes": "Points can be redeemed for cash back as a direct deposit to an eligible HSBC Bank USA consumer checking or savings account, or as a statement credit. Rewards for Miles program allows transferring points into any of HSBC's 11 airline and 2 hotel partners' loyalty programs. Travel booked through HSBC Travel offers enhanced redemption value."
   },
   "signup_bonus": {
-    "amount": 60000,
+    "amount": 75000,
     "unit": "hsbc_rewards_points",
     "spend_required": 4000,
     "spend_currency": "USD",
     "months": 3,
-    "description": "Earn 60,000 Welcome Bonus Points, worth up to $900 in travel when booked through HSBC Travel, after spending $4,000 in the first 3 months of opening the card.",
-    "as_of": "2026-07-26"
+    "description": "The U.S. HSBC public product page lists 75,000 welcome points after USD 4,000 in the first three months.",
+    "as_of": "2026-12-04"
   },
   "benefits": [
     {
