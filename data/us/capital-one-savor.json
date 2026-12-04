@@ -20,11 +20,11 @@
   },
   "apr": {
     "purchase": {
-      "min": 18.49,
-      "max": 28.49,
+      "min": 18.74,
+      "max": 28.74,
       "type": "variable"
     },
-    "notes": "0% intro APR for 12 months on purchases and balance transfers on many offers; then variable APR. Confirm current terms."
+    "notes": "Public product-page offer: 0% intro APR on purchases and balance transfers for 12 months, then 18.74% to 28.74% variable APR; terms and transfer fees apply."
   },
   "fx_fee": {
     "percent": 0,
@@ -44,6 +44,11 @@
     },
     "categories": [
       {
+        "label": "Eligible purchases through Capital One Entertainment",
+        "points_per_dollar": 8,
+        "cap": null
+      },
+      {
         "label": "Hotels, vacation rentals and rental cars booked through Capital One Travel",
         "points_per_dollar": 5,
         "cap": null
@@ -58,13 +63,13 @@
     "rate_type": "cashback_percent"
   },
   "signup_bonus": {
-    "amount": 250,
+    "amount": 200,
     "unit": "USD",
     "spend_required": 500,
     "spend_currency": "USD",
     "months": 3,
-    "description": "Limited-time $250 cash bonus after spending $500 in the first 3 months; offer varies.",
-    "as_of": "2026-07-23"
+    "description": "Public product-page offer: USD 200 cash bonus after USD 500 in purchases in the first three months from account opening.",
+    "as_of": "2026-12-04"
   },
   "benefits": [],
   "travel_perks": {
@@ -84,10 +89,10 @@
     "local_path": null
   },
   "bin_hints": [],
-  "last_verified": "2026-07-23",
+  "last_verified": "2026-12-04",
   "sources": [
     "https://www.capitalone.com/credit-cards/savor/"
   ],
-  "notes": "Savor is Capital One's dining/entertainment cash-back card; network packaging may be Mastercard World — confirm on card art/terms if dual branding changes.",
+  "notes": "Verified the public offer, purchase APR, annual/foreign transaction fees and rewards grid on December 4, 2026. Other application paths may show different prices or bonuses; issuer and existing network tier are unchanged.",
   "segment": "personal"
 }
