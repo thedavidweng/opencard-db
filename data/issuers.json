@@ -164,6 +164,14 @@
       ]
     },
     {
+      "id": "desjardins",
+      "name": "Desjardins",
+      "aliases": [],
+      "domains": [
+        "desjardins.com"
+      ]
+    },
+    {
       "id": "discover",
       "name": "Discover",
       "aliases": [],
