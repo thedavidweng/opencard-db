@@ -1,0 +1,111 @@
+{
+  "id": "ca-desjardins-cash-back-mastercard",
+  "schema_version": "1.0.0",
+  "name": "Cash Back Mastercard",
+  "localized_names": {
+    "en": "Cash Back Mastercard"
+  },
+  "country": "ca",
+  "issuer": "Desjardins",
+  "issuer_id": "desjardins",
+  "network": "mastercard",
+  "network_tier": "none",
+  "type": "credit",
+  "segment": "personal",
+  "status": "active",
+  "annual_fee": {
+    "amount": 0,
+    "currency": "CAD",
+    "first_year": 0,
+    "waiver_conditions": null
+  },
+  "apr": {
+    "purchase": {
+      "min": 20.9,
+      "max": 20.9,
+      "type": "fixed"
+    },
+    "cash_advance": {
+      "min": 21.9,
+      "max": 21.9,
+      "type": "fixed"
+    },
+    "notes": "Regular annual rates listed by the issuer."
+  },
+  "fx_fee": {
+    "percent": 2.5,
+    "notes": "Both the Québec and outside-Québec disclosures specify a 2.50% fee on the converted Canadian-dollar amount."
+  },
+  "credit_required": {
+    "score_band": null,
+    "notes": null
+  },
+  "rewards": {
+    "currency": "cashback",
+    "currency_label": "Cash back",
+    "structure": "multi",
+    "base_rate": {
+      "points_per_dollar": 0.5,
+      "description": "0.5% cash back on other eligible purchases."
+    },
+    "categories": [
+      {
+        "label": "Restaurants",
+        "points_per_dollar": 2,
+        "cap": {
+          "amount": 3600,
+          "currency": "CAD",
+          "period": "calendar_year"
+        }
+      },
+      {
+        "label": "Entertainment",
+        "points_per_dollar": 2,
+        "cap": null
+      },
+      {
+        "label": "Alternative transportation",
+        "points_per_dollar": 2,
+        "cap": null
+      },
+      {
+        "label": "Pre-authorized payments",
+        "points_per_dollar": 2,
+        "cap": {
+          "amount": 3600,
+          "currency": "CAD",
+          "period": "calendar_year"
+        }
+      }
+    ],
+    "redemption_notes": "Automatically credited after accumulating CAD 25 in cash back. Capped categories return to the base earning rate for the remainder of the calendar year.",
+    "rate_type": "cashback_percent"
+  },
+  "signup_bonus": null,
+  "benefits": [
+    {
+      "id": "travel-insurance",
+      "title": "Travel insurance",
+      "category": "insurance",
+      "source": "issuer",
+      "description": "Issuing group advertises travel insurance for trips up to 3 days; age, coverage and eligibility limits apply."
+    }
+  ],
+  "travel_perks": null,
+  "official_url": "https://www.desjardins.com/en/credit-cards/cash-back-mastercard.html",
+  "image": {
+    "url": "https://www.desjardins.com/en/credit-cards/_jcr_content/root/container/container/container/container_copy/product_list_8977396/imagef9424d65-f9be-3d96-8cdb-3037ada366a0.coreimg.png/1669746520679/remises-mastercard-en.png",
+    "attribution": "© Desjardins",
+    "local_path": null
+  },
+  "bin_hints": [],
+  "last_verified": "2026-12-04",
+  "sources": [
+    "https://www.desjardins.com/en/credit-cards/cash-back-mastercard.html",
+    "https://www.desjardins.com/en/credit-cards.html",
+    "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/terms-conditions-qc.pdf",
+    "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/terms-conditions-outside-quebec.pdf",
+    "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/cash-back-visa-mastercard-rules.pdf"
+  ],
+  "notes": "Listed for application in the Canadian personal-card catalog. Only the issuer-published card terms are represented; no welcome bonus or network-wide benefit is assumed."
+}
