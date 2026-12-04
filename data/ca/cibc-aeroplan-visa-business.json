@@ -16,8 +16,8 @@
   "annual_fee": {
     "amount": 180,
     "currency": "CAD",
-    "first_year": 180,
-    "waiver_conditions": null
+    "first_year": 0,
+    "waiver_conditions": "Public offer describes fee rebates in each of the first two years subject to eligibility. Standard annual fee is CAD 180 at review; the issuer announces CAD 200 beginning January 12, 2027. Do not treat the future fee as current."
   },
   "apr": {
     "purchase": {
@@ -78,15 +78,23 @@
     "redemption_notes": "Aeroplan points redeem for Air Canada and partner flights and other Aeroplan rewards.",
     "rate_type": "points_multiplier"
   },
-  "signup_bonus": null,
+  "signup_bonus": {
+    "amount": 75000,
+    "unit": "points",
+    "spend_required": 40000,
+    "spend_currency": "CAD",
+    "months": 12,
+    "description": "Public CIBC offer: 10,000 after first purchase, 25,000 after CAD 7,500 in three monthly statement periods, and 40,000 after CAD 40,000 in 12 monthly statement periods, subject to eligibility.",
+    "as_of": "2026-12-04"
+  },
   "benefits": [],
   "travel_perks": null,
-  "official_url": "https://www.cibc.com/en/personal-banking/credit-cards/all-credit-cards/aerogold-visa-card-business.html",
+  "official_url": "https://www.cibc.com/en/business/credit-cards/aeroplan-visa-business.html",
   "image": null,
   "bin_hints": [],
   "last_verified": "2026-10-22",
   "sources": [
-    "https://www.cibc.com/en/personal-banking/credit-cards/all-credit-cards/aerogold-visa-card-business.html"
+    "https://www.cibc.com/en/business/credit-cards/aeroplan-visa-business.html"
   ],
-  "notes": "The issuer page does not name a network package tier, so network_tier is none. Bonus earn rates apply on the first $80,000 in net annual card purchases on the account. Hyatt earns 1 World of Hyatt bonus point per $1 in addition to Aeroplan points."
+  "notes": "The issuer page does not name a network package tier, so network_tier is none. Bonus earn rates apply on the first $80,000 in net annual card purchases on the account. Hyatt earns 1 World of Hyatt bonus point per $1 in addition to Aeroplan points. Checked 2026-12-04: standard and scheduled future annual fee, first-two-years fee rebate and welcome milestones. Only starting APRs were displayed; underlying maximums were not reverified."
 }

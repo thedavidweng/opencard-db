@@ -50,7 +50,43 @@
     },
     "categories": [
       {
-        "label": "Restaurant, grocery, digital media, membership and household utility purchases",
+        "label": "Eligible restaurants",
+        "points_per_dollar": 5,
+        "cap": {
+          "amount": 50000,
+          "currency": "CAD",
+          "period": "year"
+        }
+      },
+      {
+        "label": "Eligible groceries",
+        "points_per_dollar": 5,
+        "cap": {
+          "amount": 50000,
+          "currency": "CAD",
+          "period": "year"
+        }
+      },
+      {
+        "label": "Eligible digital media",
+        "points_per_dollar": 5,
+        "cap": {
+          "amount": 50000,
+          "currency": "CAD",
+          "period": "year"
+        }
+      },
+      {
+        "label": "Eligible memberships",
+        "points_per_dollar": 5,
+        "cap": {
+          "amount": 50000,
+          "currency": "CAD",
+          "period": "year"
+        }
+      },
+      {
+        "label": "Eligible household utilities",
         "points_per_dollar": 5,
         "cap": {
           "amount": 50000,
@@ -80,5 +116,5 @@
   "sources": [
     "https://www.mbna.ca/en/credit-cards/rewards/mbna-rewards-world-elite-mastercard"
   ],
-  "notes": "Additional cardholder fee is $50. Birthday Bonus Points each year equal to 10% of points earned in the prior 12 months, up to 15,000 points. Network tier is World Elite Mastercard per the card name."
+  "notes": "Additional cardholder fee is $50. Birthday Bonus Points each year equal to 10% of points earned in the prior 12 months, up to 15,000 points. Network tier is World Elite Mastercard per the card name. Issuer checked 2026-12-04: CAD 50,000 spend threshold applies separately to each eligible category; the bonus still comprises 20,000 plus 10,000 points under existing conditions."
 }
