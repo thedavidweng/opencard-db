@@ -21,6 +21,14 @@
       ]
     },
     {
+      "id": "banco-popular-de-puerto-rico",
+      "name": "Banco Popular de Puerto Rico",
+      "aliases": [],
+      "domains": [
+        "files.consumerfinance.gov"
+      ]
+    },
+    {
       "id": "bank-of-america",
       "name": "Bank of America",
       "aliases": [
