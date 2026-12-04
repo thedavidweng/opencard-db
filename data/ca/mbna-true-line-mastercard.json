@@ -1,0 +1,66 @@
+{
+  "id": "ca-mbna-true-line-mastercard",
+  "schema_version": "1.0.0",
+  "name": "MBNA True Line Mastercard",
+  "localized_names": {
+    "en": "MBNA True Line Mastercard"
+  },
+  "country": "ca",
+  "issuer": "MBNA",
+  "issuer_id": "mbna",
+  "network": "mastercard",
+  "network_tier": "none",
+  "type": "credit",
+  "segment": "personal",
+  "status": "active",
+  "annual_fee": {
+    "amount": 0,
+    "currency": "CAD",
+    "first_year": 0,
+    "waiver_conditions": null
+  },
+  "apr": {
+    "purchase": {
+      "min": 12.99,
+      "max": 12.99,
+      "type": null
+    },
+    "cash_advance": {
+      "min": 24.99,
+      "max": 24.99,
+      "type": null
+    },
+    "notes": "Ontario comparison: standard balance-transfer AIR 17.99%. MBNA states rates and fees may vary by region. For the no-fee True Line card, the reviewed offer advertises a 0% balance-transfer APR for 12 statement periods on eligible transfers made within 90 days (3% transfer fee on the application offer)."
+  },
+  "fx_fee": {
+    "percent": null,
+    "notes": null
+  },
+  "credit_required": {
+    "score_band": null,
+    "notes": "Canadian resident and age of majority in province or territory, subject to issuer approval."
+  },
+  "rewards": {
+    "currency": "none",
+    "currency_label": "No rewards",
+    "structure": "single",
+    "base_rate": {
+      "points_per_dollar": null,
+      "description": "No purchase rewards programme."
+    },
+    "categories": [],
+    "redemption_notes": null
+  },
+  "signup_bonus": null,
+  "benefits": [],
+  "travel_perks": null,
+  "official_url": "https://www.mbna.ca/en/credit-cards/low-interest/true-line-mastercard",
+  "image": null,
+  "bin_hints": [],
+  "last_verified": "2026-12-04",
+  "sources": [
+    "https://www.mbna.ca/en/credit-cards/low-interest/true-line-mastercard",
+    "https://www.mbna.ca/en/credit-cards/compare-cards"
+  ],
+  "notes": "Listed for application in the issuer product page. The trade name alone is not used to infer a Mastercard benefit tier."
+}
