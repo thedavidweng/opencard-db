@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "card_count": 548,
+  "card_count": 568,
   "countries": [
     "ca",
     "cn",
@@ -8,8 +8,8 @@
   ],
   "art_grades": {
     "apple-pay": 0,
-    "issuer": 235,
-    "none": 313
+    "issuer": 243,
+    "none": 325
   },
-  "generated_at": "2026-11-30T17:45:03.337Z"
+  "generated_at": "2026-12-04T20:37:08.778Z"
 }
