@@ -11,7 +11,7 @@
     "typecheck": "bun run types && tsc --noEmit"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "2.0.0-rc.3",
+    "@cloudflare/vite-plugin": "2.0.0-rc.6",
     "cf": "1.0.0-rc.2",
     "typescript": "^7.0.2",
     "vite": "8.4.0"
