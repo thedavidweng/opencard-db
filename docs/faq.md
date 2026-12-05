@@ -147,4 +147,4 @@ path — Optimize Images never runs unless a raster is in the diff.
 ---
 
 Still stuck? Re-read the [domain rules](contributing.md) and
-[CONTEXT.md](../CONTEXT.md), or open a **Report incorrect data** / discussion issue.
+[GLOSSARY.md](../GLOSSARY.md), or open a **Report incorrect data** / discussion issue.

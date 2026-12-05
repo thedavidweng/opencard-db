@@ -59,7 +59,7 @@ Pick a snapshot from around the card's `last_verified` date and swap the source 
 that snapshot URL (`https://web.archive.org/web/<timestamp>/<original>`). The
 validator unwraps archived official pages, so a snapshot counts as a valid Source.
 
-## Domain rules (see CONTEXT.md)
+## Domain rules (see GLOSSARY.md)
 
 - **Issuer** ≠ **Network** (e.g. Scotiabank + Amex)
 - Product names (Cobalt, Gold, Platinum) go in `name`, not `network_tier`

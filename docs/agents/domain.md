@@ -4,12 +4,12 @@ How the engineering skills should consume this repo's domain documentation when 
 
 ## Before exploring, read these
 
-- **`CONTEXT.md`** at the repo root (ubiquitous language / glossary).
-- **`CONTEXT-MAP.md`** at the repo root if it exists — it points at one `CONTEXT.md` per context. Read each one relevant to the topic.
+- **`GLOSSARY.md`** at the repo root (ubiquitous language / glossary).
+- **`GLOSSARY-MAP.md`** at the repo root if it exists — it points at one `GLOSSARY.md` per context. Read each one relevant to the topic.
 - **`docs/adr/`** — read ADRs that touch the area you're about to work in.
 - **Product specs (PRDs)** — GitHub Issues labelled `ready-for-agent` (or the active feature issue). Canonical v1 spec: [Spec: OpenCard DB v1 production system](https://github.com/thedavidweng/opencard-db/issues/10). Specs are **not** stored as Superpowers files under `docs/superpowers/`.
 
-If CONTEXT/ADRs don't exist for a topic, **proceed silently** and create them via domain-modeling when terms or decisions crystallise. Prefer the glossary vocabulary over synonyms.
+If GLOSSARY/ADRs don't exist for a topic, **proceed silently** and create them via domain-modeling when terms or decisions crystallise. Prefer the glossary vocabulary over synonyms.
 
 ## File structure
 
@@ -17,7 +17,7 @@ Single-context repo:
 
 ```
 /
-├── CONTEXT.md                 ← glossary (lazy if empty project)
+├── GLOSSARY.md                ← glossary (lazy if empty project)
 ├── docs/
 │   ├── adr/                   ← architecture decision records
 │   └── agents/                ← issue tracker, triage, domain consumer rules
@@ -32,7 +32,7 @@ Product specs live as **GitHub Issues**, not as markdown under docs/.
 
 ## Use the glossary's vocabulary
 
-When your output names a domain concept (in an issue title, a refactor proposal, a hypothesis, a test name), use the term as defined in `CONTEXT.md`. Prefer design terms: **Card**, **Card Id**, **Network Tier**, **Issuer**, **Benefit Source**, **Source**, **Last Verified**.
+When your output names a domain concept (in an issue title, a refactor proposal, a hypothesis, a test name), use the term as defined in `GLOSSARY.md`. Prefer design terms: **Card**, **Card Id**, **Network Tier**, **Issuer**, **Benefit Source**, **Source**, **Last Verified**.
 
 ## Flag ADR conflicts
 

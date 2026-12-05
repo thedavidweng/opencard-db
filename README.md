@@ -146,7 +146,7 @@ bun run build:indexes   # writes dist/indexes/
 |----------|------|
 | [Spec: OpenCard DB v1](https://github.com/thedavidweng/opencard-db/issues/10) | Product PRD |
 | [Map: OpenCard DB v1 production system](https://github.com/thedavidweng/opencard-db/issues/1) | Implementation map |
-| [`CONTEXT.md`](CONTEXT.md) | Domain glossary |
+| [`GLOSSARY.md`](GLOSSARY.md) | Domain glossary |
 | [`docs/adr/`](docs/adr/) | Architecture decisions |
 
 ## License
