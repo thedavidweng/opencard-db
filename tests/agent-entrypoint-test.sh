@@ -22,8 +22,19 @@ rejects "$checkout" 'regular root AGENTS.md'
 rm "$checkout/AGENTS.md"
 touch "$checkout/AGENTS.md"
 git -C "$checkout" add AGENTS.md
+git -C "$checkout" -c user.name=Test -c user.email=test@example.invalid commit -qm fixture
+git -C "$checkout" rm --cached -q AGENTS.md
+rejects "$checkout" 'regular root AGENTS.md'
+git -C "$checkout" add AGENTS.md
+rm "$checkout/AGENTS.md"
+ln -s missing "$checkout/AGENTS.md"
+git -C "$checkout" add AGENTS.md
+rm "$checkout/AGENTS.md"
+touch "$checkout/AGENTS.md"
+rejects "$checkout" 'regular root AGENTS.md'
+git -C "$checkout" add AGENTS.md
 
-for path in CONTEXT.md nested/AGENTS.md 'nested path/CLAUDE.md' sub/.cursor/rules/scoped/policy.mdc; do
+for path in CONTEXT.md nested/AGENTS.md 'nested path/CLAUDE.md' sub/deep/.cursor/rules/scoped/policy.mdc sub/deep/.clinerules/style.md; do
   mkdir -p "$checkout/$(dirname "$path")"
   touch "$checkout/$path"
   bash "$checker" "$checkout"
