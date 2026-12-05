@@ -1,0 +1,121 @@
+{
+  "id": "ca-mbna-rewards-platinum-plus-mastercard",
+  "schema_version": "1.0.0",
+  "name": "MBNA Rewards Platinum Plus Mastercard",
+  "localized_names": {
+    "en": "MBNA Rewards Platinum Plus Mastercard"
+  },
+  "country": "ca",
+  "issuer": "MBNA",
+  "issuer_id": "mbna",
+  "network": "mastercard",
+  "network_tier": "none",
+  "type": "credit",
+  "segment": "personal",
+  "status": "active",
+  "annual_fee": {
+    "amount": 0,
+    "currency": "CAD",
+    "first_year": 0,
+    "waiver_conditions": null
+  },
+  "apr": {
+    "purchase": {
+      "min": 21.99,
+      "max": 21.99,
+      "type": null
+    },
+    "cash_advance": {
+      "min": 22.99,
+      "max": 22.99,
+      "type": null
+    },
+    "notes": "Ontario comparison: standard balance-transfer AIR 22.99%. MBNA states rates and fees may vary by region."
+  },
+  "fx_fee": {
+    "percent": null,
+    "notes": null
+  },
+  "credit_required": {
+    "score_band": null,
+    "notes": "Canadian resident and age of majority in province or territory, subject to issuer approval."
+  },
+  "rewards": {
+    "currency": "mbna_rewards_points",
+    "currency_label": "MBNA Rewards Points",
+    "structure": "multi",
+    "base_rate": {
+      "points_per_dollar": 1,
+      "description": "One point per CAD on other eligible purchases."
+    },
+    "categories": [
+      {
+        "label": "Restaurants",
+        "points_per_dollar": 2,
+        "cap": {
+          "amount": 10000,
+          "currency": "CAD",
+          "period": "year"
+        }
+      },
+      {
+        "label": "Groceries",
+        "points_per_dollar": 2,
+        "cap": {
+          "amount": 10000,
+          "currency": "CAD",
+          "period": "year"
+        }
+      },
+      {
+        "label": "Digital media",
+        "points_per_dollar": 2,
+        "cap": {
+          "amount": 10000,
+          "currency": "CAD",
+          "period": "year"
+        }
+      },
+      {
+        "label": "Memberships",
+        "points_per_dollar": 2,
+        "cap": {
+          "amount": 10000,
+          "currency": "CAD",
+          "period": "year"
+        }
+      },
+      {
+        "label": "Household utilities",
+        "points_per_dollar": 2,
+        "cap": {
+          "amount": 10000,
+          "currency": "CAD",
+          "period": "year"
+        }
+      }
+    ],
+    "redemption_notes": "Redeem for eligible options such as travel, cash back and merchandise; values depend on redemption.",
+    "rate_type": "points_multiplier"
+  },
+  "signup_bonus": {
+    "amount": 10000,
+    "unit": "points",
+    "spend_required": 500,
+    "spend_currency": "CAD",
+    "months": 3,
+    "description": "5,000 points after CAD 500 of eligible purchases in the first 90 days; a separate 5,000 after enrolling in paperless statements within the first 90 days. Eligible accelerated categories earn 4 points per CAD in the first 90 days, then 2 per CAD, with a CAD 10,000 annual spend cap per category.",
+    "as_of": "2026-12-04"
+  },
+  "benefits": [],
+  "travel_perks": null,
+  "official_url": "https://www.mbna.ca/en/credit-cards/rewards/mbna-rewards-mastercard",
+  "image": null,
+  "bin_hints": [],
+  "last_verified": "2026-12-04",
+  "sources": [
+    "https://www.mbna.ca/en/credit-cards/rewards/mbna-rewards-mastercard",
+    "https://www.mbna.ca/en/credit-cards/compare-cards"
+  ],
+  "notes": "Listed for application in the issuer product page. The trade name alone is not used to infer a Mastercard benefit tier."
+}

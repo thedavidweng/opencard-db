@@ -19,7 +19,13 @@
     "ca-cibc-costco-business-mastercard",
     "ca-cibc-costco-mastercard",
     "ca-cibc-costco-world-mastercard",
+    "ca-desjardins-cash-back-mastercard",
+    "ca-desjardins-cash-back-world-elite-mastercard",
+    "ca-desjardins-odyssey-world-elite-mastercard",
+    "ca-mbna-rewards-platinum-plus-mastercard",
     "ca-mbna-rewards-world-elite-mastercard",
+    "ca-mbna-true-line-gold-mastercard",
+    "ca-mbna-true-line-mastercard",
     "ca-national-bank-world-elite-mastercard",
     "ca-neo-mastercard",
     "ca-neo-united-mileageplus-world-elite-mastercard",
@@ -195,6 +201,7 @@
     "ca-scotiabank-amex",
     "ca-scotiabank-gold-amex",
     "ca-scotiabank-platinum-amex",
+    "cn-bank-of-nanjing-amex-dream",
     "cn-icbc-amex-platinum",
     "us-amex-amazon-business",
     "us-amex-blue-business-cash",
@@ -206,6 +213,8 @@
     "us-amex-business-green",
     "us-amex-business-platinum",
     "us-amex-cash-magnet",
+    "us-amex-corporate-gold",
+    "us-amex-corporate-green",
     "us-amex-corporate-platinum",
     "us-amex-delta-skymiles-blue",
     "us-amex-delta-skymiles-gold",
@@ -273,6 +282,11 @@
     "ca-cibc-dividend-platinum-visa",
     "ca-cibc-dividend-visa",
     "ca-cibc-dividend-visa-infinite",
+    "ca-desjardins-bonus-visa",
+    "ca-desjardins-cash-back-visa",
+    "ca-desjardins-flexi-visa",
+    "ca-desjardins-odyssey-gold-visa",
+    "ca-desjardins-odyssey-visa-infinite-privilege",
     "ca-manulife-bank-visa-infinite",
     "ca-manulife-bank-visa-platinum",
     "ca-more-rewards-rbc-visa",
@@ -324,6 +338,8 @@
     "us-aod-fcu-visa-signature",
     "us-aven-home-equity-visa",
     "us-aven-rewards-visa",
+    "us-banco-popular-avianca-vida-visa",
+    "us-banco-popular-avianca-vuela-visa",
     "us-bank-of-america-air-france-klm",
     "us-bank-of-america-alaska-airlines-business",
     "us-bank-of-america-alaska-airlines-visa-platinum-plus",
@@ -451,6 +467,7 @@
     "us-penfed-pathfinder",
     "us-penfed-platinum-rewards",
     "us-penfed-power-cash-rewards",
+    "us-penfed-promise-visa",
     "us-pnc-cash-rewards-visa",
     "us-pnc-cash-rewards-visa-signature-business",
     "us-pnc-cash-unlimited-visa",
@@ -522,10 +539,14 @@
     "us-wescom-bruin-edge-visa"
   ],
   "unionpay": [
+    "cn-bank-of-nanjing-unionpay-borderless-platinum",
     "cn-ccb-unionpay-diamond",
     "cn-cmb-classic-platinum",
     "us-icbc-us-preferred-unionpay-gold",
     "us-icbc-us-premier-unionpay-platinum"
+  ],
+  "jcb": [
+    "cn-cmb-jcb-all-currency"
   ],
   "other": [
     "us-bh-payboo-credit-card",
@@ -551,6 +572,7 @@
     "us-ulta-beauty-rewards-credit-card"
   ],
   "discover": [
+    "us-capital-one-discover-it-balance-transfer",
     "us-discover-it-cash-back",
     "us-discover-it-chrome",
     "us-discover-it-miles",

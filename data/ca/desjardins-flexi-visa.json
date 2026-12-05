@@ -1,0 +1,80 @@
+{
+  "id": "ca-desjardins-flexi-visa",
+  "schema_version": "1.0.0",
+  "name": "Flexi Visa",
+  "localized_names": {
+    "en": "Flexi Visa"
+  },
+  "country": "ca",
+  "issuer": "Desjardins",
+  "issuer_id": "desjardins",
+  "network": "visa",
+  "network_tier": "none",
+  "type": "credit",
+  "segment": "personal",
+  "status": "active",
+  "annual_fee": {
+    "amount": 0,
+    "currency": "CAD",
+    "first_year": 0,
+    "waiver_conditions": null
+  },
+  "apr": {
+    "purchase": {
+      "min": 10.9,
+      "max": 10.9,
+      "type": "fixed"
+    },
+    "cash_advance": {
+      "min": 12.9,
+      "max": 12.9,
+      "type": "fixed"
+    },
+    "notes": "These are the regular rates. The disclosure separately describes a 19.90% late-payment rate and financing terms."
+  },
+  "fx_fee": {
+    "percent": 2.5,
+    "notes": "Both the Québec and outside-Québec disclosures specify a 2.50% fee on the converted Canadian-dollar amount."
+  },
+  "credit_required": {
+    "score_band": null,
+    "notes": null
+  },
+  "rewards": {
+    "currency": "none",
+    "currency_label": "No rewards",
+    "structure": "single",
+    "base_rate": {
+      "points_per_dollar": null,
+      "description": "No purchase rewards program is presented for this low-rate card."
+    },
+    "categories": [],
+    "redemption_notes": null
+  },
+  "signup_bonus": null,
+  "benefits": [
+    {
+      "id": "travel-insurance",
+      "title": "Travel insurance",
+      "category": "insurance",
+      "source": "issuer",
+      "description": "Issuing group advertises travel insurance for trips up to 3 days; age, coverage and eligibility limits apply."
+    }
+  ],
+  "travel_perks": null,
+  "official_url": "https://www.desjardins.com/en/credit-cards/flexi-visa.html",
+  "image": {
+    "url": "https://www.desjardins.com/en/credit-cards/_jcr_content/root/container/container/container/container_copy/product_list_8977396/image737e53eb-5e94-3afb-a371-7d029559ae02.coreimg.png/1701794529212/flexi-visa-en.png",
+    "attribution": "© Desjardins",
+    "local_path": null
+  },
+  "bin_hints": [],
+  "last_verified": "2026-12-04",
+  "sources": [
+    "https://www.desjardins.com/en/credit-cards/flexi-visa.html",
+    "https://www.desjardins.com/en/credit-cards.html",
+    "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/flexi-terms-conditions-qc.pdf",
+    "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/flexi-terms-conditions-outside-quebec.pdf"
+  ],
+  "notes": "Listed for application in the Canadian personal-card catalog. Only the issuer-published card terms are represented; no welcome bonus or network-wide benefit is assumed."
+}

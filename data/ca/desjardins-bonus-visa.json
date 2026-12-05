@@ -1,0 +1,111 @@
+{
+  "id": "ca-desjardins-bonus-visa",
+  "schema_version": "1.0.0",
+  "name": "Bonus Visa",
+  "localized_names": {
+    "en": "Bonus Visa"
+  },
+  "country": "ca",
+  "issuer": "Desjardins",
+  "issuer_id": "desjardins",
+  "network": "visa",
+  "network_tier": "none",
+  "type": "credit",
+  "segment": "personal",
+  "status": "active",
+  "annual_fee": {
+    "amount": 0,
+    "currency": "CAD",
+    "first_year": 0,
+    "waiver_conditions": null
+  },
+  "apr": {
+    "purchase": {
+      "min": 20.9,
+      "max": 20.9,
+      "type": "fixed"
+    },
+    "cash_advance": {
+      "min": 21.9,
+      "max": 21.9,
+      "type": "fixed"
+    },
+    "notes": "Regular annual rates listed by the issuer."
+  },
+  "fx_fee": {
+    "percent": 2.5,
+    "notes": "Both the Québec and outside-Québec disclosures specify a 2.50% fee on the converted Canadian-dollar amount."
+  },
+  "credit_required": {
+    "score_band": null,
+    "notes": null
+  },
+  "rewards": {
+    "currency": "bonusdollars",
+    "currency_label": "BONUSDOLLARS",
+    "structure": "multi",
+    "base_rate": {
+      "points_per_dollar": 0.5,
+      "description": "0.5 BONUSDOLLARS per CAD 1 in other eligible purchases."
+    },
+    "categories": [
+      {
+        "label": "Restaurants",
+        "points_per_dollar": 2,
+        "cap": {
+          "amount": 3600,
+          "currency": "CAD",
+          "period": "calendar_year"
+        }
+      },
+      {
+        "label": "Entertainment",
+        "points_per_dollar": 2,
+        "cap": null
+      },
+      {
+        "label": "Alternative transportation",
+        "points_per_dollar": 2,
+        "cap": null
+      },
+      {
+        "label": "Pre-authorized payments",
+        "points_per_dollar": 2,
+        "cap": {
+          "amount": 3600,
+          "currency": "CAD",
+          "period": "calendar_year"
+        }
+      }
+    ],
+    "redemption_notes": "One BONUSDOLLARS is redeemable for CAD 1 of eligible rewards; see program rules. Capped categories return to the base earning rate for the remainder of the calendar year.",
+    "rate_type": "points_multiplier"
+  },
+  "signup_bonus": null,
+  "benefits": [
+    {
+      "id": "travel-insurance",
+      "title": "Travel insurance",
+      "category": "insurance",
+      "source": "issuer",
+      "description": "Issuing group advertises travel insurance for trips up to 3 days; age, coverage and eligibility limits apply."
+    }
+  ],
+  "travel_perks": null,
+  "official_url": "https://www.desjardins.com/en/credit-cards/bonus-visa.html",
+  "image": {
+    "url": "https://www.desjardins.com/en/credit-cards/_jcr_content/root/container/container/container/container_copy/product_list_8977396/imagebc5ea13e-9847-37d1-b6d7-58f94bb3e010.coreimg.png/1701794528018/boni-visa-en.png",
+    "attribution": "© Desjardins",
+    "local_path": null
+  },
+  "bin_hints": [],
+  "last_verified": "2026-12-04",
+  "sources": [
+    "https://www.desjardins.com/en/credit-cards/bonus-visa.html",
+    "https://www.desjardins.com/en/credit-cards.html",
+    "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/terms-conditions-qc.pdf",
+    "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/terms-conditions-outside-quebec.pdf",
+    "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/bonus-visa-bonusdollars-rules.pdf"
+  ],
+  "notes": "Listed for application in the Canadian personal-card catalog. Only the issuer-published card terms are represented; no welcome bonus or network-wide benefit is assumed."
+}

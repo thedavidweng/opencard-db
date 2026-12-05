@@ -21,16 +21,16 @@
   },
   "apr": {
     "purchase": {
-      "min": 19.49,
-      "max": 29.49,
-      "type": "variable"
-    },
-    "cash_advance": {
-      "min": 29.74,
+      "min": 19.74,
       "max": 29.74,
       "type": "variable"
     },
-    "notes": "0% introductory APR for 12 billing cycles on balance transfers within 45 days of account opening, then 19.49% to 29.49%. Cash advance APR 29.74% variable. Minimum monthly interest charge $1.00. Balance transfer fee 5% (min $5). Cash advance fee 5% (min $10)."
+    "cash_advance": {
+      "min": 29.99,
+      "max": 29.99,
+      "type": "variable"
+    },
+    "notes": "0% introductory APR for 12 billing cycles on balance transfers within 45 days of account opening, then 19.74% to 29.74%. Cash advance APR 29.99% variable. Minimum monthly interest charge $1.00. Balance transfer fee 5% (min $5). Cash advance fee 5% (min $10). Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.74%–29.74%; cash advance APR 29.99%. Pricing only unless the card notes identify other rechecked fields."
   },
   "fx_fee": {
     "percent": 0.0,
@@ -195,5 +195,5 @@
   "sources": [
     "https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/"
   ],
-  "notes": "Verified from official Barclays product page. Annual fee $499, purchase APR 19.49%-29.49% variable, cash advance 29.74% variable, FX fee 0%. Rewards: 3X Skywards Miles on Emirates, 2X on travel, 1X on all other. 70,000 bonus miles after $3,000 spend in 90 days + Emirates Gold tier first year. Priority Pass Select lounge access, Global Entry/TSA PreCheck credit up to $120/5yr, 10,000 anniversary bonus miles after $30,000 spend."
+  "notes": "Verified from official Barclays product page. Annual fee $499, FX fee 0%. Rewards: 3X Skywards Miles on Emirates, 2X on travel, 1X on all other. 70,000 bonus miles after $3,000 spend in 90 days + Emirates Gold tier first year. Priority Pass Select lounge access, Global Entry/TSA PreCheck credit up to $120/5yr, 10,000 anniversary bonus miles after $30,000 spend."
 }

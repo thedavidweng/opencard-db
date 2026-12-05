@@ -1,7 +1,10 @@
 {
   "mbna": [
     "ca-amazon-ca-rewards-mastercard",
-    "ca-mbna-rewards-world-elite-mastercard"
+    "ca-mbna-rewards-platinum-plus-mastercard",
+    "ca-mbna-rewards-world-elite-mastercard",
+    "ca-mbna-true-line-gold-mastercard",
+    "ca-mbna-true-line-mastercard"
   ],
   "amex": [
     "ca-amex-aeroplan",
@@ -28,6 +31,8 @@
     "us-amex-business-green",
     "us-amex-business-platinum",
     "us-amex-cash-magnet",
+    "us-amex-corporate-gold",
+    "us-amex-corporate-green",
     "us-amex-corporate-platinum",
     "us-amex-delta-skymiles-blue",
     "us-amex-delta-skymiles-gold",
@@ -89,6 +94,7 @@
     "ca-capital-one-quicksilver-world-elite-mastercard",
     "ca-capital-one-quicksilver-world-mastercard",
     "ca-capital-one-smart-rewards-mastercard",
+    "us-capital-one-discover-it-balance-transfer",
     "us-capital-one-key-rewards-visa",
     "us-capital-one-platinum",
     "us-capital-one-platinum-secured",
@@ -135,6 +141,16 @@
     "ca-cibc-dividend-platinum-visa",
     "ca-cibc-dividend-visa",
     "ca-cibc-dividend-visa-infinite"
+  ],
+  "desjardins": [
+    "ca-desjardins-bonus-visa",
+    "ca-desjardins-cash-back-mastercard",
+    "ca-desjardins-cash-back-visa",
+    "ca-desjardins-cash-back-world-elite-mastercard",
+    "ca-desjardins-flexi-visa",
+    "ca-desjardins-odyssey-gold-visa",
+    "ca-desjardins-odyssey-visa-infinite-privilege",
+    "ca-desjardins-odyssey-world-elite-mastercard"
   ],
   "manulife-bank": [
     "ca-manulife-bank-visa-infinite",
@@ -228,11 +244,16 @@
     "ca-wealthsimple-visa-infinite-plus",
     "ca-wealthsimple-visa-infinite-privilege"
   ],
+  "bank-of-nanjing": [
+    "cn-bank-of-nanjing-amex-dream",
+    "cn-bank-of-nanjing-unionpay-borderless-platinum"
+  ],
   "ccb": [
     "cn-ccb-unionpay-diamond"
   ],
   "cmb": [
-    "cn-cmb-classic-platinum"
+    "cn-cmb-classic-platinum",
+    "cn-cmb-jcb-all-currency"
   ],
   "icbc": [
     "cn-icbc-amex-platinum",
@@ -277,6 +298,10 @@
     "us-aven-rewards-visa",
     "us-onepay-builder-card",
     "us-robinhood-gold-card"
+  ],
+  "banco-popular-de-puerto-rico": [
+    "us-banco-popular-avianca-vida-visa",
+    "us-banco-popular-avianca-vuela-visa"
   ],
   "bank-of-america": [
     "us-bank-of-america-air-france-klm",
@@ -550,7 +575,8 @@
     "us-penfed-pathfinder",
     "us-penfed-platinum-rewards",
     "us-penfed-power-cash-rewards",
-    "us-penfed-premium-travel-rewards"
+    "us-penfed-premium-travel-rewards",
+    "us-penfed-promise-visa"
   ],
   "pnc": [
     "us-pnc-cash-rewards-visa",

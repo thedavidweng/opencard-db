@@ -1,0 +1,74 @@
+{
+  "id": "us-amex-corporate-gold",
+  "schema_version": "1.0.0",
+  "name": "American Express Corporate Gold Card",
+  "localized_names": {
+    "en": "American Express Corporate Gold Card"
+  },
+  "country": "us",
+  "issuer": "American Express",
+  "issuer_id": "amex",
+  "network": "amex",
+  "network_tier": "none",
+  "type": "charge",
+  "segment": "corporate",
+  "status": "active",
+  "annual_fee": {
+    "amount": 250,
+    "currency": "USD",
+    "first_year": null,
+    "waiver_conditions": null
+  },
+  "fx_fee": {
+    "percent": null,
+    "notes": null
+  },
+  "credit_required": {
+    "score_band": null,
+    "notes": "Available through an approved American Express Corporate Card programme and the employer, not a personal application."
+  },
+  "rewards": {
+    "currency": "unknown",
+    "structure": "single",
+    "base_rate": {
+      "points_per_dollar": null,
+      "description": "No universal base rewards earn rate verified for all corporate accounts."
+    },
+    "categories": [],
+    "redemption_notes": null
+  },
+  "signup_bonus": null,
+  "benefits": [
+    {
+      "id": "hilton-honors-silver",
+      "title": "Hilton Honors Silver status",
+      "category": "other",
+      "source": "issuer",
+      "description": "Complimentary Hilton Honors Silver is advertised for eligible cardmembers. Enrollment and programme terms apply."
+    },
+    {
+      "id": "uber-cash",
+      "title": "Uber Cash on eligible business charges",
+      "category": "other",
+      "source": "issuer",
+      "description": "5% Uber Cash on eligible Uber business rides and Uber Eats orders charged to the card after enrollment. Uber Cash is a partner reward, not a general statement credit."
+    },
+    {
+      "id": "airline-fee-credit",
+      "title": "Airline incidental fee credit",
+      "category": "credit",
+      "source": "issuer",
+      "description": "Up to USD 100 per calendar year for qualifying incidental fees charged on business trips with a selected eligible airline. Issuer enrollment and transaction restrictions apply."
+    }
+  ],
+  "travel_perks": null,
+  "official_url": "https://www.americanexpress.com/en-us/business/corporate/more-corporate-cards/gold-card/",
+  "image": null,
+  "bin_hints": [],
+  "last_verified": "2026-12-04",
+  "sources": [
+    "https://www.americanexpress.com/en-us/business/corporate/more-corporate-cards/gold-card/",
+    "https://secure.cmax.americanexpress.com/Internet/US/Corporate/AtWork/Files/Forms/CorpCard_Cardmember_Agreement.pdf"
+  ],
+  "notes": "Dedicated US corporate card, separate from personal and small-business products. The corporate cardmember agreement payment section requires payment of all charges on receipt of a billing statement. The current product page, not historical fees in the posted agreement, is used for the annual fee."
+}

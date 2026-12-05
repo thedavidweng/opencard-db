@@ -21,16 +21,16 @@
   },
   "apr": {
     "purchase": {
-      "min": 19.49,
-      "max": 29.49,
-      "type": "variable"
-    },
-    "cash_advance": {
-      "min": 29.74,
+      "min": 19.74,
       "max": 29.74,
       "type": "variable"
     },
-    "notes": "0% introductory APR for 12 billing cycles on balance transfers within 45 days of account opening, then 19.49% to 29.49%. Cash advance APR 29.74% variable. Minimum monthly interest charge $1.00. Balance transfer fee 5% (min $5). Cash advance fee 5% (min $10)."
+    "cash_advance": {
+      "min": 29.99,
+      "max": 29.99,
+      "type": "variable"
+    },
+    "notes": "0% introductory APR for 12 billing cycles on balance transfers within 45 days of account opening, then 19.74% to 29.74%. Cash advance APR 29.99% variable. Minimum monthly interest charge $1.00. Balance transfer fee 5% (min $5). Cash advance fee 5% (min $10). Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.74%–29.74%; cash advance APR 29.99%. Pricing only unless the card notes identify other rechecked fields."
   },
   "fx_fee": {
     "percent": 0.0,
@@ -163,5 +163,5 @@
   "sources": [
     "https://cards.barclaycardus.com/banking/cards/breeze-airways/"
   ],
-  "notes": "Verified from official Barclays product page. Annual fee $89, purchase APR 19.49%-29.49% variable, cash advance 29.74% variable, FX fee 0%. Rewards: up to 10X BreezePoints on Nicer/Nicest Bundles, up to 4X on Nice Bundles, 2X on grocery/restaurant, 1X on all other. 30,000 bonus BreezePoints ($300 value) + Breezy 1 benefits after $1,000 spend in 90 days. 7,500 anniversary bonus BreezePoints annually."
+  "notes": "Verified from official Barclays product page. Annual fee $89, FX fee 0%. Rewards: up to 10X BreezePoints on Nicer/Nicest Bundles, up to 4X on Nice Bundles, 2X on grocery/restaurant, 1X on all other. 30,000 bonus BreezePoints ($300 value) + Breezy 1 benefits after $1,000 spend in 90 days. 7,500 anniversary bonus BreezePoints annually."
 }

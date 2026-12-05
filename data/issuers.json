@@ -21,6 +21,14 @@
       ]
     },
     {
+      "id": "banco-popular-de-puerto-rico",
+      "name": "Banco Popular de Puerto Rico",
+      "aliases": [],
+      "domains": [
+        "files.consumerfinance.gov"
+      ]
+    },
+    {
       "id": "bank-of-america",
       "name": "Bank of America",
       "aliases": [
@@ -31,6 +39,15 @@
         "bankofamerica.com",
         "airfrance.us",
         "neamb.com"
+      ]
+    },
+    {
+      "id": "bank-of-nanjing",
+      "name": "南京银行",
+      "aliases": [],
+      "domains": [
+        "njcb.com.cn",
+        "unionpay.com"
       ]
     },
     {
@@ -48,7 +65,8 @@
         "hollandamericavisa.com",
         "pricelinevisa.com",
         "rcimastercard.com",
-        "flyfrontier.com"
+        "flyfrontier.com",
+        "citicards.citi.com"
       ]
     },
     {
@@ -68,7 +86,8 @@
       "domains": [
         "capitalone.com",
         "mastercard.com",
-        "capitalone.ca"
+        "capitalone.ca",
+        "discover.com"
       ]
     },
     {
@@ -144,6 +163,14 @@
         "ulta.com",
         "bhphotovideo.com",
         "files.consumerfinance.gov"
+      ]
+    },
+    {
+      "id": "desjardins",
+      "name": "Desjardins",
+      "aliases": [],
+      "domains": [
+        "desjardins.com"
       ]
     },
     {
@@ -236,7 +263,8 @@
       "name": "Scotiabank",
       "aliases": [],
       "domains": [
-        "scotiabank.com"
+        "scotiabank.com",
+        "visa.ca"
       ]
     },
     {

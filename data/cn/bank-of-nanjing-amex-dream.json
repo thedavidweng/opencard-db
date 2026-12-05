@@ -1,0 +1,54 @@
+{
+  "id": "cn-bank-of-nanjing-amex-dream",
+  "schema_version": "1.0.0",
+  "name": "南京银行美国运通Dream信用卡",
+  "localized_names": {
+    "zh-Hans": "南京银行美国运通Dream信用卡",
+    "en": "Bank of Nanjing American Express Dream Credit Card"
+  },
+  "country": "cn",
+  "issuer": "南京银行",
+  "issuer_id": "bank-of-nanjing",
+  "network": "amex",
+  "network_tier": "none",
+  "type": "credit",
+  "segment": "personal",
+  "status": "active",
+  "annual_fee": {
+    "amount": 0,
+    "currency": "CNY",
+    "first_year": 0,
+    "waiver_conditions": "南京银行产品页注明终身免年费。"
+  },
+  "fx_fee": {
+    "percent": null,
+    "notes": null
+  },
+  "credit_required": {
+    "score_band": null,
+    "notes": "主卡申请人须年满18周岁，在南京银行经营区域内长期工作或居住，有稳定合法收入及良好信用记录；以发卡行审批为准。"
+  },
+  "rewards": {
+    "currency": "cashback",
+    "currency_label": "消费返现",
+    "structure": "single",
+    "base_rate": {
+      "points_per_dollar": 0.1,
+      "description": "符合规则的消费返现0.1%（1‰），每月最高返现人民币1,000元；相应消费不另计积分。"
+    },
+    "categories": [],
+    "redemption_notes": null,
+    "rate_type": "cashback_percent"
+  },
+  "signup_bonus": null,
+  "benefits": [],
+  "travel_perks": null,
+  "official_url": "https://www.njcb.com.cn/njcb/grjr/_301371/ylkcpjs/mgytdreamxyk/index.html",
+  "image": null,
+  "bin_hints": [],
+  "last_verified": "2026-12-04",
+  "sources": [
+    "https://www.njcb.com.cn/njcb/grjr/_301371/ylkcpjs/mgytdreamxyk/index.html"
+  ],
+  "notes": "银行产品页给出申请联系电话；人民币结算。未从营销名 Dream 推断运通卡等级。另有南京银行 N Card 运通产品线索，但未把它当成本卡别名或独立信用卡。"
+}

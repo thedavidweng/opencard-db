@@ -28,6 +28,13 @@
     "ca-cibc-costco-business-mastercard",
     "ca-cibc-costco-mastercard",
     "ca-cibc-dividend-visa",
+    "ca-desjardins-bonus-visa",
+    "ca-desjardins-cash-back-mastercard",
+    "ca-desjardins-cash-back-visa",
+    "ca-desjardins-flexi-visa",
+    "ca-mbna-rewards-platinum-plus-mastercard",
+    "ca-mbna-true-line-gold-mastercard",
+    "ca-mbna-true-line-mastercard",
     "ca-more-rewards-rbc-visa",
     "ca-neo-mastercard",
     "ca-pc-mastercard",
@@ -58,6 +65,8 @@
     "ca-td-us-dollar-visa",
     "ca-triangle-mastercard",
     "ca-westjet-rbc-mastercard",
+    "cn-bank-of-nanjing-amex-dream",
+    "cn-cmb-jcb-all-currency",
     "cn-icbc-amex-platinum",
     "us-affinity-fcu-business-first-visa",
     "us-affinity-fcu-premium-visa",
@@ -73,6 +82,8 @@
     "us-amex-business-green",
     "us-amex-business-platinum",
     "us-amex-cash-magnet",
+    "us-amex-corporate-gold",
+    "us-amex-corporate-green",
     "us-amex-corporate-platinum",
     "us-amex-delta-skymiles-blue",
     "us-amex-delta-skymiles-gold",
@@ -109,6 +120,8 @@
     "us-apple-card",
     "us-aven-home-equity-visa",
     "us-aven-rewards-visa",
+    "us-banco-popular-avianca-vida-visa",
+    "us-banco-popular-avianca-vuela-visa",
     "us-bank-of-america-bankamericard",
     "us-bank-of-america-business-advantage-customized-cash",
     "us-bank-of-america-business-advantage-unlimited-cash",
@@ -131,6 +144,7 @@
     "us-bmo-platinum",
     "us-bmo-platinum-rewards",
     "us-bmo-premium-rewards",
+    "us-capital-one-discover-it-balance-transfer",
     "us-capital-one-key-rewards-visa",
     "us-capital-one-platinum",
     "us-capital-one-quicksilverone",
@@ -279,6 +293,8 @@
     "ca-brim-world-elite-mastercard",
     "ca-capital-one-quicksilver-world-elite-mastercard",
     "ca-cathay-world-elite-mastercard",
+    "ca-desjardins-cash-back-world-elite-mastercard",
+    "ca-desjardins-odyssey-world-elite-mastercard",
     "ca-mbna-rewards-world-elite-mastercard",
     "ca-national-bank-world-elite-mastercard",
     "ca-neo-united-mileageplus-world-elite-mastercard",
@@ -344,8 +360,6 @@
     "ca-rbc-avion-visa-infinite",
     "ca-rbc-avion-visa-infinite-business",
     "ca-rbc-british-airways-visa-infinite",
-    "ca-scotia-momentum-visa-infinite",
-    "ca-scotiabank-passport-visa-infinite",
     "ca-scotiabank-passport-visa-infinite-business",
     "ca-td-aeroplan-visa-infinite",
     "ca-td-cash-back-visa-infinite",
@@ -370,6 +384,7 @@
     "ca-bmo-eclipse-visa-infinite-privilege",
     "ca-cibc-aeroplan-visa-infinite-privilege",
     "ca-cibc-aventura-visa-infinite-privilege",
+    "ca-desjardins-odyssey-visa-infinite-privilege",
     "ca-rbc-avion-visa-infinite-privilege",
     "ca-td-aeroplan-visa-infinite-privilege",
     "ca-vancity-enviro-visa-infinite-privilege",
@@ -418,6 +433,7 @@
     "ca-manulife-bank-visa-platinum",
     "ca-rbc-avion-visa-platinum",
     "ca-td-aeroplan-visa-platinum",
+    "cn-bank-of-nanjing-unionpay-borderless-platinum",
     "cn-cmb-classic-platinum",
     "us-alliant-visa-platinum",
     "us-aod-fcu-share-secured-visa-platinum",
@@ -429,16 +445,21 @@
     "us-us-bank-club-carlson-platinum-rewards-visa",
     "us-usaa-rate-advantage-visa-platinum"
   ],
+  "gold": [
+    "ca-desjardins-odyssey-gold-visa",
+    "ca-vancity-enviro-visa-gold",
+    "us-icbc-us-preferred-unionpay-gold"
+  ],
+  "infinite_plus": [
+    "ca-scotia-momentum-visa-infinite",
+    "ca-scotiabank-passport-visa-infinite"
+  ],
   "classic": [
     "ca-vancity-enviro-visa-classic",
     "us-us-bank-club-carlson-business-rewards-visa",
     "us-us-bank-club-carlson-rewards-visa",
     "us-us-bank-skypass-visa-classic",
     "us-us-bank-skypass-visa-secured"
-  ],
-  "gold": [
-    "ca-vancity-enviro-visa-gold",
-    "us-icbc-us-preferred-unionpay-gold"
   ],
   "diamond": [
     "cn-ccb-unionpay-diamond"
@@ -563,6 +584,7 @@
   "traditional": [
     "us-bank-of-america-allways-rewards",
     "us-penfed-gold-visa",
+    "us-penfed-promise-visa",
     "us-truist-future",
     "us-wells-fargo-reflect"
   ],

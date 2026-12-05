@@ -21,16 +21,16 @@
   },
   "apr": {
     "purchase": {
-      "min": 19.49,
-      "max": 29.49,
-      "type": "variable"
-    },
-    "cash_advance": {
-      "min": 29.74,
+      "min": 19.74,
       "max": 29.74,
       "type": "variable"
     },
-    "notes": "Variable APR for purchases and balance transfers 19.49%–29.49% based on creditworthiness. Cash advance APR 29.74% variable. Penalty APR up to 29.99%. Minimum interest charge $0.50. Citi Flex Pay Plan Fee up to 1.72% monthly."
+    "cash_advance": {
+      "min": 29.99,
+      "max": 29.99,
+      "type": "variable"
+    },
+    "notes": "Variable APR for purchases and balance transfers 19.74%–29.74% based on creditworthiness. Cash advance APR 29.99% variable. Penalty APR up to 29.99%. Minimum interest charge $0.50. Citi Flex Pay Plan Fee up to 1.72% monthly. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.74%–29.74%; cash advance APR 29.99%. Pricing only unless the card notes identify other rechecked fields."
   },
   "fx_fee": {
     "percent": 3.0,
@@ -64,13 +64,13 @@
     "redemption_notes": "Earn AAdvantage® miles on eligible purchases. Earn 1 Loyalty Point for every 1 eligible AAdvantage® mile earned from purchases to reach AAdvantage® status faster. No mileage cap — no limit to the number of AAdvantage® miles you can earn."
   },
   "signup_bonus": {
-    "amount": 15000.0,
+    "amount": 15000,
     "unit": "aadvantage_miles",
-    "spend_required": 500.0,
+    "spend_required": 500,
     "spend_currency": "USD",
     "months": 3,
-    "description": "Earn 15,000 American Airlines AAdvantage® bonus miles after $500 in purchases within the first 3 months of account opening.",
-    "as_of": "2026-07-24"
+    "description": "This American Airlines application channel lists 15,000 miles plus a separate USD 100 statement credit after USD 500 in purchases in three months. The numeric amount is miles only.",
+    "as_of": "2026-12-04"
   },
   "benefits": [
     {
@@ -122,5 +122,5 @@
     "https://creditcards.aa.com/citi-mileup-card-american-airlines-direct/",
     "https://creditcards.aa.com/credit-cards/citi-mileup-card-american-airlines-direct/"
   ],
-  "notes": "CORRECTIONS: Annual fee corrected from $500 to $0 (page says '$0 annual fee', 'Annual fee – none'). network_tier changed from world_elite to null (page does not specify Mastercard tier for MileUp card). Verified from official AA credit cards page. Purchase APR 19.49%-29.49% variable, cash advance 29.74%, penalty up to 29.99%, foreign transaction fee 3%. 15,000 bonus miles after $500 spend in 3 months. 2x at grocery stores, 2x on AA purchases, 1x on all other."
+  "notes": "CORRECTIONS: Annual fee corrected from $500 to $0 (page says '$0 annual fee', 'Annual fee – none'). network_tier changed from world_elite to null (page does not specify Mastercard tier for MileUp card). Verified from official AA credit cards page. 2x at grocery stores, 2x on AA purchases, 1x on all other."
 }

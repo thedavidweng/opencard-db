@@ -1,36 +1,36 @@
 {
   "id": "ca-scotia-momentum-visa-infinite",
   "schema_version": "1.0.0",
-  "name": "Scotia Momentum Visa Infinite Card",
+  "name": "Scotia Momentum Visa Infinite + Card",
   "localized_names": {
-    "en": "Scotia Momentum Visa Infinite Card"
+    "en": "Scotia Momentum Visa Infinite + Card"
   },
   "country": "ca",
   "issuer": "Scotiabank",
   "issuer_id": "scotiabank",
   "network": "visa",
-  "network_tier": "infinite",
+  "network_tier": "infinite_plus",
   "type": "credit",
   "segment": "personal",
   "status": "active",
   "annual_fee": {
     "amount": 120,
     "currency": "CAD",
-    "first_year": 120,
-    "waiver_conditions": null
+    "first_year": 0,
+    "waiver_conditions": "First-year annual fee waived under the public offer for eligible openings November 2, 2026 to April 30, 2027."
   },
   "apr": {
     "purchase": {
       "min": 20.99,
       "max": 20.99,
-      "type": "variable"
+      "type": null
     },
     "cash_advance": {
       "min": 22.99,
       "max": 22.99,
-      "type": "variable"
+      "type": null
     },
-    "notes": "20.99% on purchases; 22.99% on cash advances, balance transfers and cash-like transactions."
+    "notes": "Issuer page lists a 12-month introductory 0% balance-transfer rate in the public offer, with a 2% initial fee and the regular 22.99% rate after the promotion. Eligibility and offer terms apply."
   },
   "fx_fee": {
     "percent": null,
@@ -68,26 +68,38 @@
         }
       }
     ],
-    "redemption_notes": "Cash back is deposited to the account once a year in November.",
+    "redemption_notes": "Redeem through the Scotia app or online banking at a CAD 25 minimum, for a statement credit or deposit to a Scotiabank account.",
     "rate_type": "cashback_percent"
   },
   "signup_bonus": {
-    "amount": null,
-    "unit": null,
+    "amount": 200,
+    "unit": "CAD",
     "spend_required": null,
-    "spend_currency": null,
-    "months": null,
-    "description": "Welcome offer of 15% cash back on up to $2,000 in purchases in the first 3 months, with the first-year annual fee waived when offered.",
-    "as_of": "2026-10-22"
+    "spend_currency": "CAD",
+    "months": 3,
+    "description": "Up to CAD 200 cash back: 10% on the first CAD 2,000 of eligible purchases during the first three months. Public offer for eligible openings November 2, 2026 to April 30, 2027.",
+    "as_of": "2026-12-04"
   },
-  "benefits": [],
+  "benefits": [
+    {
+      "id": "gigsky-visa-infinite-plus",
+      "title": "GigSky Visa Infinite + data benefit",
+      "category": "other",
+      "source": "network",
+      "description": "The issuer lists one 10 GB global mobile-data plan valid for 15 consecutive days each year, plus eligible Travel Essentials. Registration and terms apply.",
+      "network_tier_required": "infinite_plus"
+    }
+  ],
   "travel_perks": null,
   "official_url": "https://www.scotiabank.com/ca/en/personal/credit-cards/visa/momentum-infinite-card.html",
   "image": null,
   "bin_hints": [],
-  "last_verified": "2026-10-22",
+  "last_verified": "2026-12-04",
   "sources": [
-    "https://www.scotiabank.com/ca/en/personal/credit-cards/visa/momentum-infinite-card.html"
+    "https://www.scotiabank.com/ca/en/personal/credit-cards/visa/momentum-infinite-card.html",
+    "https://www.scotiabank.com/ca/en/personal/rates-prices/credit-card-rates.html",
+    "https://www.scotiabank.com/ca/en/personal/notices/credit-cards/frequently-asked-questions.html",
+    "https://www.visa.ca/en_CA/pay-with-visa/cards/credit-cards/infinite.html"
   ],
-  "notes": "Network tier is Visa Infinite per the card name."
+  "notes": "Scotiabank confirms automatic account rename on April 25, 2026, not a new account; retained stable Card ID. Rechecked the disclosed fees, promo, redemption and Visa Infinite + identity on December 4, 2026."
 }

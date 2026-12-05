@@ -75,17 +75,17 @@
         "cap": null
       }
     ],
-    "redemption_notes": "Scene+ points redeem for travel, groceries, dining, entertainment, gift cards and statement credits against purchases.",
+    "redemption_notes": "Scene+ points redeem for travel, groceries, dining, entertainment, gift cards and statement credits against purchases. The accelerated CAD-denominated categories share one CAD 50,000 calendar-year spend cap per account; after the cap and for foreign-currency purchases, earn 1 point per CAD.",
     "rate_type": "points_multiplier"
   },
   "signup_bonus": {
-    "amount": 30000,
+    "amount": 65000,
     "unit": "points",
-    "spend_required": 2000,
+    "spend_required": 7500,
     "spend_currency": "CAD",
-    "months": 3,
-    "description": "30,000 bonus Scene+ points after $2,000 in everyday eligible purchases in the first 3 months.",
-    "as_of": "2026-10-22"
+    "months": 12,
+    "description": "Public offer for openings November 2, 2026 through January 3, 2027: 40,000 points after CAD 2,000 in three months and another 25,000 after CAD 7,500 in 12 months, subject to eligibility.",
+    "as_of": "2026-12-04"
   },
   "benefits": [],
   "travel_perks": null,
@@ -96,5 +96,5 @@
   "sources": [
     "https://www.scotiabank.com/ca/en/personal/credit-cards/american-express/gold-card.html"
   ],
-  "notes": "Scotiabank American Express cards carry no network package tier, so network_tier is none."
+  "notes": "Scotiabank American Express cards carry no network package tier, so network_tier is none. Checked 2026-12-04: current welcome terms and combined accelerated-earn cap."
 }

@@ -1,0 +1,68 @@
+{
+  "id": "us-banco-popular-avianca-vida-visa",
+  "schema_version": "1.0.0",
+  "name": "Avianca Vida Visa Card",
+  "localized_names": {
+    "en": "Avianca Vida Visa Card"
+  },
+  "country": "us",
+  "issuer": "Banco Popular de Puerto Rico",
+  "issuer_id": "banco-popular-de-puerto-rico",
+  "network": "visa",
+  "network_tier": "none",
+  "type": "credit",
+  "segment": "personal",
+  "status": "unknown",
+  "annual_fee": {
+    "amount": 59,
+    "currency": "USD",
+    "first_year": null,
+    "waiver_conditions": null
+  },
+  "apr": {
+    "purchase": {
+      "min": 15.99,
+      "max": 25.99,
+      "type": "variable"
+    },
+    "cash_advance": {
+      "min": 27.24,
+      "max": 27.24,
+      "type": "variable"
+    },
+    "notes": "Historical 2018 Q4 disclosures: variable rates tied to the Prime Rate. Balance transfers made within 90 days of opening qualified for 0% introductory APR for the first 12 months; the subsequent variable range was 15.99%–25.99%. Transfer and cash advance fees were 2% (USD 2 minimum; USD 10 maximum)."
+  },
+  "fx_fee": {
+    "percent": 1,
+    "notes": "Historical disclosure lists 1% of the U.S.-dollar transaction amount for Visa."
+  },
+  "credit_required": {
+    "score_band": null,
+    "notes": null
+  },
+  "rewards": {
+    "currency": "unknown",
+    "structure": "single",
+    "base_rate": {
+      "points_per_dollar": null,
+      "description": "No product-specific rewards terms were verified."
+    },
+    "categories": [],
+    "redemption_notes": null
+  },
+  "signup_bonus": null,
+  "benefits": [],
+  "travel_perks": null,
+  "official_url": "https://files.consumerfinance.gov/a/assets/bulk_agreements/2018_Q4.zip",
+  "image": {
+    "url": null,
+    "attribution": "© Banco Popular de Puerto Rico",
+    "local_path": null
+  },
+  "bin_hints": [],
+  "last_verified": "2026-12-04",
+  "sources": [
+    "https://files.consumerfinance.gov/a/assets/bulk_agreements/2018_Q4.zip"
+  ],
+  "notes": "Historical record. The issuer-filed agreement in the CFPB 2018 Q4 archive (Banco Popular de Puerto Rico/Credit Card Agreement for Avianca Vida Visa Card.pdf, page 1) is the source for fees and APR; these are historical rates, not current pricing. The agreement leaves rewards terms to separate disclosures; no rewards rate or welcome offer was verified. Exact Visa tier, application status, and any successor were not verified. This is not a Cardless/First Electronic Bank American Express product."
+}

@@ -1,0 +1,73 @@
+{
+  "id": "us-penfed-promise-visa",
+  "schema_version": "1.0.0",
+  "name": "PenFed Promise Visa Card",
+  "localized_names": {
+    "en": "PenFed Promise Visa Card"
+  },
+  "country": "us",
+  "issuer": "PenFed Credit Union",
+  "issuer_id": "penfed",
+  "network": "visa",
+  "network_tier": "traditional",
+  "type": "credit",
+  "segment": "personal",
+  "status": "unknown",
+  "annual_fee": {
+    "amount": null,
+    "currency": "USD",
+    "first_year": null,
+    "waiver_conditions": null
+  },
+  "apr": {
+    "purchase": {
+      "min": null,
+      "max": null,
+      "type": "variable"
+    },
+    "notes": "Section 8 of the historical agreement describes a variable APR tied to the U.S. Prime Rate. The applicable margin is in a separate Summary of Terms that was not verified."
+  },
+  "fx_fee": {
+    "percent": null,
+    "notes": null
+  },
+  "credit_required": {
+    "score_band": null,
+    "notes": null
+  },
+  "rewards": {
+    "currency": "unknown",
+    "structure": "single",
+    "base_rate": {
+      "points_per_dollar": null,
+      "description": "No product-specific rewards terms were verified."
+    },
+    "categories": [],
+    "redemption_notes": null
+  },
+  "signup_bonus": null,
+  "benefits": [
+    {
+      "id": "cell-phone-protection",
+      "title": "Cellular Telephone Protection",
+      "category": "insurance",
+      "source": "network",
+      "description": "For eligible enrolled cardholders, the Visa Traditional benefit guide effective June 1, 2025 describes supplemental coverage for covered damage, theft, and involuntary accidental parting when the monthly wireless bill is paid with the eligible card. Eligibility, exclusions and limits in the guide apply."
+    }
+  ],
+  "travel_perks": null,
+  "official_url": "https://www.penfed.org/forms",
+  "image": {
+    "url": null,
+    "attribution": "© PenFed Credit Union",
+    "local_path": null
+  },
+  "bin_hints": [],
+  "last_verified": "2026-12-04",
+  "sources": [
+    "https://www.penfed.org/forms",
+    "https://www.penfed.org/content/dam/penfed/en/general/pdf/credit-cards/PenFed-Visa-Traditional-Benefits.pdf",
+    "https://files.consumerfinance.gov/a/assets/bulk_agreements/2018_Q4.zip"
+  ],
+  "notes": "Historical identity: the CFPB 2018 Q4 archive member Pentagon Federal Credit Union/PenFed Promise Visa.pdf names Visa Promise and identifies PenFed as issuer. PenFed's forms page lists Promise under Visa Traditional Benefits; that listing does not confirm that new applications are available. The pricing supplement, rewards terms and product lifecycle were not verified. This record is not the separate Affinity Groups agreement."
+}

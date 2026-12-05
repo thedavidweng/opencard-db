@@ -68,13 +68,13 @@
     "redemption_notes": "Cash back can be redeemed as a statement credit, a rewards card, or directly deposited into a U.S. Bank checking or savings account. Choose and activate Cash+ Categories each quarter to earn."
   },
   "signup_bonus": {
-    "amount": 250,
-    "unit": "usd",
+    "amount": 200,
+    "unit": "USD",
     "spend_required": 1000,
     "spend_currency": "USD",
     "months": 3,
-    "description": "Earn a $250 rewards bonus after you spend $1,000 in eligible purchases within the first 90 days of account opening.",
-    "as_of": "2026-07-26"
+    "description": "Published U.S. Bank offer: up to USD 200 rewards bonus after USD 1,000 in eligible purchases within 90 days of account opening.",
+    "as_of": "2026-12-04"
   },
   "benefits": [
     {
@@ -119,5 +119,5 @@
     "https://www.usbank.com/credit-cards/cash-plus-visa-signature-credit-card.html",
     "https://www.usbank.com/credit-cards.html"
   ],
-  "notes": "No annual fee. 5% and 2% categories are chosen and activated each quarter; the 5% categories are capped at the first $2,000 in combined eligible purchases each quarter (then 1%). Annual fee amount and APR variable rate not displayed on page (shown as placeholders)."
+  "notes": "No annual fee. 5% and 2% categories are chosen and activated each quarter; the 5% categories are capped at the first $2,000 in combined eligible purchases each quarter (then 1%). Annual fee amount and APR variable rate not displayed on page (shown as placeholders). Welcome offer checked 2026-12-04; the exact regular purchase APR was not reverified."
 }

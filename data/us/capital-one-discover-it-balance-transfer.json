@@ -1,0 +1,78 @@
+{
+  "id": "us-capital-one-discover-it-balance-transfer",
+  "schema_version": "1.0.0",
+  "name": "Discover it Balance Transfer Credit Card",
+  "localized_names": {
+    "en": "Discover it Balance Transfer Credit Card"
+  },
+  "country": "us",
+  "issuer": "Capital One",
+  "issuer_id": "capital-one",
+  "network": "discover",
+  "network_tier": "none",
+  "type": "credit",
+  "segment": "personal",
+  "status": "active",
+  "annual_fee": {
+    "amount": 0,
+    "currency": "USD",
+    "first_year": 0,
+    "waiver_conditions": null
+  },
+  "fx_fee": {
+    "percent": null,
+    "notes": null
+  },
+  "credit_required": {
+    "score_band": null,
+    "notes": null
+  },
+  "rewards": {
+    "currency": "cashback",
+    "currency_label": "Cash back",
+    "structure": "multi",
+    "base_rate": {
+      "points_per_dollar": 1,
+      "description": "1% cash back on other eligible purchases."
+    },
+    "categories": [
+      {
+        "label": "Activated rotating quarterly categories, up to the quarterly maximum",
+        "points_per_dollar": 5,
+        "cap": null
+      }
+    ],
+    "redemption_notes": null,
+    "rate_type": "cashback_percent"
+  },
+  "signup_bonus": {
+    "amount": null,
+    "unit": "cashback",
+    "spend_required": null,
+    "spend_currency": "USD",
+    "months": 12,
+    "description": "Discover’s first-year Cashback Match is based on actual qualifying rewards earned in the first 365 days; no fixed bonus amount or minimum spend is assumed.",
+    "as_of": "2026-12-04"
+  },
+  "benefits": [],
+  "travel_perks": null,
+  "official_url": "https://www.discover.com/credit-cards/balance-transfer-credit-cards/cash-back-bt-card/",
+  "image": null,
+  "bin_hints": [],
+  "last_verified": "2026-12-04",
+  "sources": [
+    "https://www.discover.com/credit-cards/balance-transfer-credit-cards/cash-back-bt-card/",
+    "https://www.discover.com/credit-cards/",
+    "https://www.capitalone.com/apply/credit-cards/discover/?marketableOfferId=42587",
+    "https://ecm.capitalone.com/WCM/card/credit-card-agreements-q1-2026/credit-card-agreement-for-discover-in-capital-one-n.a.pdf"
+  ],
+  "notes": "Issuer is Capital One, National Association; Discover is the network/brand. Discover separately markets and links the named Balance Transfer product, with purchase and transfer windows distinct from the standard Cash Back card. Existing Discover records are unchanged; this record does not treat the merger date as a discontinuation date for any product.",
+  "apr": {
+    "purchase": {
+      "min": 17.74,
+      "max": 26.74,
+      "type": "variable"
+    },
+    "notes": "The public offer on the product page observed on 2026-12-04 lists 0% introductory APR for 18 months on balance transfers and 6 months on purchases, followed by the stated variable range. Transfer fees apply. Generic Discover pricing sheets do not establish the product-specific transfer fee or cash-advance APR."
+  }
+}

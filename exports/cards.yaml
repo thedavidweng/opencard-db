@@ -2805,8 +2805,8 @@
     "annual_fee": {
       "amount": 180,
       "currency": "CAD",
-      "first_year": 180,
-      "waiver_conditions": null
+      "first_year": 0,
+      "waiver_conditions": "Public offer describes fee rebates in each of the first two years subject to eligibility. Standard annual fee is CAD 180 at review; the issuer announces CAD 200 beginning January 12, 2027. Do not treat the future fee as current."
     },
     "apr": {
       "purchase": {
@@ -2867,17 +2867,25 @@
       "redemption_notes": "Aeroplan points redeem for Air Canada and partner flights and other Aeroplan rewards.",
       "rate_type": "points_multiplier"
     },
-    "signup_bonus": null,
+    "signup_bonus": {
+      "amount": 75000,
+      "unit": "points",
+      "spend_required": 40000,
+      "spend_currency": "CAD",
+      "months": 12,
+      "description": "Public CIBC offer: 10,000 after first purchase, 25,000 after CAD 7,500 in three monthly statement periods, and 40,000 after CAD 40,000 in 12 monthly statement periods, subject to eligibility.",
+      "as_of": "2026-12-04"
+    },
     "benefits": [],
     "travel_perks": null,
-    "official_url": "https://www.cibc.com/en/personal-banking/credit-cards/all-credit-cards/aerogold-visa-card-business.html",
+    "official_url": "https://www.cibc.com/en/business/credit-cards/aeroplan-visa-business.html",
     "image": null,
     "bin_hints": [],
     "last_verified": "2026-10-22",
     "sources": [
-      "https://www.cibc.com/en/personal-banking/credit-cards/all-credit-cards/aerogold-visa-card-business.html"
+      "https://www.cibc.com/en/business/credit-cards/aeroplan-visa-business.html"
     ],
-    "notes": "The issuer page does not name a network package tier, so network_tier is none. Bonus earn rates apply on the first $80,000 in net annual card purchases on the account. Hyatt earns 1 World of Hyatt bonus point per $1 in addition to Aeroplan points.",
+    "notes": "The issuer page does not name a network package tier, so network_tier is none. Bonus earn rates apply on the first $80,000 in net annual card purchases on the account. Hyatt earns 1 World of Hyatt bonus point per $1 in addition to Aeroplan points. Checked 2026-12-04: standard and scheduled future annual fee, first-two-years fee rebate and welcome milestones. Only starting APRs were displayed; underlying maximums were not reverified.",
     "art_grade": "none"
   },
   {
@@ -3849,6 +3857,890 @@
     "art_grade": "none"
   },
   {
+    "id": "ca-desjardins-bonus-visa",
+    "schema_version": "1.0.0",
+    "name": "Bonus Visa",
+    "localized_names": {
+      "en": "Bonus Visa"
+    },
+    "country": "ca",
+    "issuer": "Desjardins",
+    "issuer_id": "desjardins",
+    "network": "visa",
+    "network_tier": "none",
+    "type": "credit",
+    "segment": "personal",
+    "status": "active",
+    "annual_fee": {
+      "amount": 0,
+      "currency": "CAD",
+      "first_year": 0,
+      "waiver_conditions": null
+    },
+    "apr": {
+      "purchase": {
+        "min": 20.9,
+        "max": 20.9,
+        "type": "fixed"
+      },
+      "cash_advance": {
+        "min": 21.9,
+        "max": 21.9,
+        "type": "fixed"
+      },
+      "notes": "Regular annual rates listed by the issuer."
+    },
+    "fx_fee": {
+      "percent": 2.5,
+      "notes": "Both the Québec and outside-Québec disclosures specify a 2.50% fee on the converted Canadian-dollar amount."
+    },
+    "credit_required": {
+      "score_band": null,
+      "notes": null
+    },
+    "rewards": {
+      "currency": "bonusdollars",
+      "currency_label": "BONUSDOLLARS",
+      "structure": "multi",
+      "base_rate": {
+        "points_per_dollar": 0.5,
+        "description": "0.5 BONUSDOLLARS per CAD 1 in other eligible purchases."
+      },
+      "categories": [
+        {
+          "label": "Restaurants",
+          "points_per_dollar": 2,
+          "cap": {
+            "amount": 3600,
+            "currency": "CAD",
+            "period": "calendar_year"
+          }
+        },
+        {
+          "label": "Entertainment",
+          "points_per_dollar": 2,
+          "cap": null
+        },
+        {
+          "label": "Alternative transportation",
+          "points_per_dollar": 2,
+          "cap": null
+        },
+        {
+          "label": "Pre-authorized payments",
+          "points_per_dollar": 2,
+          "cap": {
+            "amount": 3600,
+            "currency": "CAD",
+            "period": "calendar_year"
+          }
+        }
+      ],
+      "redemption_notes": "One BONUSDOLLARS is redeemable for CAD 1 of eligible rewards; see program rules. Capped categories return to the base earning rate for the remainder of the calendar year.",
+      "rate_type": "points_multiplier"
+    },
+    "signup_bonus": null,
+    "benefits": [
+      {
+        "id": "travel-insurance",
+        "title": "Travel insurance",
+        "category": "insurance",
+        "source": "issuer",
+        "description": "Issuing group advertises travel insurance for trips up to 3 days; age, coverage and eligibility limits apply."
+      }
+    ],
+    "travel_perks": null,
+    "official_url": "https://www.desjardins.com/en/credit-cards/bonus-visa.html",
+    "image": {
+      "url": "https://www.desjardins.com/en/credit-cards/_jcr_content/root/container/container/container/container_copy/product_list_8977396/imagebc5ea13e-9847-37d1-b6d7-58f94bb3e010.coreimg.png/1701794528018/boni-visa-en.png",
+      "attribution": "© Desjardins",
+      "local_path": null
+    },
+    "bin_hints": [],
+    "last_verified": "2026-12-04",
+    "sources": [
+      "https://www.desjardins.com/en/credit-cards/bonus-visa.html",
+      "https://www.desjardins.com/en/credit-cards.html",
+      "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/terms-conditions-qc.pdf",
+      "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/terms-conditions-outside-quebec.pdf",
+      "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/bonus-visa-bonusdollars-rules.pdf"
+    ],
+    "notes": "Listed for application in the Canadian personal-card catalog. Only the issuer-published card terms are represented; no welcome bonus or network-wide benefit is assumed.",
+    "art_grade": "issuer"
+  },
+  {
+    "id": "ca-desjardins-cash-back-mastercard",
+    "schema_version": "1.0.0",
+    "name": "Cash Back Mastercard",
+    "localized_names": {
+      "en": "Cash Back Mastercard"
+    },
+    "country": "ca",
+    "issuer": "Desjardins",
+    "issuer_id": "desjardins",
+    "network": "mastercard",
+    "network_tier": "none",
+    "type": "credit",
+    "segment": "personal",
+    "status": "active",
+    "annual_fee": {
+      "amount": 0,
+      "currency": "CAD",
+      "first_year": 0,
+      "waiver_conditions": null
+    },
+    "apr": {
+      "purchase": {
+        "min": 20.9,
+        "max": 20.9,
+        "type": "fixed"
+      },
+      "cash_advance": {
+        "min": 21.9,
+        "max": 21.9,
+        "type": "fixed"
+      },
+      "notes": "Regular annual rates listed by the issuer."
+    },
+    "fx_fee": {
+      "percent": 2.5,
+      "notes": "Both the Québec and outside-Québec disclosures specify a 2.50% fee on the converted Canadian-dollar amount."
+    },
+    "credit_required": {
+      "score_band": null,
+      "notes": null
+    },
+    "rewards": {
+      "currency": "cashback",
+      "currency_label": "Cash back",
+      "structure": "multi",
+      "base_rate": {
+        "points_per_dollar": 0.5,
+        "description": "0.5% cash back on other eligible purchases."
+      },
+      "categories": [
+        {
+          "label": "Restaurants",
+          "points_per_dollar": 2,
+          "cap": {
+            "amount": 3600,
+            "currency": "CAD",
+            "period": "calendar_year"
+          }
+        },
+        {
+          "label": "Entertainment",
+          "points_per_dollar": 2,
+          "cap": null
+        },
+        {
+          "label": "Alternative transportation",
+          "points_per_dollar": 2,
+          "cap": null
+        },
+        {
+          "label": "Pre-authorized payments",
+          "points_per_dollar": 2,
+          "cap": {
+            "amount": 3600,
+            "currency": "CAD",
+            "period": "calendar_year"
+          }
+        }
+      ],
+      "redemption_notes": "Automatically credited after accumulating CAD 25 in cash back. Capped categories return to the base earning rate for the remainder of the calendar year.",
+      "rate_type": "cashback_percent"
+    },
+    "signup_bonus": null,
+    "benefits": [
+      {
+        "id": "travel-insurance",
+        "title": "Travel insurance",
+        "category": "insurance",
+        "source": "issuer",
+        "description": "Issuing group advertises travel insurance for trips up to 3 days; age, coverage and eligibility limits apply."
+      }
+    ],
+    "travel_perks": null,
+    "official_url": "https://www.desjardins.com/en/credit-cards/cash-back-mastercard.html",
+    "image": {
+      "url": "https://www.desjardins.com/en/credit-cards/_jcr_content/root/container/container/container/container_copy/product_list_8977396/imagef9424d65-f9be-3d96-8cdb-3037ada366a0.coreimg.png/1669746520679/remises-mastercard-en.png",
+      "attribution": "© Desjardins",
+      "local_path": null
+    },
+    "bin_hints": [],
+    "last_verified": "2026-12-04",
+    "sources": [
+      "https://www.desjardins.com/en/credit-cards/cash-back-mastercard.html",
+      "https://www.desjardins.com/en/credit-cards.html",
+      "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/terms-conditions-qc.pdf",
+      "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/terms-conditions-outside-quebec.pdf",
+      "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/cash-back-visa-mastercard-rules.pdf"
+    ],
+    "notes": "Listed for application in the Canadian personal-card catalog. Only the issuer-published card terms are represented; no welcome bonus or network-wide benefit is assumed.",
+    "art_grade": "issuer"
+  },
+  {
+    "id": "ca-desjardins-cash-back-visa",
+    "schema_version": "1.0.0",
+    "name": "Cash Back Visa",
+    "localized_names": {
+      "en": "Cash Back Visa"
+    },
+    "country": "ca",
+    "issuer": "Desjardins",
+    "issuer_id": "desjardins",
+    "network": "visa",
+    "network_tier": "none",
+    "type": "credit",
+    "segment": "personal",
+    "status": "active",
+    "annual_fee": {
+      "amount": 0,
+      "currency": "CAD",
+      "first_year": 0,
+      "waiver_conditions": null
+    },
+    "apr": {
+      "purchase": {
+        "min": 20.9,
+        "max": 20.9,
+        "type": "fixed"
+      },
+      "cash_advance": {
+        "min": 21.9,
+        "max": 21.9,
+        "type": "fixed"
+      },
+      "notes": "Regular annual rates listed by the issuer."
+    },
+    "fx_fee": {
+      "percent": 2.5,
+      "notes": "Both the Québec and outside-Québec disclosures specify a 2.50% fee on the converted Canadian-dollar amount."
+    },
+    "credit_required": {
+      "score_band": null,
+      "notes": null
+    },
+    "rewards": {
+      "currency": "cashback",
+      "currency_label": "Cash back",
+      "structure": "multi",
+      "base_rate": {
+        "points_per_dollar": 0.5,
+        "description": "0.5% cash back on other eligible purchases."
+      },
+      "categories": [
+        {
+          "label": "Restaurants",
+          "points_per_dollar": 2,
+          "cap": {
+            "amount": 3600,
+            "currency": "CAD",
+            "period": "calendar_year"
+          }
+        },
+        {
+          "label": "Entertainment",
+          "points_per_dollar": 2,
+          "cap": null
+        },
+        {
+          "label": "Alternative transportation",
+          "points_per_dollar": 2,
+          "cap": null
+        },
+        {
+          "label": "Pre-authorized payments",
+          "points_per_dollar": 2,
+          "cap": {
+            "amount": 3600,
+            "currency": "CAD",
+            "period": "calendar_year"
+          }
+        }
+      ],
+      "redemption_notes": "Automatically credited after accumulating CAD 25 in cash back. Capped categories return to the base earning rate for the remainder of the calendar year.",
+      "rate_type": "cashback_percent"
+    },
+    "signup_bonus": null,
+    "benefits": [
+      {
+        "id": "travel-insurance",
+        "title": "Travel insurance",
+        "category": "insurance",
+        "source": "issuer",
+        "description": "Issuing group advertises travel insurance for trips up to 3 days; age, coverage and eligibility limits apply."
+      }
+    ],
+    "travel_perks": null,
+    "official_url": "https://www.desjardins.com/en/credit-cards/cash-back-visa.html",
+    "image": {
+      "url": "https://www.desjardins.com/en/credit-cards/_jcr_content/root/container/container/container/container_copy/product_list_8977396/imagea46561c4-aab0-326f-9cb2-03b8a91d2e02.coreimg.png/1701797763510/remises-visa-en.png",
+      "attribution": "© Desjardins",
+      "local_path": null
+    },
+    "bin_hints": [],
+    "last_verified": "2026-12-04",
+    "sources": [
+      "https://www.desjardins.com/en/credit-cards/cash-back-visa.html",
+      "https://www.desjardins.com/en/credit-cards.html",
+      "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/terms-conditions-qc.pdf",
+      "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/terms-conditions-outside-quebec.pdf",
+      "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/cash-back-visa-mastercard-rules.pdf"
+    ],
+    "notes": "Listed for application in the Canadian personal-card catalog. Only the issuer-published card terms are represented; no welcome bonus or network-wide benefit is assumed.",
+    "art_grade": "issuer"
+  },
+  {
+    "id": "ca-desjardins-cash-back-world-elite-mastercard",
+    "schema_version": "1.0.0",
+    "name": "Cash Back World Elite Mastercard",
+    "localized_names": {
+      "en": "Cash Back World Elite Mastercard"
+    },
+    "country": "ca",
+    "issuer": "Desjardins",
+    "issuer_id": "desjardins",
+    "network": "mastercard",
+    "network_tier": "world_elite",
+    "type": "credit",
+    "segment": "personal",
+    "status": "active",
+    "annual_fee": {
+      "amount": 100,
+      "currency": "CAD",
+      "first_year": null,
+      "waiver_conditions": null
+    },
+    "apr": {
+      "purchase": {
+        "min": 20.9,
+        "max": 20.9,
+        "type": "fixed"
+      },
+      "cash_advance": {
+        "min": 21.9,
+        "max": 21.9,
+        "type": "fixed"
+      },
+      "notes": "Regular annual rates listed by the issuer."
+    },
+    "fx_fee": {
+      "percent": 2.5,
+      "notes": "Both the Québec and outside-Québec disclosures specify a 2.50% fee on the converted Canadian-dollar amount."
+    },
+    "credit_required": {
+      "score_band": null,
+      "notes": null
+    },
+    "rewards": {
+      "currency": "cashback",
+      "currency_label": "Cash back",
+      "structure": "multi",
+      "base_rate": {
+        "points_per_dollar": 1,
+        "description": "1% cash back on other eligible purchases."
+      },
+      "categories": [
+        {
+          "label": "Groceries",
+          "points_per_dollar": 4,
+          "cap": {
+            "amount": 10000,
+            "currency": "CAD",
+            "period": "calendar_year"
+          }
+        },
+        {
+          "label": "Restaurants",
+          "points_per_dollar": 3,
+          "cap": {
+            "amount": 6000,
+            "currency": "CAD",
+            "period": "calendar_year"
+          }
+        },
+        {
+          "label": "Entertainment",
+          "points_per_dollar": 3,
+          "cap": null
+        },
+        {
+          "label": "Alternative transportation",
+          "points_per_dollar": 3,
+          "cap": null
+        }
+      ],
+      "redemption_notes": "Automatically credited after accumulating CAD 100 in cash back. Capped categories return to the base earning rate for the remainder of the calendar year.",
+      "rate_type": "cashback_percent"
+    },
+    "signup_bonus": null,
+    "benefits": [
+      {
+        "id": "travel-insurance",
+        "title": "Travel insurance",
+        "category": "insurance",
+        "source": "issuer",
+        "description": "Issuing group advertises travel insurance for trips up to 3 days; age, coverage and eligibility limits apply."
+      }
+    ],
+    "travel_perks": null,
+    "official_url": "https://www.desjardins.com/en/credit-cards/cash-back-world-elite-mastercard.html",
+    "image": {
+      "url": "https://www.desjardins.com/en/credit-cards/_jcr_content/root/container/container/container/container_copy/product_list_8977396/image5b024e66-9ffd-3e44-8682-6b669760d672.coreimg.png/1669746521457/remises-remises-world-elite-en.png",
+      "attribution": "© Desjardins",
+      "local_path": null
+    },
+    "bin_hints": [],
+    "last_verified": "2026-12-04",
+    "sources": [
+      "https://www.desjardins.com/en/credit-cards/cash-back-world-elite-mastercard.html",
+      "https://www.desjardins.com/en/credit-cards.html",
+      "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/terms-conditions-qc.pdf",
+      "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/terms-conditions-outside-quebec.pdf",
+      "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/cash-back-world-elite-rules.pdf"
+    ],
+    "notes": "Listed for application in the Canadian personal-card catalog. Only the issuer-published card terms are represented; no welcome bonus or network-wide benefit is assumed.",
+    "art_grade": "issuer"
+  },
+  {
+    "id": "ca-desjardins-flexi-visa",
+    "schema_version": "1.0.0",
+    "name": "Flexi Visa",
+    "localized_names": {
+      "en": "Flexi Visa"
+    },
+    "country": "ca",
+    "issuer": "Desjardins",
+    "issuer_id": "desjardins",
+    "network": "visa",
+    "network_tier": "none",
+    "type": "credit",
+    "segment": "personal",
+    "status": "active",
+    "annual_fee": {
+      "amount": 0,
+      "currency": "CAD",
+      "first_year": 0,
+      "waiver_conditions": null
+    },
+    "apr": {
+      "purchase": {
+        "min": 10.9,
+        "max": 10.9,
+        "type": "fixed"
+      },
+      "cash_advance": {
+        "min": 12.9,
+        "max": 12.9,
+        "type": "fixed"
+      },
+      "notes": "These are the regular rates. The disclosure separately describes a 19.90% late-payment rate and financing terms."
+    },
+    "fx_fee": {
+      "percent": 2.5,
+      "notes": "Both the Québec and outside-Québec disclosures specify a 2.50% fee on the converted Canadian-dollar amount."
+    },
+    "credit_required": {
+      "score_band": null,
+      "notes": null
+    },
+    "rewards": {
+      "currency": "none",
+      "currency_label": "No rewards",
+      "structure": "single",
+      "base_rate": {
+        "points_per_dollar": null,
+        "description": "No purchase rewards program is presented for this low-rate card."
+      },
+      "categories": [],
+      "redemption_notes": null
+    },
+    "signup_bonus": null,
+    "benefits": [
+      {
+        "id": "travel-insurance",
+        "title": "Travel insurance",
+        "category": "insurance",
+        "source": "issuer",
+        "description": "Issuing group advertises travel insurance for trips up to 3 days; age, coverage and eligibility limits apply."
+      }
+    ],
+    "travel_perks": null,
+    "official_url": "https://www.desjardins.com/en/credit-cards/flexi-visa.html",
+    "image": {
+      "url": "https://www.desjardins.com/en/credit-cards/_jcr_content/root/container/container/container/container_copy/product_list_8977396/image737e53eb-5e94-3afb-a371-7d029559ae02.coreimg.png/1701794529212/flexi-visa-en.png",
+      "attribution": "© Desjardins",
+      "local_path": null
+    },
+    "bin_hints": [],
+    "last_verified": "2026-12-04",
+    "sources": [
+      "https://www.desjardins.com/en/credit-cards/flexi-visa.html",
+      "https://www.desjardins.com/en/credit-cards.html",
+      "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/flexi-terms-conditions-qc.pdf",
+      "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/flexi-terms-conditions-outside-quebec.pdf"
+    ],
+    "notes": "Listed for application in the Canadian personal-card catalog. Only the issuer-published card terms are represented; no welcome bonus or network-wide benefit is assumed.",
+    "art_grade": "issuer"
+  },
+  {
+    "id": "ca-desjardins-odyssey-gold-visa",
+    "schema_version": "1.0.0",
+    "name": "Odyssey Gold Visa",
+    "localized_names": {
+      "en": "Odyssey Gold Visa"
+    },
+    "country": "ca",
+    "issuer": "Desjardins",
+    "issuer_id": "desjardins",
+    "network": "visa",
+    "network_tier": "gold",
+    "type": "credit",
+    "segment": "personal",
+    "status": "active",
+    "annual_fee": {
+      "amount": 110,
+      "currency": "CAD",
+      "first_year": null,
+      "waiver_conditions": null
+    },
+    "apr": {
+      "purchase": {
+        "min": 20.9,
+        "max": 20.9,
+        "type": "fixed"
+      },
+      "cash_advance": {
+        "min": 21.9,
+        "max": 21.9,
+        "type": "fixed"
+      },
+      "notes": "Regular annual rates listed by the issuer."
+    },
+    "fx_fee": {
+      "percent": 2.5,
+      "notes": "Both the Québec and outside-Québec disclosures specify a 2.50% fee on the converted Canadian-dollar amount."
+    },
+    "credit_required": {
+      "score_band": null,
+      "notes": null
+    },
+    "rewards": {
+      "currency": "bonusdollars",
+      "currency_label": "BONUSDOLLARS",
+      "structure": "multi",
+      "base_rate": {
+        "points_per_dollar": 0.65,
+        "description": "0.65 BONUSDOLLARS per CAD 1 in other eligible purchases."
+      },
+      "categories": [
+        {
+          "label": "Restaurants",
+          "points_per_dollar": 2,
+          "cap": {
+            "amount": 6000,
+            "currency": "CAD",
+            "period": "calendar_year"
+          }
+        },
+        {
+          "label": "Entertainment",
+          "points_per_dollar": 2,
+          "cap": null
+        },
+        {
+          "label": "Alternative transportation",
+          "points_per_dollar": 2,
+          "cap": null
+        },
+        {
+          "label": "Pre-authorized payments",
+          "points_per_dollar": 2,
+          "cap": {
+            "amount": 6000,
+            "currency": "CAD",
+            "period": "calendar_year"
+          }
+        },
+        {
+          "label": "Travel",
+          "points_per_dollar": 2,
+          "cap": {
+            "amount": 15000,
+            "currency": "CAD",
+            "period": "calendar_year"
+          }
+        }
+      ],
+      "redemption_notes": "One BONUSDOLLARS is redeemable for CAD 1 of eligible rewards; see program rules. Capped categories return to the base earning rate for the remainder of the calendar year.",
+      "rate_type": "points_multiplier"
+    },
+    "signup_bonus": null,
+    "benefits": [
+      {
+        "id": "travel-insurance",
+        "title": "Travel insurance",
+        "category": "insurance",
+        "source": "issuer",
+        "description": "Issuing group advertises travel insurance for trips up to 60 days; age, coverage and eligibility limits apply."
+      }
+    ],
+    "travel_perks": null,
+    "official_url": "https://www.desjardins.com/en/credit-cards/odyssey-gold-visa.html",
+    "image": {
+      "url": "https://www.desjardins.com/en/credit-cards/_jcr_content/root/container/container/container/container_copy/product_list_8977396/imagea46cab09-274d-3dea-9c62-862b9d35477d.coreimg.png/1670252574080/odyssee-or-visa-en.png",
+      "attribution": "© Desjardins",
+      "local_path": null
+    },
+    "bin_hints": [],
+    "last_verified": "2026-12-04",
+    "sources": [
+      "https://www.desjardins.com/en/credit-cards/odyssey-gold-visa.html",
+      "https://www.desjardins.com/en/credit-cards.html",
+      "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/terms-conditions-qc.pdf",
+      "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/terms-conditions-outside-quebec.pdf",
+      "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/odyssey-gold-world-elite-bonusdollars-rules.pdf"
+    ],
+    "notes": "Listed for application in the Canadian personal-card catalog. Only the issuer-published card terms are represented; no welcome bonus or network-wide benefit is assumed.",
+    "art_grade": "issuer"
+  },
+  {
+    "id": "ca-desjardins-odyssey-visa-infinite-privilege",
+    "schema_version": "1.0.0",
+    "name": "Odyssey Visa Infinite Privilege",
+    "localized_names": {
+      "en": "Odyssey Visa Infinite Privilege"
+    },
+    "country": "ca",
+    "issuer": "Desjardins",
+    "issuer_id": "desjardins",
+    "network": "visa",
+    "network_tier": "infinite_privilege",
+    "type": "credit",
+    "segment": "personal",
+    "status": "active",
+    "annual_fee": {
+      "amount": 395,
+      "currency": "CAD",
+      "first_year": null,
+      "waiver_conditions": "CAD 295 for eligible Desjardins members; CAD 395 for non-members."
+    },
+    "apr": {
+      "purchase": {
+        "min": 11.9,
+        "max": 11.9,
+        "type": "fixed"
+      },
+      "cash_advance": {
+        "min": 12.9,
+        "max": 12.9,
+        "type": "fixed"
+      },
+      "notes": "These are the regular rates. The disclosure separately describes a 19.90% late-payment rate and financing terms."
+    },
+    "fx_fee": {
+      "percent": 2.5,
+      "notes": "Both the Québec and outside-Québec disclosures specify a 2.50% fee on the converted Canadian-dollar amount."
+    },
+    "credit_required": {
+      "score_band": null,
+      "notes": null
+    },
+    "rewards": {
+      "currency": "bonusdollars",
+      "currency_label": "BONUSDOLLARS",
+      "structure": "multi",
+      "base_rate": {
+        "points_per_dollar": 1.5,
+        "description": "1.5 BONUSDOLLARS per CAD 1 in other eligible purchases."
+      },
+      "categories": [
+        {
+          "label": "Groceries",
+          "points_per_dollar": 3,
+          "cap": null
+        },
+        {
+          "label": "Restaurants",
+          "points_per_dollar": 4,
+          "cap": null
+        },
+        {
+          "label": "Entertainment",
+          "points_per_dollar": 4,
+          "cap": null
+        },
+        {
+          "label": "Alternative transportation",
+          "points_per_dollar": 4,
+          "cap": null
+        },
+        {
+          "label": "Travel",
+          "points_per_dollar": 3,
+          "cap": {
+            "amount": 25000,
+            "currency": "CAD",
+            "period": "calendar_year"
+          }
+        }
+      ],
+      "redemption_notes": "One BONUSDOLLARS is redeemable for CAD 1 of eligible rewards; see program rules. Capped categories return to the base earning rate for the remainder of the calendar year.",
+      "rate_type": "points_multiplier"
+    },
+    "signup_bonus": null,
+    "benefits": [
+      {
+        "id": "travel-insurance",
+        "title": "Travel insurance",
+        "category": "insurance",
+        "source": "issuer",
+        "description": "Issuing group advertises travel insurance for trips up to 60 days; age, coverage and eligibility limits apply."
+      }
+    ],
+    "travel_perks": null,
+    "official_url": "https://www.desjardins.com/en/credit-cards/odyssey-visa-infinite-privilege.html",
+    "image": {
+      "url": "https://www.desjardins.com/en/credit-cards/_jcr_content/root/container/container/container/container_copy/product_list_8977396/image507ff7e7-178e-3b49-9b8a-91172c985fe0.coreimg.png/1670253038286/visa-odyssee-en.png",
+      "attribution": "© Desjardins",
+      "local_path": null
+    },
+    "bin_hints": [],
+    "last_verified": "2026-12-04",
+    "sources": [
+      "https://www.desjardins.com/en/credit-cards/odyssey-visa-infinite-privilege.html",
+      "https://www.desjardins.com/en/credit-cards.html",
+      "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/odyssey-visa-infinite-privilege-terms-conditions-qc.pdf",
+      "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/odyssey-visa-infinite-privilege-terms-conditions-outside-quebec.pdf",
+      "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/odyssey-visa-infinite-privilege-bonusdollars-rules.pdf"
+    ],
+    "notes": "Listed for application in the Canadian personal-card catalog. Only the issuer-published card terms are represented; no welcome bonus or network-wide benefit is assumed.",
+    "art_grade": "issuer"
+  },
+  {
+    "id": "ca-desjardins-odyssey-world-elite-mastercard",
+    "schema_version": "1.0.0",
+    "name": "Odyssey World Elite Mastercard",
+    "localized_names": {
+      "en": "Odyssey World Elite Mastercard"
+    },
+    "country": "ca",
+    "issuer": "Desjardins",
+    "issuer_id": "desjardins",
+    "network": "mastercard",
+    "network_tier": "world_elite",
+    "type": "credit",
+    "segment": "personal",
+    "status": "active",
+    "annual_fee": {
+      "amount": 130,
+      "currency": "CAD",
+      "first_year": null,
+      "waiver_conditions": null
+    },
+    "apr": {
+      "purchase": {
+        "min": 20.9,
+        "max": 20.9,
+        "type": "fixed"
+      },
+      "cash_advance": {
+        "min": 21.9,
+        "max": 21.9,
+        "type": "fixed"
+      },
+      "notes": "Regular annual rates listed by the issuer."
+    },
+    "fx_fee": {
+      "percent": 2.5,
+      "notes": "Both the Québec and outside-Québec disclosures specify a 2.50% fee on the converted Canadian-dollar amount."
+    },
+    "credit_required": {
+      "score_band": null,
+      "notes": null
+    },
+    "rewards": {
+      "currency": "bonusdollars",
+      "currency_label": "BONUSDOLLARS",
+      "structure": "multi",
+      "base_rate": {
+        "points_per_dollar": 1,
+        "description": "1 BONUSDOLLARS per CAD 1 in other eligible purchases."
+      },
+      "categories": [
+        {
+          "label": "Groceries",
+          "points_per_dollar": 3,
+          "cap": {
+            "amount": 10000,
+            "currency": "CAD",
+            "period": "calendar_year"
+          }
+        },
+        {
+          "label": "Restaurants",
+          "points_per_dollar": 3,
+          "cap": {
+            "amount": 6000,
+            "currency": "CAD",
+            "period": "calendar_year"
+          }
+        },
+        {
+          "label": "Entertainment",
+          "points_per_dollar": 2,
+          "cap": null
+        },
+        {
+          "label": "Alternative transportation",
+          "points_per_dollar": 2,
+          "cap": null
+        },
+        {
+          "label": "Travel",
+          "points_per_dollar": 2,
+          "cap": {
+            "amount": 20000,
+            "currency": "CAD",
+            "period": "calendar_year"
+          }
+        }
+      ],
+      "redemption_notes": "One BONUSDOLLARS is redeemable for CAD 1 of eligible rewards; see program rules. Capped categories return to the base earning rate for the remainder of the calendar year.",
+      "rate_type": "points_multiplier"
+    },
+    "signup_bonus": null,
+    "benefits": [
+      {
+        "id": "travel-insurance",
+        "title": "Travel insurance",
+        "category": "insurance",
+        "source": "issuer",
+        "description": "Issuing group advertises travel insurance for trips up to 60 days; age, coverage and eligibility limits apply."
+      }
+    ],
+    "travel_perks": null,
+    "official_url": "https://www.desjardins.com/en/credit-cards/odyssey-world-elite-mastercard.html",
+    "image": {
+      "url": "https://www.desjardins.com/en/credit-cards/_jcr_content/root/container/container/container/container_copy/product_list_8977396/image848ed4cb-8604-3c7d-8541-f9028ba1b865.coreimg.png/1670252574617/odyssee-world-elite-mastercard-en.png",
+      "attribution": "© Desjardins",
+      "local_path": null
+    },
+    "bin_hints": [],
+    "last_verified": "2026-12-04",
+    "sources": [
+      "https://www.desjardins.com/en/credit-cards/odyssey-world-elite-mastercard.html",
+      "https://www.desjardins.com/en/credit-cards.html",
+      "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/terms-conditions-qc.pdf",
+      "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/terms-conditions-outside-quebec.pdf",
+      "https://www.desjardins.com/content/dam/pdf/en/personal/credit-cards/odyssey-gold-world-elite-bonusdollars-rules.pdf"
+    ],
+    "notes": "Listed for application in the Canadian personal-card catalog. Only the issuer-published card terms are represented; no welcome bonus or network-wide benefit is assumed.",
+    "art_grade": "issuer"
+  },
+  {
     "id": "ca-manulife-bank-visa-infinite",
     "schema_version": "1.0.0",
     "name": "Manulife Bank Visa Infinite Card",
@@ -4029,6 +4921,128 @@
     "art_grade": "none"
   },
   {
+    "id": "ca-mbna-rewards-platinum-plus-mastercard",
+    "schema_version": "1.0.0",
+    "name": "MBNA Rewards Platinum Plus Mastercard",
+    "localized_names": {
+      "en": "MBNA Rewards Platinum Plus Mastercard"
+    },
+    "country": "ca",
+    "issuer": "MBNA",
+    "issuer_id": "mbna",
+    "network": "mastercard",
+    "network_tier": "none",
+    "type": "credit",
+    "segment": "personal",
+    "status": "active",
+    "annual_fee": {
+      "amount": 0,
+      "currency": "CAD",
+      "first_year": 0,
+      "waiver_conditions": null
+    },
+    "apr": {
+      "purchase": {
+        "min": 21.99,
+        "max": 21.99,
+        "type": null
+      },
+      "cash_advance": {
+        "min": 22.99,
+        "max": 22.99,
+        "type": null
+      },
+      "notes": "Ontario comparison: standard balance-transfer AIR 22.99%. MBNA states rates and fees may vary by region."
+    },
+    "fx_fee": {
+      "percent": null,
+      "notes": null
+    },
+    "credit_required": {
+      "score_band": null,
+      "notes": "Canadian resident and age of majority in province or territory, subject to issuer approval."
+    },
+    "rewards": {
+      "currency": "mbna_rewards_points",
+      "currency_label": "MBNA Rewards Points",
+      "structure": "multi",
+      "base_rate": {
+        "points_per_dollar": 1,
+        "description": "One point per CAD on other eligible purchases."
+      },
+      "categories": [
+        {
+          "label": "Restaurants",
+          "points_per_dollar": 2,
+          "cap": {
+            "amount": 10000,
+            "currency": "CAD",
+            "period": "year"
+          }
+        },
+        {
+          "label": "Groceries",
+          "points_per_dollar": 2,
+          "cap": {
+            "amount": 10000,
+            "currency": "CAD",
+            "period": "year"
+          }
+        },
+        {
+          "label": "Digital media",
+          "points_per_dollar": 2,
+          "cap": {
+            "amount": 10000,
+            "currency": "CAD",
+            "period": "year"
+          }
+        },
+        {
+          "label": "Memberships",
+          "points_per_dollar": 2,
+          "cap": {
+            "amount": 10000,
+            "currency": "CAD",
+            "period": "year"
+          }
+        },
+        {
+          "label": "Household utilities",
+          "points_per_dollar": 2,
+          "cap": {
+            "amount": 10000,
+            "currency": "CAD",
+            "period": "year"
+          }
+        }
+      ],
+      "redemption_notes": "Redeem for eligible options such as travel, cash back and merchandise; values depend on redemption.",
+      "rate_type": "points_multiplier"
+    },
+    "signup_bonus": {
+      "amount": 10000,
+      "unit": "points",
+      "spend_required": 500,
+      "spend_currency": "CAD",
+      "months": 3,
+      "description": "5,000 points after CAD 500 of eligible purchases in the first 90 days; a separate 5,000 after enrolling in paperless statements within the first 90 days. Eligible accelerated categories earn 4 points per CAD in the first 90 days, then 2 per CAD, with a CAD 10,000 annual spend cap per category.",
+      "as_of": "2026-12-04"
+    },
+    "benefits": [],
+    "travel_perks": null,
+    "official_url": "https://www.mbna.ca/en/credit-cards/rewards/mbna-rewards-mastercard",
+    "image": null,
+    "bin_hints": [],
+    "last_verified": "2026-12-04",
+    "sources": [
+      "https://www.mbna.ca/en/credit-cards/rewards/mbna-rewards-mastercard",
+      "https://www.mbna.ca/en/credit-cards/compare-cards"
+    ],
+    "notes": "Listed for application in the issuer product page. The trade name alone is not used to infer a Mastercard benefit tier.",
+    "art_grade": "none"
+  },
+  {
     "id": "ca-mbna-rewards-world-elite-mastercard",
     "schema_version": "1.0.0",
     "name": "MBNA Rewards World Elite Mastercard",
@@ -4080,7 +5094,43 @@
       },
       "categories": [
         {
-          "label": "Restaurant, grocery, digital media, membership and household utility purchases",
+          "label": "Eligible restaurants",
+          "points_per_dollar": 5,
+          "cap": {
+            "amount": 50000,
+            "currency": "CAD",
+            "period": "year"
+          }
+        },
+        {
+          "label": "Eligible groceries",
+          "points_per_dollar": 5,
+          "cap": {
+            "amount": 50000,
+            "currency": "CAD",
+            "period": "year"
+          }
+        },
+        {
+          "label": "Eligible digital media",
+          "points_per_dollar": 5,
+          "cap": {
+            "amount": 50000,
+            "currency": "CAD",
+            "period": "year"
+          }
+        },
+        {
+          "label": "Eligible memberships",
+          "points_per_dollar": 5,
+          "cap": {
+            "amount": 50000,
+            "currency": "CAD",
+            "period": "year"
+          }
+        },
+        {
+          "label": "Eligible household utilities",
           "points_per_dollar": 5,
           "cap": {
             "amount": 50000,
@@ -4110,7 +5160,141 @@
     "sources": [
       "https://www.mbna.ca/en/credit-cards/rewards/mbna-rewards-world-elite-mastercard"
     ],
-    "notes": "Additional cardholder fee is $50. Birthday Bonus Points each year equal to 10% of points earned in the prior 12 months, up to 15,000 points. Network tier is World Elite Mastercard per the card name.",
+    "notes": "Additional cardholder fee is $50. Birthday Bonus Points each year equal to 10% of points earned in the prior 12 months, up to 15,000 points. Network tier is World Elite Mastercard per the card name. Issuer checked 2026-12-04: CAD 50,000 spend threshold applies separately to each eligible category; the bonus still comprises 20,000 plus 10,000 points under existing conditions.",
+    "art_grade": "none"
+  },
+  {
+    "id": "ca-mbna-true-line-gold-mastercard",
+    "schema_version": "1.0.0",
+    "name": "MBNA True Line Gold Mastercard",
+    "localized_names": {
+      "en": "MBNA True Line Gold Mastercard"
+    },
+    "country": "ca",
+    "issuer": "MBNA",
+    "issuer_id": "mbna",
+    "network": "mastercard",
+    "network_tier": "none",
+    "type": "credit",
+    "segment": "personal",
+    "status": "active",
+    "annual_fee": {
+      "amount": 39,
+      "currency": "CAD",
+      "first_year": 39,
+      "waiver_conditions": null
+    },
+    "apr": {
+      "purchase": {
+        "min": 10.99,
+        "max": 10.99,
+        "type": null
+      },
+      "cash_advance": {
+        "min": 24.99,
+        "max": 24.99,
+        "type": null
+      },
+      "notes": "Ontario comparison: standard balance-transfer AIR 13.99%. MBNA states rates and fees may vary by region."
+    },
+    "fx_fee": {
+      "percent": null,
+      "notes": null
+    },
+    "credit_required": {
+      "score_band": null,
+      "notes": "Canadian resident and age of majority in province or territory, subject to issuer approval."
+    },
+    "rewards": {
+      "currency": "none",
+      "currency_label": "No rewards",
+      "structure": "single",
+      "base_rate": {
+        "points_per_dollar": null,
+        "description": "No purchase rewards programme."
+      },
+      "categories": [],
+      "redemption_notes": null
+    },
+    "signup_bonus": null,
+    "benefits": [],
+    "travel_perks": null,
+    "official_url": "https://www.mbna.ca/en/credit-cards/low-interest/true-line-gold-mastercard",
+    "image": null,
+    "bin_hints": [],
+    "last_verified": "2026-12-04",
+    "sources": [
+      "https://www.mbna.ca/en/credit-cards/low-interest/true-line-gold-mastercard",
+      "https://www.mbna.ca/en/credit-cards/compare-cards"
+    ],
+    "notes": "Listed for application in the issuer product page. The trade name alone is not used to infer a Mastercard benefit tier.",
+    "art_grade": "none"
+  },
+  {
+    "id": "ca-mbna-true-line-mastercard",
+    "schema_version": "1.0.0",
+    "name": "MBNA True Line Mastercard",
+    "localized_names": {
+      "en": "MBNA True Line Mastercard"
+    },
+    "country": "ca",
+    "issuer": "MBNA",
+    "issuer_id": "mbna",
+    "network": "mastercard",
+    "network_tier": "none",
+    "type": "credit",
+    "segment": "personal",
+    "status": "active",
+    "annual_fee": {
+      "amount": 0,
+      "currency": "CAD",
+      "first_year": 0,
+      "waiver_conditions": null
+    },
+    "apr": {
+      "purchase": {
+        "min": 12.99,
+        "max": 12.99,
+        "type": null
+      },
+      "cash_advance": {
+        "min": 24.99,
+        "max": 24.99,
+        "type": null
+      },
+      "notes": "Ontario comparison: standard balance-transfer AIR 17.99%. MBNA states rates and fees may vary by region. For the no-fee True Line card, the reviewed offer advertises a 0% balance-transfer APR for 12 statement periods on eligible transfers made within 90 days (3% transfer fee on the application offer)."
+    },
+    "fx_fee": {
+      "percent": null,
+      "notes": null
+    },
+    "credit_required": {
+      "score_band": null,
+      "notes": "Canadian resident and age of majority in province or territory, subject to issuer approval."
+    },
+    "rewards": {
+      "currency": "none",
+      "currency_label": "No rewards",
+      "structure": "single",
+      "base_rate": {
+        "points_per_dollar": null,
+        "description": "No purchase rewards programme."
+      },
+      "categories": [],
+      "redemption_notes": null
+    },
+    "signup_bonus": null,
+    "benefits": [],
+    "travel_perks": null,
+    "official_url": "https://www.mbna.ca/en/credit-cards/low-interest/true-line-mastercard",
+    "image": null,
+    "bin_hints": [],
+    "last_verified": "2026-12-04",
+    "sources": [
+      "https://www.mbna.ca/en/credit-cards/low-interest/true-line-mastercard",
+      "https://www.mbna.ca/en/credit-cards/compare-cards"
+    ],
+    "notes": "Listed for application in the issuer product page. The trade name alone is not used to infer a Mastercard benefit tier.",
     "art_grade": "none"
   },
   {
@@ -6307,36 +7491,36 @@
   {
     "id": "ca-scotia-momentum-visa-infinite",
     "schema_version": "1.0.0",
-    "name": "Scotia Momentum Visa Infinite Card",
+    "name": "Scotia Momentum Visa Infinite + Card",
     "localized_names": {
-      "en": "Scotia Momentum Visa Infinite Card"
+      "en": "Scotia Momentum Visa Infinite + Card"
     },
     "country": "ca",
     "issuer": "Scotiabank",
     "issuer_id": "scotiabank",
     "network": "visa",
-    "network_tier": "infinite",
+    "network_tier": "infinite_plus",
     "type": "credit",
     "segment": "personal",
     "status": "active",
     "annual_fee": {
       "amount": 120,
       "currency": "CAD",
-      "first_year": 120,
-      "waiver_conditions": null
+      "first_year": 0,
+      "waiver_conditions": "First-year annual fee waived under the public offer for eligible openings November 2, 2026 to April 30, 2027."
     },
     "apr": {
       "purchase": {
         "min": 20.99,
         "max": 20.99,
-        "type": "variable"
+        "type": null
       },
       "cash_advance": {
         "min": 22.99,
         "max": 22.99,
-        "type": "variable"
+        "type": null
       },
-      "notes": "20.99% on purchases; 22.99% on cash advances, balance transfers and cash-like transactions."
+      "notes": "Issuer page lists a 12-month introductory 0% balance-transfer rate in the public offer, with a 2% initial fee and the regular 22.99% rate after the promotion. Eligibility and offer terms apply."
     },
     "fx_fee": {
       "percent": null,
@@ -6374,28 +7558,40 @@
           }
         }
       ],
-      "redemption_notes": "Cash back is deposited to the account once a year in November.",
+      "redemption_notes": "Redeem through the Scotia app or online banking at a CAD 25 minimum, for a statement credit or deposit to a Scotiabank account.",
       "rate_type": "cashback_percent"
     },
     "signup_bonus": {
-      "amount": null,
-      "unit": null,
+      "amount": 200,
+      "unit": "CAD",
       "spend_required": null,
-      "spend_currency": null,
-      "months": null,
-      "description": "Welcome offer of 15% cash back on up to $2,000 in purchases in the first 3 months, with the first-year annual fee waived when offered.",
-      "as_of": "2026-10-22"
+      "spend_currency": "CAD",
+      "months": 3,
+      "description": "Up to CAD 200 cash back: 10% on the first CAD 2,000 of eligible purchases during the first three months. Public offer for eligible openings November 2, 2026 to April 30, 2027.",
+      "as_of": "2026-12-04"
     },
-    "benefits": [],
+    "benefits": [
+      {
+        "id": "gigsky-visa-infinite-plus",
+        "title": "GigSky Visa Infinite + data benefit",
+        "category": "other",
+        "source": "network",
+        "description": "The issuer lists one 10 GB global mobile-data plan valid for 15 consecutive days each year, plus eligible Travel Essentials. Registration and terms apply.",
+        "network_tier_required": "infinite_plus"
+      }
+    ],
     "travel_perks": null,
     "official_url": "https://www.scotiabank.com/ca/en/personal/credit-cards/visa/momentum-infinite-card.html",
     "image": null,
     "bin_hints": [],
-    "last_verified": "2026-10-22",
+    "last_verified": "2026-12-04",
     "sources": [
-      "https://www.scotiabank.com/ca/en/personal/credit-cards/visa/momentum-infinite-card.html"
+      "https://www.scotiabank.com/ca/en/personal/credit-cards/visa/momentum-infinite-card.html",
+      "https://www.scotiabank.com/ca/en/personal/rates-prices/credit-card-rates.html",
+      "https://www.scotiabank.com/ca/en/personal/notices/credit-cards/frequently-asked-questions.html",
+      "https://www.visa.ca/en_CA/pay-with-visa/cards/credit-cards/infinite.html"
     ],
-    "notes": "Network tier is Visa Infinite per the card name.",
+    "notes": "Scotiabank confirms automatic account rename on April 25, 2026, not a new account; retained stable Card ID. Rechecked the disclosed fees, promo, redemption and Visa Infinite + identity on December 4, 2026.",
     "art_grade": "none"
   },
   {
@@ -6561,17 +7757,17 @@
           "cap": null
         }
       ],
-      "redemption_notes": "Scene+ points redeem for travel, groceries, dining, entertainment, gift cards and statement credits against purchases.",
+      "redemption_notes": "Scene+ points redeem for travel, groceries, dining, entertainment, gift cards and statement credits against purchases. The accelerated CAD-denominated categories share one CAD 50,000 calendar-year spend cap per account; after the cap and for foreign-currency purchases, earn 1 point per CAD.",
       "rate_type": "points_multiplier"
     },
     "signup_bonus": {
-      "amount": 30000,
+      "amount": 65000,
       "unit": "points",
-      "spend_required": 2000,
+      "spend_required": 7500,
       "spend_currency": "CAD",
-      "months": 3,
-      "description": "30,000 bonus Scene+ points after $2,000 in everyday eligible purchases in the first 3 months.",
-      "as_of": "2026-10-22"
+      "months": 12,
+      "description": "Public offer for openings November 2, 2026 through January 3, 2027: 40,000 points after CAD 2,000 in three months and another 25,000 after CAD 7,500 in 12 months, subject to eligibility.",
+      "as_of": "2026-12-04"
     },
     "benefits": [],
     "travel_perks": null,
@@ -6582,37 +7778,42 @@
     "sources": [
       "https://www.scotiabank.com/ca/en/personal/credit-cards/american-express/gold-card.html"
     ],
-    "notes": "Scotiabank American Express cards carry no network package tier, so network_tier is none.",
+    "notes": "Scotiabank American Express cards carry no network package tier, so network_tier is none. Checked 2026-12-04: current welcome terms and combined accelerated-earn cap.",
     "art_grade": "none"
   },
   {
     "id": "ca-scotiabank-passport-visa-infinite",
     "schema_version": "1.0.0",
-    "name": "Scotiabank Passport™ Visa Infinite*",
+    "name": "Scotiabank Passport Visa Infinite + Card",
     "localized_names": {
-      "en": "Scotiabank Passport™ Visa Infinite*",
+      "en": "Scotiabank Passport Visa Infinite + Card",
       "fr": "Visa Infinite* Scotiabank PassportMC"
     },
     "country": "ca",
     "issuer": "Scotiabank",
     "issuer_id": "scotiabank",
     "network": "visa",
-    "network_tier": "infinite",
+    "network_tier": "infinite_plus",
     "type": "credit",
     "status": "active",
     "annual_fee": {
       "amount": 150,
       "currency": "CAD",
       "first_year": 150,
-      "waiver_conditions": null
+      "waiver_conditions": "Eligible Ultimate Package accounts may receive an annual fee rebate; an eligible Preferred Package may receive a CAD 40 rebate. Conditions apply."
     },
     "apr": {
       "purchase": {
         "min": 20.99,
         "max": 20.99,
-        "type": "variable"
+        "type": null
       },
-      "notes": "Purchase interest rate 20.99%; cash advance rate 22.99% per Scotiabank product page."
+      "cash_advance": {
+        "min": 22.99,
+        "max": 22.99,
+        "type": null
+      },
+      "notes": "Regular rates published by Scotiabank; the cash-advance rate also covers balance transfers and cash-like transactions."
     },
     "fx_fee": {
       "percent": 0,
@@ -6632,13 +7833,28 @@
       },
       "categories": [
         {
-          "label": "Grocery and dining (elevated earn per Scene+ Passport grid)",
+          "label": "Hotel and rental car bookings via Scene+ Travel (1 base point plus 3 extra)",
+          "points_per_dollar": 4,
+          "cap": null
+        },
+        {
+          "label": "Participating Scene+ grocery banners, including Sobeys, Safeway and Foodland",
           "points_per_dollar": 3,
           "cap": null
         },
         {
-          "label": "Entertainment and streaming (elevated earn per Scene+ grid)",
-          "points_per_dollar": 5,
+          "label": "Eligible dining and other eligible groceries",
+          "points_per_dollar": 2,
+          "cap": null
+        },
+        {
+          "label": "Eligible entertainment",
+          "points_per_dollar": 2,
+          "cap": null
+        },
+        {
+          "label": "Eligible transit and rideshare",
+          "points_per_dollar": 2,
           "cap": null
         }
       ],
@@ -6646,22 +7862,21 @@
       "rate_type": "points_multiplier"
     },
     "signup_bonus": {
-      "amount": null,
+      "amount": 35000,
       "unit": "points",
-      "spend_required": null,
+      "spend_required": 10000,
       "spend_currency": "CAD",
-      "months": null,
-      "description": "Welcome Scene+ bonus varies; see Scotiabank offer page.",
-      "as_of": "2026-07-23"
+      "months": 6,
+      "description": "Public offer for openings November 2, 2026 to January 3, 2027: 15,000 points after CAD 3,000 in three months, then another 20,000 after CAD 10,000 in six months. The separately advertised annual spend bonus is not part of the structured signup total.",
+      "as_of": "2026-12-04"
     },
     "benefits": [
       {
         "id": "lounge-access",
-        "title": "Visa Infinite lounge / lounge program access",
+        "title": "Visa Airport Companion: six lounge visits",
         "category": "lounge",
-        "source": "network",
-        "description": "Access benefits associated with Visa Infinite Canada and Scotiabank Passport lounge offering; confirm guest policies and enrollment.",
-        "network_tier_required": "infinite"
+        "source": "issuer",
+        "description": "Primary cardholder membership with six complimentary visits per year from enrollment; visits may be used for the holder or a travel companion. Powered by DragonPass."
       },
       {
         "id": "travel-medical",
@@ -6686,13 +7901,28 @@
         "category": "other",
         "source": "issuer",
         "description": "Purchases in foreign currency without Scotiabank foreign transaction fee."
+      },
+      {
+        "id": "gigsky-visa-infinite-plus",
+        "title": "GigSky Visa Infinite + data benefit",
+        "category": "other",
+        "source": "network",
+        "description": "The issuer lists one 10 GB global mobile-data plan valid for 15 consecutive days each year, plus eligible Travel Essentials. Registration and terms apply.",
+        "network_tier_required": "infinite_plus"
+      },
+      {
+        "id": "annual-spend-bonus",
+        "title": "Annual spending bonus",
+        "category": "acceleration",
+        "source": "issuer",
+        "description": "10,000 Scene+ points at CAD 40,000 of eligible annual spend; 2,000 additional points per additional CAD 10,000, subject to issuer terms."
       }
     ],
     "travel_perks": {
       "lounge_access": {
-        "program": "Visa Infinite / Scotiabank Passport lounge benefits",
-        "visits_per_year": null,
-        "notes": "Confirm current lounge network and visit allowances on Scotiabank site."
+        "program": "Visa Airport Companion (DragonPass)",
+        "visits_per_year": 6,
+        "notes": "Primary cardholder; year starts at enrolment. Visits may be used for a travel companion under programme terms."
       },
       "tsa_precheck_credit": null,
       "global_entry_credit": null,
@@ -6709,12 +7939,14 @@
       "local_path": null
     },
     "bin_hints": [],
-    "last_verified": "2026-07-25",
+    "last_verified": "2026-12-04",
     "sources": [
       "https://www.scotiabank.com/ca/en/personal/credit-cards/visa/passport-infinite-card.html",
-      "https://www.scotiabank.com/ca/en/personal/rates-prices/credit-card-rates.html"
+      "https://www.scotiabank.com/ca/en/personal/rates-prices/credit-card-rates.html",
+      "https://www.scotiabank.com/ca/en/personal/notices/credit-cards/frequently-asked-questions.html",
+      "https://www.visa.ca/en_CA/pay-with-visa/cards/credit-cards/infinite.html"
     ],
-    "notes": "Scene+ earn rates and lounge details change; re-verify before production comparisons.",
+    "notes": "Scotiabank confirms automatic account rename on April 25, 2026, not a new account; the stable record ID is retained. Rechecked the pricing, rewards, offer, lounge allowance and Visa Infinite + rename on December 4, 2026.",
     "segment": "personal",
     "art_grade": "issuer"
   },
@@ -6775,11 +8007,11 @@
     "signup_bonus": {
       "amount": 40000,
       "unit": "points",
-      "spend_required": 5000,
+      "spend_required": 60000,
       "spend_currency": "CAD",
-      "months": 3,
-      "description": "30,000 bonus Scene+ points after $5,000 in eligible business purchases in the first 3 months, plus 10,000 points after $60,000 in the first 12 months.",
-      "as_of": "2026-10-22"
+      "months": 12,
+      "description": "30,000 points after CAD 5,000 in three months; an additional 10,000 after CAD 60,000 in 12 months. The structured requirement describes the total, not the first milestone.",
+      "as_of": "2026-12-04"
     },
     "benefits": [
       {
@@ -6798,7 +8030,7 @@
     "sources": [
       "https://www.scotiabank.com/ca/en/business-banking/banking-solutions/credit-cards/scotiabank-passport-visa-infinite-business-card.html"
     ],
-    "notes": "Network tier is Visa Infinite per the card name.",
+    "notes": "Network tier is Visa Infinite per the card name. Checked two welcome-offer milestones on 2026-12-04; no other financial changes asserted.",
     "art_grade": "none"
   },
   {
@@ -7336,20 +8568,25 @@
     "annual_fee": {
       "amount": 139,
       "currency": "CAD",
-      "first_year": 139,
-      "waiver_conditions": null
+      "first_year": 0,
+      "waiver_conditions": "Public offer effective Sept. 1, 2026: first-year primary fee rebate requires activation and first eligible purchase within three months and is subject to offer eligibility."
     },
     "apr": {
       "purchase": {
         "min": 21.99,
         "max": 21.99,
-        "type": "variable"
+        "type": null
       },
-      "notes": "Purchase interest rate 21.99%; cash advance rate 22.99% per TD product page."
+      "cash_advance": {
+        "min": 22.99,
+        "max": 22.99,
+        "type": null
+      },
+      "notes": "Regular rates in the TD Canadian Aeroplan comparison table."
     },
     "fx_fee": {
       "percent": 2.5,
-      "notes": "Foreign currency conversion fee typically applies; confirm current TD terms."
+      "notes": "The issuer’s card-specific information box documents a 2.5% conversion fee; this is separate from the newer product page’s reward and welcome terms."
     },
     "credit_required": {
       "score_band": "good_to_excellent",
@@ -7365,27 +8602,35 @@
       },
       "categories": [
         {
-          "label": "Air Canada and eligible Aeroplan partners (elevated earn)",
+          "label": "Eligible gas, EV charging, grocery and direct Air Canada purchases, including Air Canada Vacations (one combined annual spend cap)",
           "points_per_dollar": 1.5,
-          "cap": null
+          "cap": {
+            "amount": 80000,
+            "currency": "CAD",
+            "period": "year"
+          }
         },
         {
-          "label": "Grocery and gas (elevated earn per TD grid)",
+          "label": "Participating Hyatt properties (separate annual cap; offer through July 15, 2029)",
           "points_per_dollar": 1.5,
-          "cap": null
+          "cap": {
+            "amount": 80000,
+            "currency": "CAD",
+            "period": "year"
+          }
         }
       ],
-      "redemption_notes": "Redeem via Aeroplan for flights, hotels, and partners.",
+      "redemption_notes": "The standard 1 point per CAD resumes on spending above each cap. Hyatt promotional Aeroplan earn replaces base earn and does not stack with the other card bonus category. Separately offered partner points are not card earn.",
       "rate_type": "points_multiplier"
     },
     "signup_bonus": {
-      "amount": null,
+      "amount": 50000,
       "unit": "points",
-      "spend_required": null,
+      "spend_required": 12000,
       "spend_currency": "CAD",
-      "months": null,
-      "description": "Welcome Aeroplan bonus varies by offer; see TD apply page.",
-      "as_of": "2026-07-23"
+      "months": 12,
+      "description": "10,000 points after the first eligible purchase; 15,000 more after CAD 3,000 in 90 days; 25,000 anniversary points after CAD 12,000 in 365 days and an account open and active for 12 months, subject to offer and Aeroplan eligibility.",
+      "as_of": "2026-12-04"
     },
     "benefits": [
       {
@@ -7436,12 +8681,14 @@
       "local_path": null
     },
     "bin_hints": [],
-    "last_verified": "2026-07-25",
+    "last_verified": "2026-12-04",
     "sources": [
       "https://www.td.com/ca/en/personal-banking/products/credit-cards/aeroplan/aeroplan-visa-infinite-card",
+      "https://www.td.com/ca/en/personal-banking/products/credit-cards/aeroplan",
+      "https://www.td.com/content/dam/tdct/document/pdf/personal-banking/1353-23416-4456-ib-ap-roc-w2-en.pdf",
       "https://www.td.com/ca/en/personal-banking/products/credit-cards"
     ],
-    "notes": "Exact earn grid and annual fee subject to TD updates; co-brand partner is Aeroplan / Air Canada. Official TD Aeroplan Visa Infinite product-page artwork was checked 2026-10-20; the image displays the TD Aeroplan Visa Infinite card. This artwork-only check does not reverify the stored financial terms.",
+    "notes": "Exact earn grid and annual fee subject to TD updates; co-brand partner is Aeroplan / Air Canada. Official TD Aeroplan Visa Infinite product-page artwork was checked 2026-10-20; the image displays the TD Aeroplan Visa Infinite card. This artwork-only check does not reverify the stored financial terms. On December 4, 2026 rechecked published fees, pricing, new earn categories and caps, and the public welcome offer; historical art attribution retained.",
     "segment": "personal",
     "art_grade": "issuer"
   },
@@ -9433,6 +10680,136 @@
     "art_grade": "none"
   },
   {
+    "id": "cn-bank-of-nanjing-amex-dream",
+    "schema_version": "1.0.0",
+    "name": "南京银行美国运通Dream信用卡",
+    "localized_names": {
+      "zh-Hans": "南京银行美国运通Dream信用卡",
+      "en": "Bank of Nanjing American Express Dream Credit Card"
+    },
+    "country": "cn",
+    "issuer": "南京银行",
+    "issuer_id": "bank-of-nanjing",
+    "network": "amex",
+    "network_tier": "none",
+    "type": "credit",
+    "segment": "personal",
+    "status": "active",
+    "annual_fee": {
+      "amount": 0,
+      "currency": "CNY",
+      "first_year": 0,
+      "waiver_conditions": "南京银行产品页注明终身免年费。"
+    },
+    "fx_fee": {
+      "percent": null,
+      "notes": null
+    },
+    "credit_required": {
+      "score_band": null,
+      "notes": "主卡申请人须年满18周岁，在南京银行经营区域内长期工作或居住，有稳定合法收入及良好信用记录；以发卡行审批为准。"
+    },
+    "rewards": {
+      "currency": "cashback",
+      "currency_label": "消费返现",
+      "structure": "single",
+      "base_rate": {
+        "points_per_dollar": 0.1,
+        "description": "符合规则的消费返现0.1%（1‰），每月最高返现人民币1,000元；相应消费不另计积分。"
+      },
+      "categories": [],
+      "redemption_notes": null,
+      "rate_type": "cashback_percent"
+    },
+    "signup_bonus": null,
+    "benefits": [],
+    "travel_perks": null,
+    "official_url": "https://www.njcb.com.cn/njcb/grjr/_301371/ylkcpjs/mgytdreamxyk/index.html",
+    "image": null,
+    "bin_hints": [],
+    "last_verified": "2026-12-04",
+    "sources": [
+      "https://www.njcb.com.cn/njcb/grjr/_301371/ylkcpjs/mgytdreamxyk/index.html"
+    ],
+    "notes": "银行产品页给出申请联系电话；人民币结算。未从营销名 Dream 推断运通卡等级。另有南京银行 N Card 运通产品线索，但未把它当成本卡别名或独立信用卡。",
+    "art_grade": "none"
+  },
+  {
+    "id": "cn-bank-of-nanjing-unionpay-borderless-platinum",
+    "schema_version": "1.0.0",
+    "name": "南京银行银联无界白金数字信用卡",
+    "localized_names": {
+      "zh-Hans": "南京银行银联无界白金数字信用卡",
+      "en": "Bank of Nanjing UnionPay Borderless Platinum Digital Credit Card"
+    },
+    "country": "cn",
+    "issuer": "南京银行",
+    "issuer_id": "bank-of-nanjing",
+    "network": "unionpay",
+    "network_tier": "platinum",
+    "type": "credit",
+    "segment": "personal",
+    "status": "active",
+    "annual_fee": {
+      "amount": 0,
+      "currency": "CNY",
+      "first_year": 0,
+      "waiver_conditions": "发卡行产品页列为终身免年费。"
+    },
+    "fx_fee": {
+      "percent": null,
+      "notes": null
+    },
+    "credit_required": {
+      "score_band": null,
+      "notes": "主卡申请人须年满18周岁，在南京银行经营区域内长期工作或居住，有稳定合法收入及良好信用记录；以发卡行审批为准。"
+    },
+    "rewards": {
+      "currency": "cashback",
+      "currency_label": "消费返现",
+      "rate_type": "cashback_percent",
+      "structure": "single",
+      "base_rate": {
+        "points_per_dollar": 0.1,
+        "description": "符合奖励规则的消费返现0.1%（1‰），每月最高返现人民币1,000元；该类消费不另计积分。"
+      },
+      "categories": [],
+      "redemption_notes": null
+    },
+    "signup_bonus": null,
+    "benefits": [
+      {
+        "id": "unionpay-platinum",
+        "title": "银联白金卡权益",
+        "category": "other",
+        "source": "network",
+        "description": "发卡行注明适用银联白金级权益；具体范围与可用性以发卡行及银联公布为准。"
+      },
+      {
+        "id": "digital-issuance",
+        "title": "默认核发电子卡",
+        "category": "other",
+        "source": "issuer",
+        "description": "申请时可选择另领实体卡。"
+      }
+    ],
+    "travel_perks": null,
+    "official_url": "https://www.njcb.com.cn/njcb/grjr/_301371/ylkcpjs/ylwjbjszxyk/index.html",
+    "image": {
+      "url": null,
+      "attribution": "© 南京银行",
+      "local_path": null
+    },
+    "bin_hints": [],
+    "last_verified": "2026-12-04",
+    "sources": [
+      "https://www.njcb.com.cn/njcb/grjr/_301371/ylkcpjs/ylwjbjszxyk/index.html",
+      "https://www.unionpay.com/upowhtml/cn/templates/newInfo-nosub/a5817a4b821640e5a850c5b9da5687c7/20200831161901.html"
+    ],
+    "notes": "可通过发卡行信用卡客服电话咨询申请。银联公告仅用于说明无界卡项目，不用于证明南京银行的费用、奖励或开卡条款。",
+    "art_grade": "none"
+  },
+  {
     "id": "cn-ccb-unionpay-diamond",
     "schema_version": "1.0.0",
     "name": "建设银行银联钻石卡",
@@ -9553,7 +10930,7 @@
     "schema_version": "1.0.0",
     "name": "招商银行经典白金卡",
     "localized_names": {
-      "zh-Hans": "招商银行经典白金卡",
+      "zh-Hans": "招商银行经典版白金信用卡",
       "en": "China Merchants Bank Classic Platinum Card"
     },
     "country": "cn",
@@ -9561,14 +10938,19 @@
     "issuer_id": "cmb",
     "network": "unionpay",
     "network_tier": "platinum",
-    "additional_networks": [],
+    "additional_networks": [
+      {
+        "network": "visa",
+        "network_tier": "none"
+      }
+    ],
     "type": "credit",
-    "status": "active",
+    "status": "discontinued",
     "annual_fee": {
       "amount": 3600,
       "currency": "CNY",
       "first_year": 3600,
-      "waiver_conditions": "消费达标或指定条件可减免年费；以招行当期规则为准。"
+      "waiver_conditions": "主卡3600元/年；附属卡2000元/年。芯片版当年主卡消费满18万元后可用10000永久积分兑换主卡年费，附属卡当年满10万元后可用5000永久积分兑换附属卡年费。磁条版主卡可用10000永久积分兑换、附属卡可用5000永久积分兑换，不套用芯片版消费条件。以招行公告为准。"
     },
     "apr": {
       "purchase": {
@@ -9580,7 +10962,7 @@
     },
     "fx_fee": {
       "percent": null,
-      "notes": "境外交易与货币兑换费用以招行及银联/合作网络规则为准。"
+      "notes": "招行产品礼遇页注明截至2027年6月30日的限时零外汇兑换手续费礼遇；不作为永久费率。"
     },
     "credit_required": {
       "score_band": "unknown",
@@ -9598,15 +10980,7 @@
       "redemption_notes": "积分兑换礼品、航空里程等，以招行积分商城为准。",
       "rate_type": "points_multiplier"
     },
-    "signup_bonus": {
-      "amount": null,
-      "unit": null,
-      "spend_required": null,
-      "spend_currency": "CNY",
-      "months": null,
-      "description": "开卡礼与首刷礼以招行当期活动为准。",
-      "as_of": "2026-07-23"
-    },
+    "signup_bonus": null,
     "benefits": [
       {
         "id": "airport-lounge",
@@ -9614,15 +10988,7 @@
         "title_zh": "机场贵宾厅",
         "category": "lounge",
         "source": "issuer",
-        "description": "指定次数机场/高铁贵宾厅或休息室权益，具体次数与合作机构以招行公告为准。"
-      },
-      {
-        "id": "annual-fee-waiver",
-        "title": "消费达标免年费",
-        "title_zh": "消费达标免年费",
-        "category": "waiver",
-        "source": "issuer",
-        "description": "满足招行规定的刷卡金额或其他条件可减免年费。"
+        "description": "每个礼遇周期6次合作机场贵宾厅服务，可携带1位同航班嘉宾并另扣1次礼遇。"
       },
       {
         "id": "travel-insurance",
@@ -9630,26 +10996,24 @@
         "title_zh": "旅行意外保险",
         "category": "insurance",
         "source": "issuer",
-        "description": "使用本卡支付交通费用等条件下的旅行意外保障，保额与条款以保单/招行说明为准。",
+        "description": "招行产品页列示最高1500万元航空意外险、最高2000元旅行不便险。须以本卡支付全额相关票款或至少80%团费，其他条件及除外责任以保单为准。",
         "details": {
           "conditions": "详见招商银行信用卡保险说明"
         }
       },
       {
-        "id": "unionpay-platinum-perks",
-        "title": "银联白金权益包",
-        "title_zh": "银联白金权益包",
-        "category": "other",
-        "source": "network",
-        "description": "银联白金级网络权益（如有），以银联与招行当期说明为准。",
-        "network_tier_required": "platinum"
+        "id": "annual-fee-waiver",
+        "title": "分别按芯片版或磁条版兑换年费",
+        "category": "waiver",
+        "source": "issuer",
+        "description": "标准年费相同，积分兑换条件依卡片版本不同；详见年费说明。"
       }
     ],
     "travel_perks": {
       "lounge_access": {
-        "program": "招行/合作贵宾厅",
-        "visits_per_year": null,
-        "notes": "次数与机场列表以招行最新规则为准。"
+        "program": "招商银行合作机场贵宾厅",
+        "visits_per_year": 6,
+        "notes": "每个礼遇周期6次；同航班同行嘉宾计为另一次。"
       },
       "tsa_precheck_credit": null,
       "global_entry_credit": null,
@@ -9657,20 +11021,78 @@
       "hotel_status": null,
       "other": []
     },
-    "official_url": "https://creditcard.cmbchina.com/",
+    "official_url": "https://market.cmbchina.com/MPage/online/220531140005639/jdb01/index.html",
     "image": {
       "url": null,
       "attribution": "© 招商银行",
       "local_path": null
     },
     "bin_hints": [],
-    "last_verified": "2026-07-23",
+    "last_verified": "2026-12-04",
     "sources": [
-      "https://creditcard.cmbchina.com/",
-      "https://www.cmbchina.com/"
+      "https://market.cmbchina.com/MPage/online/220531140005639/jdb01/index.html",
+      "https://cc.cmbchina.com/notice/20250701gg1.htm",
+      "https://cc.cmbchina.com/detail/20260617gg_news.htm"
     ],
-    "notes": "经典白金系列具体产品线、年费与贵宾厅次数请以招行产品页为准；本记录为代表性银联白金结构样例。",
+    "notes": "招行产品礼遇页明确经典版白金信用卡已不支持申请，现有卡权益继续按公告执行。招行银联–Visa双标公告确认磁条版及芯片版的银联与境外Visa支付；未把2025年9月1日换卡安排的生效日当作停发日。未核实Visa侧单独等级。",
     "segment": "personal",
+    "art_grade": "none"
+  },
+  {
+    "id": "cn-cmb-jcb-all-currency",
+    "schema_version": "1.0.0",
+    "name": "招商银行JCB全币种国际信用卡",
+    "localized_names": {
+      "zh-Hans": "招商银行JCB全币种国际信用卡",
+      "en": "China Merchants Bank JCB All-Currency Credit Card"
+    },
+    "country": "cn",
+    "issuer": "招商银行",
+    "issuer_id": "cmb",
+    "network": "jcb",
+    "network_tier": "none",
+    "type": "credit",
+    "segment": "personal",
+    "status": "active",
+    "annual_fee": {
+      "amount": 0,
+      "currency": "CNY",
+      "first_year": 0,
+      "waiver_conditions": "官方申请页注明卡片有效期内免年费。"
+    },
+    "fx_fee": {
+      "percent": 0,
+      "notes": "仅指该卡外币消费折算人民币还款时免外汇兑换手续费；不代表免取现费用。"
+    },
+    "credit_required": {
+      "score_band": null,
+      "notes": "官方申请页对该通道注明申请人须有稳定工作；发卡以银行审核为准。"
+    },
+    "rewards": {
+      "currency": "cmb_points",
+      "currency_label": "招商银行积分",
+      "structure": "single",
+      "base_rate": {
+        "points_per_dollar": 0.05,
+        "description": "招行全币种国际信用卡的官方用卡指南列明：外币消费折算人民币入账后，每人民币20元积1分；不代表消费金额按小数积分。"
+      },
+      "categories": [],
+      "redemption_notes": null,
+      "rate_type": "points_multiplier"
+    },
+    "signup_bonus": null,
+    "benefits": [],
+    "travel_perks": null,
+    "official_url": "https://crdcardapply.paas.cmbchina.com/CrdCardApply/LoginChannelSelect.aspx?cardsel=7904&undefined=",
+    "image": null,
+    "bin_hints": [],
+    "last_verified": "2026-12-04",
+    "sources": [
+      "https://crdcardapply.paas.cmbchina.com/CrdCardApply/LoginChannelSelect.aspx?cardsel=7904&undefined=",
+      "https://cc.cmbchina.com/card/ty/apply-prods.htm",
+      "https://xyk.cmbchina.com/LatteSubsite/wx/oversea/qa.html"
+    ],
+    "notes": "招行申请明细表产品编号 JJ7904，申请页注明仅供境外消费使用。美国、加拿大或其他市场的 JCB 产品不在此记录。",
     "art_grade": "none"
   },
   {
@@ -11865,7 +13287,7 @@
     "network": "amex",
     "network_tier": "none",
     "type": "credit",
-    "status": "active",
+    "status": "unknown",
     "annual_fee": {
       "amount": 0,
       "currency": "USD",
@@ -11878,11 +13300,11 @@
         "max": null,
         "type": "variable"
       },
-      "notes": "Cardmember agreement states purchase APR is variable at Prime Rate + 12.74% to Prime Rate + 21.74%; see American Express for current terms."
+      "notes": "Issuer cardmember agreement dated 2026-03-31 gives Prime + 12.74% to Prime + 21.74% for purchases and Prime + 21.99% for cash advances. Contract terms for existing cardmembers are not evidence of current availability or a particular current offer."
     },
     "fx_fee": {
       "percent": 2.7,
-      "notes": "Foreign transaction fee is 2.7% of each transaction after conversion to U.S. dollars."
+      "notes": "The 2026-03-31 issuer agreement states 2.7% of foreign transactions after conversion to USD."
     },
     "credit_required": {
       "score_band": null,
@@ -11894,22 +13316,14 @@
       "structure": "single",
       "base_rate": {
         "points_per_dollar": 1.5,
-        "description": "Unlimited 1.5% cash back on purchases"
+        "description": "Historically recorded 1.5% cash back; the rewards terms were not reverified on December 4, 2026."
       },
       "categories": [],
       "redemption_notes": null,
       "rate_type": "cashback_percent"
     },
     "signup_bonus": null,
-    "benefits": [
-      {
-        "id": "intro-plan-it-fees",
-        "title": "Buy Now, Pay Later intro Plan It fees",
-        "category": "waiver",
-        "source": "issuer",
-        "description": "$0 Buy Now, Pay Later intro Plan It fees on plans created during the first 15 months from the date of account opening; terms apply."
-      }
-    ],
+    "benefits": [],
     "travel_perks": {
       "lounge_access": null,
       "tsa_precheck_credit": null,
@@ -11918,21 +13332,163 @@
       "hotel_status": null,
       "other": []
     },
-    "official_url": "https://www.americanexpress.com/us/credit-cards/card/cash-magnet/",
+    "official_url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q1-pdf-cmas/cps-lending/amex-cash-magnet-03-31-2026.pdf",
     "image": {
       "url": "https://icm.aexp-static.com/Internet/Acquisition/US_en/AppContent/OneSite/category/cardarts/cash-magnet.png",
       "attribution": "© American Express",
       "local_path": null
     },
     "bin_hints": [],
-    "last_verified": "2026-07-24",
+    "last_verified": "2026-12-04",
     "sources": [
-      "https://www.americanexpress.com/us/credit-cards/card/cash-magnet/",
-      "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2025-q1-pdf-cmas/cps-lending/amex-cash-magnet-04-17-2025.pdf"
+      "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q1-pdf-cmas/cps-lending/amex-cash-magnet-03-31-2026.pdf"
     ],
-    "notes": "Welcome/signup bonus is null because the official product page did not publish a stable cash signup bonus; the page only showed a Buy Now, Pay Later intro Plan It fee offer.",
+    "notes": "The former Amex product URL redirected to the issuer’s generic card catalogue on December 4, 2026; no product-specific application or official withdrawal notice was verified. Status is unknown, not discontinued. The former introductory Plan It offer is not asserted. Rechecked the dated agreement for annual fee, FX fee and Prime-based pricing terms only.",
     "segment": "personal",
     "art_grade": "issuer"
+  },
+  {
+    "id": "us-amex-corporate-gold",
+    "schema_version": "1.0.0",
+    "name": "American Express Corporate Gold Card",
+    "localized_names": {
+      "en": "American Express Corporate Gold Card"
+    },
+    "country": "us",
+    "issuer": "American Express",
+    "issuer_id": "amex",
+    "network": "amex",
+    "network_tier": "none",
+    "type": "charge",
+    "segment": "corporate",
+    "status": "active",
+    "annual_fee": {
+      "amount": 250,
+      "currency": "USD",
+      "first_year": null,
+      "waiver_conditions": null
+    },
+    "fx_fee": {
+      "percent": null,
+      "notes": null
+    },
+    "credit_required": {
+      "score_band": null,
+      "notes": "Available through an approved American Express Corporate Card programme and the employer, not a personal application."
+    },
+    "rewards": {
+      "currency": "unknown",
+      "structure": "single",
+      "base_rate": {
+        "points_per_dollar": null,
+        "description": "No universal base rewards earn rate verified for all corporate accounts."
+      },
+      "categories": [],
+      "redemption_notes": null
+    },
+    "signup_bonus": null,
+    "benefits": [
+      {
+        "id": "hilton-honors-silver",
+        "title": "Hilton Honors Silver status",
+        "category": "other",
+        "source": "issuer",
+        "description": "Complimentary Hilton Honors Silver is advertised for eligible cardmembers. Enrollment and programme terms apply."
+      },
+      {
+        "id": "uber-cash",
+        "title": "Uber Cash on eligible business charges",
+        "category": "other",
+        "source": "issuer",
+        "description": "5% Uber Cash on eligible Uber business rides and Uber Eats orders charged to the card after enrollment. Uber Cash is a partner reward, not a general statement credit."
+      },
+      {
+        "id": "airline-fee-credit",
+        "title": "Airline incidental fee credit",
+        "category": "credit",
+        "source": "issuer",
+        "description": "Up to USD 100 per calendar year for qualifying incidental fees charged on business trips with a selected eligible airline. Issuer enrollment and transaction restrictions apply."
+      }
+    ],
+    "travel_perks": null,
+    "official_url": "https://www.americanexpress.com/en-us/business/corporate/more-corporate-cards/gold-card/",
+    "image": null,
+    "bin_hints": [],
+    "last_verified": "2026-12-04",
+    "sources": [
+      "https://www.americanexpress.com/en-us/business/corporate/more-corporate-cards/gold-card/",
+      "https://secure.cmax.americanexpress.com/Internet/US/Corporate/AtWork/Files/Forms/CorpCard_Cardmember_Agreement.pdf"
+    ],
+    "notes": "Dedicated US corporate card, separate from personal and small-business products. The corporate cardmember agreement payment section requires payment of all charges on receipt of a billing statement. The current product page, not historical fees in the posted agreement, is used for the annual fee.",
+    "art_grade": "none"
+  },
+  {
+    "id": "us-amex-corporate-green",
+    "schema_version": "1.0.0",
+    "name": "American Express Corporate Green Card",
+    "localized_names": {
+      "en": "American Express Corporate Green Card"
+    },
+    "country": "us",
+    "issuer": "American Express",
+    "issuer_id": "amex",
+    "network": "amex",
+    "network_tier": "none",
+    "type": "charge",
+    "segment": "corporate",
+    "status": "active",
+    "annual_fee": {
+      "amount": null,
+      "currency": "USD",
+      "first_year": null,
+      "waiver_conditions": "Published maximum of USD 75; the company may have a lower agreed fee."
+    },
+    "fx_fee": {
+      "percent": null,
+      "notes": null
+    },
+    "credit_required": {
+      "score_band": null,
+      "notes": "Available through an approved American Express Corporate Card programme and the employer, not a personal application."
+    },
+    "rewards": {
+      "currency": "unknown",
+      "structure": "single",
+      "base_rate": {
+        "points_per_dollar": null,
+        "description": "No universal base rewards earn rate verified for all corporate accounts."
+      },
+      "categories": [],
+      "redemption_notes": null
+    },
+    "signup_bonus": null,
+    "benefits": [
+      {
+        "id": "hilton-honors-silver",
+        "title": "Hilton Honors Silver status",
+        "category": "other",
+        "source": "issuer",
+        "description": "Complimentary Hilton Honors Silver is advertised for eligible cardmembers. Enrollment and programme terms apply."
+      },
+      {
+        "id": "uber-cash",
+        "title": "Uber Cash on eligible business charges",
+        "category": "other",
+        "source": "issuer",
+        "description": "3% Uber Cash on eligible Uber business rides and Uber Eats orders charged to the card after enrollment. Uber Cash is a partner reward, not a general statement credit."
+      }
+    ],
+    "travel_perks": null,
+    "official_url": "https://www.americanexpress.com/en-us/business/corporate/more-corporate-cards/green-card/",
+    "image": null,
+    "bin_hints": [],
+    "last_verified": "2026-12-04",
+    "sources": [
+      "https://www.americanexpress.com/en-us/business/corporate/more-corporate-cards/green-card/",
+      "https://secure.cmax.americanexpress.com/Internet/US/Corporate/AtWork/Files/Forms/CorpCard_Cardmember_Agreement.pdf"
+    ],
+    "notes": "Dedicated US corporate card, separate from personal and small-business products. The corporate cardmember agreement payment section requires payment of all charges on receipt of a billing statement. The current product page, not historical fees in the posted agreement, is used for the annual fee.",
+    "art_grade": "none"
   },
   {
     "id": "us-amex-corporate-platinum",
@@ -17650,6 +19206,144 @@
     "art_grade": "none"
   },
   {
+    "id": "us-banco-popular-avianca-vida-visa",
+    "schema_version": "1.0.0",
+    "name": "Avianca Vida Visa Card",
+    "localized_names": {
+      "en": "Avianca Vida Visa Card"
+    },
+    "country": "us",
+    "issuer": "Banco Popular de Puerto Rico",
+    "issuer_id": "banco-popular-de-puerto-rico",
+    "network": "visa",
+    "network_tier": "none",
+    "type": "credit",
+    "segment": "personal",
+    "status": "unknown",
+    "annual_fee": {
+      "amount": 59,
+      "currency": "USD",
+      "first_year": null,
+      "waiver_conditions": null
+    },
+    "apr": {
+      "purchase": {
+        "min": 15.99,
+        "max": 25.99,
+        "type": "variable"
+      },
+      "cash_advance": {
+        "min": 27.24,
+        "max": 27.24,
+        "type": "variable"
+      },
+      "notes": "Historical 2018 Q4 disclosures: variable rates tied to the Prime Rate. Balance transfers made within 90 days of opening qualified for 0% introductory APR for the first 12 months; the subsequent variable range was 15.99%–25.99%. Transfer and cash advance fees were 2% (USD 2 minimum; USD 10 maximum)."
+    },
+    "fx_fee": {
+      "percent": 1,
+      "notes": "Historical disclosure lists 1% of the U.S.-dollar transaction amount for Visa."
+    },
+    "credit_required": {
+      "score_band": null,
+      "notes": null
+    },
+    "rewards": {
+      "currency": "unknown",
+      "structure": "single",
+      "base_rate": {
+        "points_per_dollar": null,
+        "description": "No product-specific rewards terms were verified."
+      },
+      "categories": [],
+      "redemption_notes": null
+    },
+    "signup_bonus": null,
+    "benefits": [],
+    "travel_perks": null,
+    "official_url": "https://files.consumerfinance.gov/a/assets/bulk_agreements/2018_Q4.zip",
+    "image": {
+      "url": null,
+      "attribution": "© Banco Popular de Puerto Rico",
+      "local_path": null
+    },
+    "bin_hints": [],
+    "last_verified": "2026-12-04",
+    "sources": [
+      "https://files.consumerfinance.gov/a/assets/bulk_agreements/2018_Q4.zip"
+    ],
+    "notes": "Historical record. The issuer-filed agreement in the CFPB 2018 Q4 archive (Banco Popular de Puerto Rico/Credit Card Agreement for Avianca Vida Visa Card.pdf, page 1) is the source for fees and APR; these are historical rates, not current pricing. The agreement leaves rewards terms to separate disclosures; no rewards rate or welcome offer was verified. Exact Visa tier, application status, and any successor were not verified. This is not a Cardless/First Electronic Bank American Express product.",
+    "art_grade": "none"
+  },
+  {
+    "id": "us-banco-popular-avianca-vuela-visa",
+    "schema_version": "1.0.0",
+    "name": "Avianca Vuela Visa Card",
+    "localized_names": {
+      "en": "Avianca Vuela Visa Card"
+    },
+    "country": "us",
+    "issuer": "Banco Popular de Puerto Rico",
+    "issuer_id": "banco-popular-de-puerto-rico",
+    "network": "visa",
+    "network_tier": "none",
+    "type": "credit",
+    "segment": "personal",
+    "status": "unknown",
+    "annual_fee": {
+      "amount": 149,
+      "currency": "USD",
+      "first_year": null,
+      "waiver_conditions": null
+    },
+    "apr": {
+      "purchase": {
+        "min": 15.99,
+        "max": 25.99,
+        "type": "variable"
+      },
+      "cash_advance": {
+        "min": 27.24,
+        "max": 27.24,
+        "type": "variable"
+      },
+      "notes": "Historical 2018 Q4 disclosures: variable rates tied to the Prime Rate. Balance transfers made within 90 days of opening qualified for 0% introductory APR for the first 12 months; the subsequent variable range was 15.99%–25.99%. Transfer and cash advance fees were 2% (USD 2 minimum; USD 10 maximum)."
+    },
+    "fx_fee": {
+      "percent": null,
+      "notes": "The agreement refers to the account-opening disclosure for any applicable fee, but the archived fee table does not specify a percentage. No zero fee is inferred."
+    },
+    "credit_required": {
+      "score_band": null,
+      "notes": null
+    },
+    "rewards": {
+      "currency": "unknown",
+      "structure": "single",
+      "base_rate": {
+        "points_per_dollar": null,
+        "description": "No product-specific rewards terms were verified."
+      },
+      "categories": [],
+      "redemption_notes": null
+    },
+    "signup_bonus": null,
+    "benefits": [],
+    "travel_perks": null,
+    "official_url": "https://files.consumerfinance.gov/a/assets/bulk_agreements/2018_Q4.zip",
+    "image": {
+      "url": null,
+      "attribution": "© Banco Popular de Puerto Rico",
+      "local_path": null
+    },
+    "bin_hints": [],
+    "last_verified": "2026-12-04",
+    "sources": [
+      "https://files.consumerfinance.gov/a/assets/bulk_agreements/2018_Q4.zip"
+    ],
+    "notes": "Historical record. The issuer-filed agreement in the CFPB 2018 Q4 archive (Banco Popular de Puerto Rico/Credit Card Agreement for Avianca Vuela Visa.pdf, page 1) is the source for fees and APR; these are historical rates, not current pricing. The agreement leaves rewards terms to separate disclosures; no rewards rate or welcome offer was verified. Exact Visa tier, application status, and any successor were not verified. This is not a Cardless/First Electronic Bank American Express product.",
+    "art_grade": "none"
+  },
+  {
     "id": "us-bank-of-america-air-france-klm",
     "schema_version": "1.0.0",
     "name": "Air France KLM Visa Signature Credit Card",
@@ -18094,8 +19788,8 @@
     },
     "apr": {
       "purchase": {
-        "min": 19.49,
-        "max": 27.49,
+        "min": 19.74,
+        "max": 27.74,
         "type": "variable"
       },
       "cash_advance": {
@@ -18103,7 +19797,7 @@
         "max": 29.24,
         "type": "variable"
       },
-      "notes": "Prime + 12.74% to Prime + 20.74% (APR 19.49% to 27.49% as of 03/31/2026). Penalty APR up to 29.99%."
+      "notes": "The live issuer page states the new-account purchase and balance-transfer variable range. Cash-advance rates were not reverified. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.74%–27.74%. Pricing only unless the card notes identify other rechecked fields."
     },
     "fx_fee": {
       "percent": 0,
@@ -20217,7 +21911,7 @@
     "network": "mastercard",
     "network_tier": "world_elite",
     "type": "credit",
-    "status": "active",
+    "status": "discontinued",
     "annual_fee": {
       "amount": 99,
       "currency": "USD",
@@ -20235,7 +21929,7 @@
         "max": 29.99,
         "type": "variable"
       },
-      "notes": "Variable APR 21.24% to 29.99% for purchases and balance transfers. 0% introductory APR for 15 months on balance transfers made within 45 days of account opening. APRs vary with Prime Rate."
+      "notes": "Legacy Barclays pricing retained for historical reference only, not available new-account pricing. Historical figures were not independently re-verified in this lifecycle update."
     },
     "fx_fee": {
       "percent": 0,
@@ -20263,15 +21957,7 @@
       "redemption_notes": "No limit to the number of AAdvantage miles you can earn. Miles earn 1 Loyalty Point per $1 spent toward AAdvantage status. American Airlines miles expire 24 months after last account activity.",
       "rate_type": "miles_multiplier"
     },
-    "signup_bonus": {
-      "amount": 60000,
-      "unit": "aadvantage_miles",
-      "spend_required": 0,
-      "spend_currency": "USD",
-      "months": 3,
-      "description": "60,000 AAdvantage bonus miles after making your first purchase and paying the annual fee in full, both within the first 90 days. No minimum spend required beyond first purchase.",
-      "as_of": "2026-07-23"
-    },
+    "signup_bonus": null,
     "benefits": [
       {
         "id": "first-checked-bag-free",
@@ -20365,14 +22051,16 @@
       "local_path": null
     },
     "bin_hints": [],
-    "last_verified": "2026-07-24",
+    "last_verified": "2026-12-04",
     "sources": [
       "https://cards.barclaycardus.com/banking/credit-card/american-airlines/child/american-lp-ticketing/",
       "https://cards.barclaycardus.com/credit-card/744a9f7a-4f12-4480-8481-e72155061cd8",
-      "https://cards.barclaycardus.com/"
+      "https://cards.barclaycardus.com/",
+      "https://citicards.citi.com/hc/dwk-pdfs/Platinum-Benefits-Overview.pdf"
     ],
-    "notes": "World Elite Mastercard. Annual fee $99. 60,000 AAdvantage miles bonus after first purchase (no minimum spend). No foreign transaction fees. Card may be closed to new applications as of late 2025 with Citi taking over AA portfolio in 2026. Artwork verified 2026-10-21: the official Barclays US homepage cardmember hero for https://cards.barclaycardus.com/?p=aviator (\"Welcome, Aviator\") pairs this card-front image with a Learn more link to the AAdvantage Aviator Red World Elite Mastercard product path. The file name also names Aviator Red WE. Retained the existing Barclays attribution. The official image returned HTTP 200 and was visually inspected as the matching red-and-black AAdvantage Aviator World Elite Mastercard; it is a 359x246 asset dated 2018 in its file name. Financial terms, lifecycle and offer dates were not reverified in this artwork-only update.",
+    "notes": "Citi’s Platinum Select benefits overview explicitly identifies former Aviator Red cardmembers and converted Barclays accounts, and describes the limited-time legacy benefits. This record remains an archive of the Barclays product; no exact application-withdrawal date is asserted. Stored fee and rewards figures are historical and were not re-verified in this lifecycle update. Artwork verified 2026-10-21: the official Barclays US homepage cardmember hero for https://cards.barclaycardus.com/?p=aviator (\"Welcome, Aviator\") pairs this card-front image with a Learn more link to the AAdvantage Aviator Red World Elite Mastercard product path. The file name also names Aviator Red WE. Retained the existing Barclays attribution. The official image returned HTTP 200 and was visually inspected as the matching red-and-black AAdvantage Aviator World Elite Mastercard; it is a 359x246 asset dated 2018 in its file name. Financial terms, lifecycle and offer dates were not reverified in this artwork-only update.",
     "segment": "personal",
+    "replaced_by": "us-citi-aadvantage-platinum-select-world-elite",
     "art_grade": "issuer"
   },
   {
@@ -21069,16 +22757,16 @@
     },
     "apr": {
       "purchase": {
-        "min": 19.49,
-        "max": 29.49,
-        "type": "variable"
-      },
-      "cash_advance": {
-        "min": 29.74,
+        "min": 19.74,
         "max": 29.74,
         "type": "variable"
       },
-      "notes": "0% introductory APR for 12 billing cycles on balance transfers within 45 days of account opening, then 19.49% to 29.49%. Cash advance APR 29.74% variable. Minimum monthly interest charge $1.00. Balance transfer fee 5% (min $5). Cash advance fee 5% (min $10)."
+      "cash_advance": {
+        "min": 29.99,
+        "max": 29.99,
+        "type": "variable"
+      },
+      "notes": "0% introductory APR for 12 billing cycles on balance transfers within 45 days of account opening, then 19.74% to 29.74%. Cash advance APR 29.99% variable. Minimum monthly interest charge $1.00. Balance transfer fee 5% (min $5). Cash advance fee 5% (min $10). Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.74%–29.74%; cash advance APR 29.99%. Pricing only unless the card notes identify other rechecked fields."
     },
     "fx_fee": {
       "percent": 0,
@@ -21211,7 +22899,7 @@
     "sources": [
       "https://cards.barclaycardus.com/banking/cards/breeze-airways/"
     ],
-    "notes": "Verified from official Barclays product page. Annual fee $89, purchase APR 19.49%-29.49% variable, cash advance 29.74% variable, FX fee 0%. Rewards: up to 10X BreezePoints on Nicer/Nicest Bundles, up to 4X on Nice Bundles, 2X on grocery/restaurant, 1X on all other. 30,000 bonus BreezePoints ($300 value) + Breezy 1 benefits after $1,000 spend in 90 days. 7,500 anniversary bonus BreezePoints annually.",
+    "notes": "Verified from official Barclays product page. Annual fee $89, FX fee 0%. Rewards: up to 10X BreezePoints on Nicer/Nicest Bundles, up to 4X on Nice Bundles, 2X on grocery/restaurant, 1X on all other. 30,000 bonus BreezePoints ($300 value) + Breezy 1 benefits after $1,000 spend in 90 days. 7,500 anniversary bonus BreezePoints annually.",
     "art_grade": "issuer"
   },
   {
@@ -21582,16 +23270,16 @@
     },
     "apr": {
       "purchase": {
-        "min": 19.49,
-        "max": 29.49,
-        "type": "variable"
-      },
-      "cash_advance": {
-        "min": 29.74,
+        "min": 19.74,
         "max": 29.74,
         "type": "variable"
       },
-      "notes": "0% introductory APR for 12 billing cycles on balance transfers within 45 days of account opening, then 19.49% to 29.49%. Cash advance APR 29.74% variable. Minimum monthly interest charge $1.00. Balance transfer fee 5% (min $5). Cash advance fee 5% (min $10)."
+      "cash_advance": {
+        "min": 29.99,
+        "max": 29.99,
+        "type": "variable"
+      },
+      "notes": "0% introductory APR for 12 billing cycles on balance transfers within 45 days of account opening, then 19.74% to 29.74%. Cash advance APR 29.99% variable. Minimum monthly interest charge $1.00. Balance transfer fee 5% (min $5). Cash advance fee 5% (min $10). Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.74%–29.74%; cash advance APR 29.99%. Pricing only unless the card notes identify other rechecked fields."
     },
     "fx_fee": {
       "percent": 0,
@@ -21756,7 +23444,7 @@
     "sources": [
       "https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/"
     ],
-    "notes": "Verified from official Barclays product page. Annual fee $499, purchase APR 19.49%-29.49% variable, cash advance 29.74% variable, FX fee 0%. Rewards: 3X Skywards Miles on Emirates, 2X on travel, 1X on all other. 70,000 bonus miles after $3,000 spend in 90 days + Emirates Gold tier first year. Priority Pass Select lounge access, Global Entry/TSA PreCheck credit up to $120/5yr, 10,000 anniversary bonus miles after $30,000 spend.",
+    "notes": "Verified from official Barclays product page. Annual fee $499, FX fee 0%. Rewards: 3X Skywards Miles on Emirates, 2X on travel, 1X on all other. 70,000 bonus miles after $3,000 spend in 90 days + Emirates Gold tier first year. Priority Pass Select lounge access, Global Entry/TSA PreCheck credit up to $120/5yr, 10,000 anniversary bonus miles after $30,000 spend.",
     "art_grade": "issuer"
   },
   {
@@ -21782,16 +23470,16 @@
     },
     "apr": {
       "purchase": {
-        "min": 19.49,
-        "max": 29.49,
-        "type": "variable"
-      },
-      "cash_advance": {
-        "min": 29.74,
+        "min": 19.74,
         "max": 29.74,
         "type": "variable"
       },
-      "notes": "0% introductory APR for 12 billing cycles on balance transfers within 45 days of account opening, then 19.49% to 29.49%. Cash advance APR 29.74% variable. Minimum monthly interest charge $1.00. Balance transfer fee 5% (min $5). Cash advance fee 5% (min $10)."
+      "cash_advance": {
+        "min": 29.99,
+        "max": 29.99,
+        "type": "variable"
+      },
+      "notes": "0% introductory APR for 12 billing cycles on balance transfers within 45 days of account opening, then 19.74% to 29.74%. Cash advance APR 29.99% variable. Minimum monthly interest charge $1.00. Balance transfer fee 5% (min $5). Cash advance fee 5% (min $10). Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.74%–29.74%; cash advance APR 29.99%. Pricing only unless the card notes identify other rechecked fields."
     },
     "fx_fee": {
       "percent": 0,
@@ -21913,7 +23601,7 @@
     "sources": [
       "https://cards.barclaycardus.com/banking/cards/emirates-skywards-rewards-world-elite-mastercard/"
     ],
-    "notes": "Verified from official Barclays product page. Annual fee $99, purchase APR 19.49%-29.49% variable, cash advance 29.74% variable, FX fee 0%. Rewards: 3X Skywards Miles on Emirates purchases, 2X on eligible travel, 1X on all other. 40,000 bonus miles after $3,000 spend in 90 days + Emirates Silver tier first year.",
+    "notes": "Verified from official Barclays product page. Annual fee $99, FX fee 0%. Rewards: 3X Skywards Miles on Emirates purchases, 2X on eligible travel, 1X on all other. 40,000 bonus miles after $3,000 spend in 90 days + Emirates Silver tier first year.",
     "art_grade": "issuer"
   },
   {
@@ -21938,16 +23626,16 @@
     },
     "apr": {
       "purchase": {
-        "min": 19.49,
-        "max": 29.49,
+        "min": 19.74,
+        "max": 29.74,
         "type": "variable"
       },
       "cash_advance": {
-        "min": 29.74,
-        "max": 29.74,
-        "type": null
+        "min": 29.99,
+        "max": 29.99,
+        "type": "variable"
       },
-      "notes": "APR for purchases: 19.49% to 29.49% variable based on creditworthiness. 0% introductory APR on balance transfers for first 15 billing cycles within 45 days of account opening, then 19.49% to 29.49%. APR for cash advances: 29.74% variable. APRs vary with the market based on the Prime Rate. Minimum monthly interest charge $1.00. Balance transfer fee: 5% (min. $5). Cash advance fee: 5% (min. $10)."
+      "notes": "APR for purchases: 19.74% to 29.74% variable based on creditworthiness. 0% introductory APR on balance transfers for first 15 billing cycles within 45 days of account opening, then 19.74% to 29.74%. APR for cash advances: 29.99% variable. APRs vary with the market based on the Prime Rate. Minimum monthly interest charge $1.00. Balance transfer fee: 5% (min. $5). Cash advance fee: 5% (min. $10). Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.74%–29.74%; cash advance APR 29.99%. Pricing only unless the card notes identify other rechecked fields."
     },
     "fx_fee": {
       "percent": 0,
@@ -22779,16 +24467,16 @@
     },
     "apr": {
       "purchase": {
-        "min": 19.49,
-        "max": 29.49,
+        "min": 19.74,
+        "max": 29.74,
         "type": "variable"
       },
       "cash_advance": {
-        "min": 29.74,
-        "max": 29.74,
-        "type": null
+        "min": 29.99,
+        "max": 29.99,
+        "type": "variable"
       },
-      "notes": "APR for purchases: 19.49% to 29.49% variable based on creditworthiness. 0% introductory APR on balance transfers for first 12 billing cycles within 45 days of account opening, then 19.49% to 29.49%. APR for cash advances: 29.74%. APRs vary with the market based on the Prime Rate. Minimum monthly interest charge $1.00. Balance transfer fee: 5% (min. $5). Cash advance fee: 5% (min. $10)."
+      "notes": "APR for purchases: 19.74% to 29.74% variable based on creditworthiness. 0% introductory APR on balance transfers for first 12 billing cycles within 45 days of account opening, then 19.74% to 29.74%. APR for cash advances: 29.99%. APRs vary with the market based on the Prime Rate. Minimum monthly interest charge $1.00. Balance transfer fee: 5% (min. $5). Cash advance fee: 5% (min. $10). Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.74%–29.74%; cash advance APR 29.99%. Pricing only unless the card notes identify other rechecked fields."
     },
     "fx_fee": {
       "percent": 0,
@@ -22947,16 +24635,16 @@
     },
     "apr": {
       "purchase": {
-        "min": 19.49,
-        "max": 29.49,
+        "min": 19.74,
+        "max": 29.74,
         "type": "variable"
       },
       "cash_advance": {
-        "min": 29.74,
-        "max": 29.74,
-        "type": null
+        "min": 29.99,
+        "max": 29.99,
+        "type": "variable"
       },
-      "notes": "APR for purchases: 19.49% to 29.49% variable based on creditworthiness. APR for balance transfers: 19.49% to 29.49%. APR for cash advances: 29.74%. APRs vary with the market based on the Prime Rate. Balance transfer fee: Either $5 or 3% of the amount of each transfer, whichever is greater."
+      "notes": "APR for purchases: 19.74% to 29.74% variable based on creditworthiness. APR for balance transfers: 19.74% to 29.74%. APR for cash advances: 29.99%. APRs vary with the market based on the Prime Rate. Balance transfer fee: Either $5 or 3% of the amount of each transfer, whichever is greater. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.74%–29.74%; cash advance APR 29.99%. Pricing only unless the card notes identify other rechecked fields."
     },
     "fx_fee": {
       "percent": 0,
@@ -23143,16 +24831,16 @@
     },
     "apr": {
       "purchase": {
-        "min": 19.49,
-        "max": 29.49,
+        "min": 19.74,
+        "max": 29.74,
         "type": "variable"
       },
       "cash_advance": {
-        "min": 29.74,
-        "max": 29.74,
-        "type": null
+        "min": 29.99,
+        "max": 29.99,
+        "type": "variable"
       },
-      "notes": "APR for purchases: 19.49% to 29.49% variable based on creditworthiness. 0% introductory APR on balance transfers for first 12 billing cycles within 45 days of account opening, then 19.49% to 29.49%. APR for cash advances: 29.74%. APRs vary with the market based on the Prime Rate. Minimum monthly interest charge $1.00. Balance transfer fee: 5% (min. $5). Cash advance fee: 5% (min. $10)."
+      "notes": "APR for purchases: 19.74% to 29.74% variable based on creditworthiness. 0% introductory APR on balance transfers for first 12 billing cycles within 45 days of account opening, then 19.74% to 29.74%. APR for cash advances: 29.99%. APRs vary with the market based on the Prime Rate. Minimum monthly interest charge $1.00. Balance transfer fee: 5% (min. $5). Cash advance fee: 5% (min. $10). Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.74%–29.74%; cash advance APR 29.99%. Pricing only unless the card notes identify other rechecked fields."
     },
     "fx_fee": {
       "percent": 0,
@@ -23339,16 +25027,16 @@
     },
     "apr": {
       "purchase": {
-        "min": 19.49,
-        "max": 29.49,
+        "min": 19.74,
+        "max": 29.74,
         "type": "variable"
       },
       "cash_advance": {
-        "min": 29.74,
-        "max": 29.74,
-        "type": null
+        "min": 29.99,
+        "max": 29.99,
+        "type": "variable"
       },
-      "notes": "APR for purchases: 19.49% to 29.49% variable based on creditworthiness. 0% introductory APR on balance transfers for first 12 billing cycles within 45 days of account opening, then 19.49% to 29.49%. APR for cash advances: 29.74%. APRs vary with the market based on the Prime Rate. Minimum monthly interest charge $1.00. Balance transfer fee: 5% (min. $5). Cash advance fee: 5% (min. $10)."
+      "notes": "APR for purchases: 19.74% to 29.74% variable based on creditworthiness. 0% introductory APR on balance transfers for first 12 billing cycles within 45 days of account opening, then 19.74% to 29.74%. APR for cash advances: 29.99%. APRs vary with the market based on the Prime Rate. Minimum monthly interest charge $1.00. Balance transfer fee: 5% (min. $5). Cash advance fee: 5% (min. $10). Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.74%–29.74%; cash advance APR 29.99%. Pricing only unless the card notes identify other rechecked fields."
     },
     "fx_fee": {
       "percent": 0,
@@ -23382,13 +25070,13 @@
       "rate_type": "points_multiplier"
     },
     "signup_bonus": {
-      "amount": 100000,
+      "amount": 80000,
       "unit": "points",
       "spend_required": 5000,
       "spend_currency": "USD",
       "months": 3,
-      "description": "Earn 100,000 bonus points after spending $5,000 on purchases and paying the annual fee in full, both within the first 90 days.",
-      "as_of": "2026-07-24"
+      "description": "Published Barclays offer: 80,000 TrueBlue points after USD 5,000 in purchases and payment of the annual fee in full, both within the first 90 days.",
+      "as_of": "2026-12-04"
     },
     "benefits": [
       {
@@ -23539,7 +25227,7 @@
     "sources": [
       "https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/"
     ],
-    "notes": "Name corrected from 'See if you pre' to 'JetBlue Premier Card' based on page H1 heading. network_tier corrected from 'world' to 'world_elite' based on footnote 5: 'JetBlue Premier World Elite Mastercard'. Annual fee waiver_conditions updated to note $150 per authorized user. All rates/fees/benefits verified from fetched page.",
+    "notes": "Name corrected from 'See if you pre' to 'JetBlue Premier Card' based on page H1 heading. network_tier corrected from 'world' to 'world_elite' based on footnote 5: 'JetBlue Premier World Elite Mastercard'. Annual fee waiver_conditions updated to note $150 per authorized user. All rates/fees/benefits verified from fetched page. The specifically cited Barclays JetBlue Premier public offer was rechecked on 2026-12-04; other offers and fields were not reverified.",
     "segment": "personal",
     "art_grade": "issuer"
   },
@@ -24083,12 +25771,16 @@
     },
     "apr": {
       "purchase": {
-        "min": 19.24,
-        "max": 29.49,
+        "min": 19.49,
+        "max": 29.74,
         "type": "variable"
       },
-      "cash_advance": null,
-      "notes": "Variable APR 19.24%–29.49% for purchases (based on creditworthiness). 0% introductory APR for the first fifteen billing cycles on balance transfers made within 45 days of account opening, then 19.24% to 29.49%. Balance transfer fee: $5 or 5% of each transfer, whichever is greater. APRs vary with the market based on the Prime Rate."
+      "cash_advance": {
+        "min": 29.99,
+        "max": 29.99,
+        "type": "variable"
+      },
+      "notes": "Variable APR 19.49%–29.74% for purchases (based on creditworthiness). 0% introductory APR for the first fifteen billing cycles on balance transfers made within 45 days of account opening, then 19.49% to 29.74%. Balance transfer fee: $5 or 5% of each transfer, whichever is greater. APRs vary with the market based on the Prime Rate. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.49%–29.74%; cash advance APR 29.99%. Pricing only unless the card notes identify other rechecked fields."
     },
     "fx_fee": {
       "percent": 0,
@@ -24343,12 +26035,16 @@
     },
     "apr": {
       "purchase": {
-        "min": 18.49,
-        "max": 29.49,
+        "min": 19.49,
+        "max": 29.99,
         "type": "variable"
       },
-      "cash_advance": null,
-      "notes": "Purchases – 18.49% to 29.49%, based on your creditworthiness and other factors. This APR will vary with the market based on the Prime Rate. Balance transfers – 0% introductory APR for the first fifteen billing cycles following each balance transfer that posts to your account within 45 days of account opening. After that, 18.49% to 29.49%."
+      "cash_advance": {
+        "min": 29.99,
+        "max": 29.99,
+        "type": "variable"
+      },
+      "notes": "Purchases – 19.49% to 29.99%, based on your creditworthiness and other factors. This APR will vary with the market based on the Prime Rate. Balance transfers – 0% introductory APR for the first fifteen billing cycles following each balance transfer that posts to your account within 45 days of account opening. After that, 19.49% to 29.99%. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.49%–29.99%; cash advance APR 29.99%. Pricing only unless the card notes identify other rechecked fields."
     },
     "fx_fee": {
       "percent": 0,
@@ -25073,12 +26769,16 @@
     },
     "apr": {
       "purchase": {
-        "min": 19.24,
+        "min": 19.49,
         "max": 29.99,
         "type": "variable"
       },
-      "cash_advance": null,
-      "notes": "Purchases - 19.24% to 29.99%, based on your creditworthiness and other factors. This APR will vary with the market based on the Prime Rate. Balance transfers - 19.24% to 29.99%."
+      "cash_advance": {
+        "min": 29.99,
+        "max": 29.99,
+        "type": "variable"
+      },
+      "notes": "Purchases - 19.49% to 29.99%, based on your creditworthiness and other factors. This APR will vary with the market based on the Prime Rate. Balance transfers - 19.49% to 29.99%. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.49%–29.99%; cash advance APR 29.99%. Pricing only unless the card notes identify other rechecked fields."
     },
     "fx_fee": {
       "percent": 3,
@@ -25495,8 +27195,8 @@
     },
     "apr": {
       "purchase": {
-        "min": 19.49,
-        "max": 27.49,
+        "min": 19.74,
+        "max": 27.74,
         "type": "variable"
       },
       "cash_advance": {
@@ -25504,7 +27204,7 @@
         "max": 30.74,
         "type": "variable"
       },
-      "notes": "19.49% to 27.49% variable purchase APR. 0% intro APR for 12 months from the date of first transfer on balance transfers completed within 90 days of account opening, then 19.49% to 27.49%. Cash advance APR 30.74%."
+      "notes": "19.74% to 27.74% variable purchase APR. 0% intro APR for 12 months from the date of first transfer on balance transfers completed within 90 days of account opening, then 19.74% to 27.74%. Cash advance APR 30.74%. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.74%–27.74%. Pricing only unless the card notes identify other rechecked fields."
     },
     "fx_fee": {
       "percent": 3,
@@ -25586,8 +27286,8 @@
     },
     "apr": {
       "purchase": {
-        "min": 18.49,
-        "max": 27.49,
+        "min": 18.74,
+        "max": 27.74,
         "type": "variable"
       },
       "cash_advance": {
@@ -25595,7 +27295,7 @@
         "max": 30.74,
         "type": "variable"
       },
-      "notes": "18.49% to 27.49% variable APR on purchases and balance transfers. Cash advance APR 30.74%."
+      "notes": "18.74% to 27.74% variable APR on purchases and balance transfers. Cash advance APR 30.74%. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 18.74%–27.74%. Pricing only unless the card notes identify other rechecked fields."
     },
     "fx_fee": {
       "percent": 0,
@@ -25712,8 +27412,8 @@
     },
     "apr": {
       "purchase": {
-        "min": 16.49,
-        "max": 26.49,
+        "min": 16.74,
+        "max": 26.74,
         "type": "variable"
       },
       "cash_advance": {
@@ -25721,7 +27421,7 @@
         "max": 30.74,
         "type": "variable"
       },
-      "notes": "0% intro APR for 15 months from account opening on purchases, and for 15 months from the date of first transfer on balance transfers completed within 90 days of account opening, then 16.49% to 26.49% variable APR. Cash advance APR 30.74%."
+      "notes": "0% intro APR for 15 months from account opening on purchases, and for 15 months from the date of first transfer on balance transfers completed within 90 days of account opening, then 16.74% to 26.74% variable APR. Cash advance APR 30.74%. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 16.74%–26.74%. Pricing only unless the card notes identify other rechecked fields."
     },
     "fx_fee": {
       "percent": 3,
@@ -25779,8 +27479,8 @@
     },
     "apr": {
       "purchase": {
-        "min": 19.49,
-        "max": 27.49,
+        "min": 19.74,
+        "max": 27.74,
         "type": "variable"
       },
       "cash_advance": {
@@ -25788,7 +27488,7 @@
         "max": 30.74,
         "type": "variable"
       },
-      "notes": "19.49% to 27.49% variable purchase APR. 0% intro APR for 12 months from the date of first transfer on balance transfers completed within 90 days of account opening, then 19.49% to 27.49%. Cash advance APR 30.74%."
+      "notes": "19.74% to 27.74% variable purchase APR. 0% intro APR for 12 months from the date of first transfer on balance transfers completed within 90 days of account opening, then 19.74% to 27.74%. Cash advance APR 30.74%. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.74%–27.74%. Pricing only unless the card notes identify other rechecked fields."
     },
     "fx_fee": {
       "percent": 3,
@@ -25865,8 +27565,8 @@
     },
     "apr": {
       "purchase": {
-        "min": 18.49,
-        "max": 27.49,
+        "min": 18.74,
+        "max": 27.74,
         "type": "variable"
       },
       "cash_advance": {
@@ -25874,7 +27574,7 @@
         "max": 30.74,
         "type": "variable"
       },
-      "notes": "18.49% to 27.49% variable APR on purchases and balance transfers. Cash advance APR 30.74%."
+      "notes": "18.74% to 27.74% variable APR on purchases and balance transfers. Cash advance APR 30.74%. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 18.74%–27.74%. Pricing only unless the card notes identify other rechecked fields."
     },
     "fx_fee": {
       "percent": 0,
@@ -26176,6 +27876,85 @@
     ],
     "notes": "Verified against the official Brex product and rewards pages on 2026-07-25. Brex is a pay-in-full corporate charge card (no personal guarantee); type set to 'charge' and segment 'corporate'. No annual fee ($0). Reward multipliers: 7x rideshare, 4x Brex Travel (flights & prepaid hotels), 3x restaurants, 2x recurring software, 1x on everything else — the higher 'Brex Exclusive' tiers apply to the daily-payment card. APR and US FX-fee percent are not published on the product page (left null).",
     "art_grade": "issuer"
+  },
+  {
+    "id": "us-capital-one-discover-it-balance-transfer",
+    "schema_version": "1.0.0",
+    "name": "Discover it Balance Transfer Credit Card",
+    "localized_names": {
+      "en": "Discover it Balance Transfer Credit Card"
+    },
+    "country": "us",
+    "issuer": "Capital One",
+    "issuer_id": "capital-one",
+    "network": "discover",
+    "network_tier": "none",
+    "type": "credit",
+    "segment": "personal",
+    "status": "active",
+    "annual_fee": {
+      "amount": 0,
+      "currency": "USD",
+      "first_year": 0,
+      "waiver_conditions": null
+    },
+    "fx_fee": {
+      "percent": null,
+      "notes": null
+    },
+    "credit_required": {
+      "score_band": null,
+      "notes": null
+    },
+    "rewards": {
+      "currency": "cashback",
+      "currency_label": "Cash back",
+      "structure": "multi",
+      "base_rate": {
+        "points_per_dollar": 1,
+        "description": "1% cash back on other eligible purchases."
+      },
+      "categories": [
+        {
+          "label": "Activated rotating quarterly categories, up to the quarterly maximum",
+          "points_per_dollar": 5,
+          "cap": null
+        }
+      ],
+      "redemption_notes": null,
+      "rate_type": "cashback_percent"
+    },
+    "signup_bonus": {
+      "amount": null,
+      "unit": "cashback",
+      "spend_required": null,
+      "spend_currency": "USD",
+      "months": 12,
+      "description": "Discover’s first-year Cashback Match is based on actual qualifying rewards earned in the first 365 days; no fixed bonus amount or minimum spend is assumed.",
+      "as_of": "2026-12-04"
+    },
+    "benefits": [],
+    "travel_perks": null,
+    "official_url": "https://www.discover.com/credit-cards/balance-transfer-credit-cards/cash-back-bt-card/",
+    "image": null,
+    "bin_hints": [],
+    "last_verified": "2026-12-04",
+    "sources": [
+      "https://www.discover.com/credit-cards/balance-transfer-credit-cards/cash-back-bt-card/",
+      "https://www.discover.com/credit-cards/",
+      "https://www.capitalone.com/apply/credit-cards/discover/?marketableOfferId=42587",
+      "https://ecm.capitalone.com/WCM/card/credit-card-agreements-q1-2026/credit-card-agreement-for-discover-in-capital-one-n.a.pdf"
+    ],
+    "notes": "Issuer is Capital One, National Association; Discover is the network/brand. Discover separately markets and links the named Balance Transfer product, with purchase and transfer windows distinct from the standard Cash Back card. Existing Discover records are unchanged; this record does not treat the merger date as a discontinuation date for any product.",
+    "apr": {
+      "purchase": {
+        "min": 17.74,
+        "max": 26.74,
+        "type": "variable"
+      },
+      "notes": "The public offer on the product page observed on 2026-12-04 lists 0% introductory APR for 18 months on balance transfers and 6 months on purchases, followed by the stated variable range. Transfer fees apply. Generic Discover pricing sheets do not establish the product-specific transfer fee or cash-advance APR."
+    },
+    "art_grade": "none"
   },
   {
     "id": "us-capital-one-key-rewards-visa",
@@ -27016,11 +28795,11 @@
     },
     "apr": {
       "purchase": {
-        "min": 18.49,
-        "max": 28.49,
+        "min": 18.74,
+        "max": 28.74,
         "type": "variable"
       },
-      "notes": "0% intro APR for 12 months on purchases and balance transfers on many offers; then variable APR. Confirm current terms."
+      "notes": "Public product-page offer: 0% intro APR on purchases and balance transfers for 12 months, then 18.74% to 28.74% variable APR; terms and transfer fees apply."
     },
     "fx_fee": {
       "percent": 0,
@@ -27040,6 +28819,11 @@
       },
       "categories": [
         {
+          "label": "Eligible purchases through Capital One Entertainment",
+          "points_per_dollar": 8,
+          "cap": null
+        },
+        {
           "label": "Hotels, vacation rentals and rental cars booked through Capital One Travel",
           "points_per_dollar": 5,
           "cap": null
@@ -27054,13 +28838,13 @@
       "rate_type": "cashback_percent"
     },
     "signup_bonus": {
-      "amount": 250,
+      "amount": 200,
       "unit": "USD",
       "spend_required": 500,
       "spend_currency": "USD",
       "months": 3,
-      "description": "Limited-time $250 cash bonus after spending $500 in the first 3 months; offer varies.",
-      "as_of": "2026-07-23"
+      "description": "Public product-page offer: USD 200 cash bonus after USD 500 in purchases in the first three months from account opening.",
+      "as_of": "2026-12-04"
     },
     "benefits": [],
     "travel_perks": {
@@ -27080,11 +28864,11 @@
       "local_path": null
     },
     "bin_hints": [],
-    "last_verified": "2026-07-23",
+    "last_verified": "2026-12-04",
     "sources": [
       "https://www.capitalone.com/credit-cards/savor/"
     ],
-    "notes": "Savor is Capital One's dining/entertainment cash-back card; network packaging may be Mastercard World — confirm on card art/terms if dual branding changes.",
+    "notes": "Verified the public offer, purchase APR, annual/foreign transaction fees and rewards grid on December 4, 2026. Other application paths may show different prices or bonuses; issuer and existing network tier are unchanged.",
     "segment": "personal",
     "art_grade": "issuer"
   },
@@ -36897,16 +38681,16 @@
     },
     "apr": {
       "purchase": {
-        "min": 19.49,
-        "max": 28.49,
+        "min": 19.74,
+        "max": 28.74,
         "type": "variable"
       },
       "cash_advance": {
-        "min": 29.74,
-        "max": 29.74,
+        "min": 29.99,
+        "max": 29.99,
         "type": "variable"
       },
-      "notes": "The variable APR for purchases is 19.49% – 28.49%, based on your creditworthiness. The variable APR for cash advances is 29.74%. The variable Penalty APR is up to 29.99%. Minimum interest charge – $0.50. Cash advance fee – either $10 or 5% of the amount of each cash advance, whichever is greater."
+      "notes": "The variable APR for purchases is 19.74% – 28.74%, based on your creditworthiness. The variable APR for cash advances is 29.99%. The variable Penalty APR is up to 29.99%. Minimum interest charge – $0.50. Cash advance fee – either $10 or 5% of the amount of each cash advance, whichever is greater. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.74%–28.74%; cash advance APR 29.99%. Pricing only unless the card notes identify other rechecked fields."
     },
     "fx_fee": {
       "percent": 0,
@@ -36945,13 +38729,13 @@
       "rate_type": "miles_multiplier"
     },
     "signup_bonus": {
-      "amount": 65000,
-      "unit": "AAdvantage® bonus miles",
-      "spend_required": 4000,
+      "amount": 75000,
+      "unit": "aadvantage_miles",
+      "spend_required": 5000,
       "spend_currency": "USD",
-      "months": 4,
-      "description": "Earn 65,000 American Airlines AAdvantage® bonus miles. Bonus miles earned after you or your employees spend $4,000 in purchases within the first 4 months of account opening.",
-      "as_of": "2026-07-24"
+      "months": 5,
+      "description": "This American Airlines application channel advertises 75,000 miles after USD 5,000 of eligible purchases by the business or employees in the first five months. Other channels may differ.",
+      "as_of": "2026-12-04"
     },
     "benefits": [
       {
@@ -37279,16 +39063,16 @@
     },
     "apr": {
       "purchase": {
-        "min": 19.49,
-        "max": 29.49,
-        "type": "variable"
-      },
-      "cash_advance": {
-        "min": 29.74,
+        "min": 19.74,
         "max": 29.74,
         "type": "variable"
       },
-      "notes": "The variable APR for purchases and balance transfers is 19.49% – 29.49%, based on your creditworthiness. The variable APR for cash advances is 29.74%. The variable Penalty APR is up to 29.99%. Minimum interest charge – $0.50. Cash advance fee – either $10 or 5% of the amount of each cash advance, whichever is greater. Balance transfer fee – either $5 or 5% of the amount of each transfer, whichever is greater."
+      "cash_advance": {
+        "min": 29.99,
+        "max": 29.99,
+        "type": "variable"
+      },
+      "notes": "The variable APR for purchases and balance transfers is 19.74% – 29.74%, based on your creditworthiness. The variable APR for cash advances is 29.99%. The variable Penalty APR is up to 29.99%. Minimum interest charge – $0.50. Cash advance fee – either $10 or 5% of the amount of each cash advance, whichever is greater. Balance transfer fee – either $5 or 5% of the amount of each transfer, whichever is greater. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.74%–29.74%; cash advance APR 29.99%. Pricing only unless the card notes identify other rechecked fields."
     },
     "fx_fee": {
       "percent": 0,
@@ -37490,16 +39274,16 @@
     },
     "apr": {
       "purchase": {
-        "min": 19.49,
-        "max": 29.49,
-        "type": "variable"
-      },
-      "cash_advance": {
-        "min": 29.74,
+        "min": 19.74,
         "max": 29.74,
         "type": "variable"
       },
-      "notes": "Variable APR for purchases and balance transfers 19.49%–29.49% based on creditworthiness. Cash advance APR 29.74% variable. Penalty APR up to 29.99%. Minimum interest charge $0.50. Citi Flex Pay Plan Fee up to 1.72% monthly."
+      "cash_advance": {
+        "min": 29.99,
+        "max": 29.99,
+        "type": "variable"
+      },
+      "notes": "Variable APR for purchases and balance transfers 19.74%–29.74% based on creditworthiness. Cash advance APR 29.99% variable. Penalty APR up to 29.99%. Minimum interest charge $0.50. Citi Flex Pay Plan Fee up to 1.72% monthly. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.74%–29.74%; cash advance APR 29.99%. Pricing only unless the card notes identify other rechecked fields."
     },
     "fx_fee": {
       "percent": 3,
@@ -37538,8 +39322,8 @@
       "spend_required": 500,
       "spend_currency": "USD",
       "months": 3,
-      "description": "Earn 15,000 American Airlines AAdvantage® bonus miles after $500 in purchases within the first 3 months of account opening.",
-      "as_of": "2026-07-24"
+      "description": "This American Airlines application channel lists 15,000 miles plus a separate USD 100 statement credit after USD 500 in purchases in three months. The numeric amount is miles only.",
+      "as_of": "2026-12-04"
     },
     "benefits": [
       {
@@ -37591,7 +39375,7 @@
       "https://creditcards.aa.com/citi-mileup-card-american-airlines-direct/",
       "https://creditcards.aa.com/credit-cards/citi-mileup-card-american-airlines-direct/"
     ],
-    "notes": "CORRECTIONS: Annual fee corrected from $500 to $0 (page says '$0 annual fee', 'Annual fee – none'). network_tier changed from world_elite to null (page does not specify Mastercard tier for MileUp card). Verified from official AA credit cards page. Purchase APR 19.49%-29.49% variable, cash advance 29.74%, penalty up to 29.99%, foreign transaction fee 3%. 15,000 bonus miles after $500 spend in 3 months. 2x at grocery stores, 2x on AA purchases, 1x on all other.",
+    "notes": "CORRECTIONS: Annual fee corrected from $500 to $0 (page says '$0 annual fee', 'Annual fee – none'). network_tier changed from world_elite to null (page does not specify Mastercard tier for MileUp card). Verified from official AA credit cards page. 2x at grocery stores, 2x on AA purchases, 1x on all other.",
     "art_grade": "issuer"
   },
   {
@@ -37617,16 +39401,16 @@
     },
     "apr": {
       "purchase": {
-        "min": 19.49,
-        "max": 29.49,
-        "type": "variable"
-      },
-      "cash_advance": {
-        "min": 29.74,
+        "min": 19.74,
         "max": 29.74,
         "type": "variable"
       },
-      "notes": "The variable APR for purchases and balance transfers is 19.49% – 29.49%, based on your creditworthiness. The variable APR for cash advances is 29.74%. The variable Penalty APR is up to 29.99%. Minimum interest charge is $0.50. Cash advance fee – either $10 or 5% of the amount of each cash advance, whichever is greater. Balance transfer fee – either $5 or 5% of the amount of each transfer, whichever is greater."
+      "cash_advance": {
+        "min": 29.99,
+        "max": 29.99,
+        "type": "variable"
+      },
+      "notes": "The variable APR for purchases and balance transfers is 19.74% – 29.74%, based on your creditworthiness. The variable APR for cash advances is 29.99%. The variable Penalty APR is up to 29.99%. Minimum interest charge is $0.50. Cash advance fee – either $10 or 5% of the amount of each cash advance, whichever is greater. Balance transfer fee – either $5 or 5% of the amount of each transfer, whichever is greater. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 19.74%–29.74%; cash advance APR 29.99%. Pricing only unless the card notes identify other rechecked fields."
     },
     "fx_fee": {
       "percent": 0,
@@ -38217,7 +40001,7 @@
     "network_tier": "world",
     "type": "credit",
     "segment": "personal",
-    "status": "active",
+    "status": "discontinued",
     "annual_fee": {
       "amount": 0,
       "currency": "USD",
@@ -38262,15 +40046,7 @@
       ],
       "redemption_notes": "Earn 5% cash back on your highest eligible spend category each billing cycle up to $500 spent, then typically 1%."
     },
-    "signup_bonus": {
-      "amount": null,
-      "unit": "USD",
-      "spend_required": null,
-      "spend_currency": "USD",
-      "months": null,
-      "description": "Citi stopped accepting new Citi Custom Cash applications as of 2026-05-28; no welcome bonus is currently offered to new applicants.",
-      "as_of": "2026-07-25"
-    },
+    "signup_bonus": null,
     "benefits": [
       {
         "id": "mastercard-id-theft",
@@ -38288,11 +40064,12 @@
       "local_path": null
     },
     "bin_hints": [],
-    "last_verified": "2026-07-25",
+    "last_verified": "2026-12-04",
     "sources": [
       "https://www.citi.com/credit-cards/citi-custom-cash-credit-card"
     ],
-    "notes": "Citi is no longer accepting new Citi Custom Cash applications as of 2026-05-28; existing cardmembers retain the card. APR range not shown on the official page (application closed); left null pending re-verification against disclosures. 5% top-category (up to $500/billing cycle) + 1% base earn structure confirmed.",
+    "notes": "Citi is no longer accepting new Citi Custom Cash applications as of 2026-05-28; existing cardmembers retain the card. APR range not shown on the official page (application closed); left null pending re-verification against disclosures. 5% top-category (up to $500/billing cycle) + 1% base earn structure confirmed. Lifecycle verified 2026-12-04: Citi states new applications stopped 2026-05-28 and existing cardmembers can continue using the card with their benefits. Citi Double Cash is suggested as an alternative for applicants, not an account conversion. Existing financial data are not newly verified by this notice.",
+    "discontinued_date": "2026-05-28",
     "art_grade": "issuer"
   },
   {
@@ -40388,15 +42165,16 @@
       }
     },
     "bin_hints": [],
-    "last_verified": "2026-10-21",
+    "last_verified": "2026-12-04",
     "sources": [
       "https://www.bilt.com/card/blue",
       "https://www.bilt.com/card",
       "https://legal.cardless.com/schumer/bilt/rates_and_fees.pdf",
       "https://www.biltrewards.com/terms/blue-card-guide-to-benefits",
-      "https://www.biltrewards.com/terms/bilt-card-offer-terms"
+      "https://www.biltrewards.com/terms/bilt-card-offer-terms",
+      "https://support.biltrewards.com/hc/en-us/articles/40834037331085-Bilt-Card-2-0-Transition"
     ],
-    "notes": "Bilt Card 2.0 base card, verified 2026-10-21 against bilt.com/card/blue, the bilt.com/card comparison table, the Bilt Cards Rates & Fees disclosure and the Bilt Card Offer Terms. Issued by Column N.A., Member FDIC and serviced by Cardless, Inc.; a World Elite Mastercard. This record replaces the legacy Wells Fargo Bilt Card (us-wells-fargo-bilt), which is discontinued. Bilt Card 2.0 has three tiers: Bilt Blue (this record, $0 annual fee), Bilt Obsidian (us-column-bilt-obsidian, $95/year) and Bilt Palladium (us-column-bilt-palladium, $495/year). All three tiers charge no transaction fee on housing and no foreign transaction fee. APR is the Prime-based variable range published in the Rates & Fees disclosure, with a 10.00% introductory APR for the first 12 billing cycles on new card purchases. Welcome offer is $100 in Bilt Cash with no spend requirement. Category rates are the headline totals published by Bilt, inclusive of the Bilt loyalty membership and the card multiplier earn; Bilt partner restaurant rates are \"up to\" and vary by restaurant.",
+    "notes": "Bilt Card 2.0 base card, verified 2026-10-21 against bilt.com/card/blue, the bilt.com/card comparison table, the Bilt Cards Rates & Fees disclosure and the Bilt Card Offer Terms. Issued by Column N.A., Member FDIC and serviced by Cardless, Inc.; a World Elite Mastercard. Bilt Blue is a separate Bilt Card 2.0 product. The legacy Wells Fargo Bilt card was discontinued; retained Wells Fargo accounts were converted to Wells Fargo Autograph Visa, and Bilt Card 2.0 required a separate application. Bilt Card 2.0 has three tiers: Bilt Blue (this record, $0 annual fee), Bilt Obsidian (us-column-bilt-obsidian, $95/year) and Bilt Palladium (us-column-bilt-palladium, $495/year). All three tiers charge no transaction fee on housing and no foreign transaction fee. APR is the Prime-based variable range published in the Rates & Fees disclosure, with a 10.00% introductory APR for the first 12 billing cycles on new card purchases. Welcome offer is $100 in Bilt Cash with no spend requirement. Category rates are the headline totals published by Bilt, inclusive of the Bilt loyalty membership and the card multiplier earn; Bilt partner restaurant rates are \"up to\" and vary by restaurant. The transition relationship alone was rechecked on December 4, 2026; financial terms were not reverified in this update.",
     "art_grade": "issuer"
   },
   {
@@ -41143,16 +42921,16 @@
     },
     "apr": {
       "purchase": {
-        "min": 17.49,
-        "max": 31.49,
+        "min": 17.74,
+        "max": 31.74,
         "type": "variable"
       },
       "cash_advance": {
-        "min": 32.49,
-        "max": 32.49,
+        "min": 32.74,
+        "max": 32.74,
         "type": "variable"
       },
-      "notes": "Variable Purchase APR of 17.49% - 31.49% based on your credit worthiness at the time of account opening and the Prime Rate. Variable Cash Advance APR of 32.49%, based on Prime Rate. Minimum Interest Charge is $3.00. Balance Transfer Fee of the greater of $10 or 5% of the transfer. Cash Advance Fee of the greater of $10 or 5% of the advance."
+      "notes": "AAA/Comenity’s published disclosure as of October 2026 gives a purchase APR of 17.74%–31.74%, cash advance 32.74%, and up to 33.74% penalty APR, variable based on Prime. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 17.74%–31.74%; cash advance APR 32.74%. Pricing only unless the card notes identify other rechecked fields."
     },
     "fx_fee": {
       "percent": 0,
@@ -46097,20 +47875,20 @@
       "amount": 495,
       "currency": "USD",
       "first_year": 495,
-      "waiver_conditions": "$0 annual fee for primary cardholder and authorized users when the cardholder holds a Private Banking Account relationship at the time of application and on each subsequent account anniversary date to qualify for the annual fee rebate."
+      "waiver_conditions": "USD 495 standard; USD 0 for qualifying U.S. Private Banking relationships at application and anniversary; USD 295 for eligible Premier Elite or U.S. HSBC employees at application and anniversary. No authorized-user fee."
     },
     "apr": {
       "purchase": {
-        "min": 19.99,
-        "max": 24.99,
+        "min": 20.24,
+        "max": 25.24,
         "type": "variable"
       },
       "cash_advance": {
-        "min": 28.99,
-        "max": 28.99,
+        "min": 29.24,
+        "max": 29.24,
         "type": "variable"
       },
-      "notes": "Variable Purchase APR 19.99% to 24.99% depending on creditworthiness; variable Balance Transfer APR 19.99% to 24.99%; variable Cash APR 28.99%. Maximum APR 29.99%. Transaction fee of $10 or 5% (whichever is greater) per balance transfer, check, or cash advance. Minimum interest charge $1.00."
+      "notes": "Variable Purchase APR 20.24% to 25.24% depending on creditworthiness; variable Balance Transfer APR 20.24% to 25.24%; variable Cash APR 29.24%. Maximum APR 29.99%. Transaction fee of $10 or 5% (whichever is greater) per balance transfer, check, or cash advance. Minimum interest charge $1.00. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 20.24%–25.24%; cash advance APR 29.24%. Pricing only unless the card notes identify other rechecked fields."
     },
     "fx_fee": {
       "percent": 0,
@@ -46144,13 +47922,13 @@
       "redemption_notes": "Points can be redeemed for cash back as a direct deposit to an eligible HSBC Bank USA consumer checking or savings account, or as a statement credit. Rewards for Miles program allows transferring points into any of HSBC's 11 airline and 2 hotel partners' loyalty programs. Travel booked through HSBC Travel offers enhanced redemption value."
     },
     "signup_bonus": {
-      "amount": 60000,
+      "amount": 75000,
       "unit": "hsbc_rewards_points",
       "spend_required": 4000,
       "spend_currency": "USD",
       "months": 3,
-      "description": "Earn 60,000 Welcome Bonus Points, worth up to $900 in travel when booked through HSBC Travel, after spending $4,000 in the first 3 months of opening the card.",
-      "as_of": "2026-07-26"
+      "description": "The U.S. HSBC public product page lists 75,000 welcome points after USD 4,000 in the first three months.",
+      "as_of": "2026-12-04"
     },
     "benefits": [
       {
@@ -48921,6 +50699,80 @@
     "art_grade": "issuer"
   },
   {
+    "id": "us-penfed-promise-visa",
+    "schema_version": "1.0.0",
+    "name": "PenFed Promise Visa Card",
+    "localized_names": {
+      "en": "PenFed Promise Visa Card"
+    },
+    "country": "us",
+    "issuer": "PenFed Credit Union",
+    "issuer_id": "penfed",
+    "network": "visa",
+    "network_tier": "traditional",
+    "type": "credit",
+    "segment": "personal",
+    "status": "unknown",
+    "annual_fee": {
+      "amount": null,
+      "currency": "USD",
+      "first_year": null,
+      "waiver_conditions": null
+    },
+    "apr": {
+      "purchase": {
+        "min": null,
+        "max": null,
+        "type": "variable"
+      },
+      "notes": "Section 8 of the historical agreement describes a variable APR tied to the U.S. Prime Rate. The applicable margin is in a separate Summary of Terms that was not verified."
+    },
+    "fx_fee": {
+      "percent": null,
+      "notes": null
+    },
+    "credit_required": {
+      "score_band": null,
+      "notes": null
+    },
+    "rewards": {
+      "currency": "unknown",
+      "structure": "single",
+      "base_rate": {
+        "points_per_dollar": null,
+        "description": "No product-specific rewards terms were verified."
+      },
+      "categories": [],
+      "redemption_notes": null
+    },
+    "signup_bonus": null,
+    "benefits": [
+      {
+        "id": "cell-phone-protection",
+        "title": "Cellular Telephone Protection",
+        "category": "insurance",
+        "source": "network",
+        "description": "For eligible enrolled cardholders, the Visa Traditional benefit guide effective June 1, 2025 describes supplemental coverage for covered damage, theft, and involuntary accidental parting when the monthly wireless bill is paid with the eligible card. Eligibility, exclusions and limits in the guide apply."
+      }
+    ],
+    "travel_perks": null,
+    "official_url": "https://www.penfed.org/forms",
+    "image": {
+      "url": null,
+      "attribution": "© PenFed Credit Union",
+      "local_path": null
+    },
+    "bin_hints": [],
+    "last_verified": "2026-12-04",
+    "sources": [
+      "https://www.penfed.org/forms",
+      "https://www.penfed.org/content/dam/penfed/en/general/pdf/credit-cards/PenFed-Visa-Traditional-Benefits.pdf",
+      "https://files.consumerfinance.gov/a/assets/bulk_agreements/2018_Q4.zip"
+    ],
+    "notes": "Historical identity: the CFPB 2018 Q4 archive member Pentagon Federal Credit Union/PenFed Promise Visa.pdf names Visa Promise and identifies PenFed as issuer. PenFed's forms page lists Promise under Visa Traditional Benefits; that listing does not confirm that new applications are available. The pricing supplement, rewards terms and product lifecycle were not verified. This record is not the separate Affinity Groups agreement.",
+    "art_grade": "none"
+  },
+  {
     "id": "us-pnc-cash-rewards-visa",
     "schema_version": "1.0.0",
     "name": "PNC Cash Rewards Visa Credit Card",
@@ -50646,11 +52498,11 @@
     },
     "apr": {
       "purchase": {
-        "min": 33.24,
-        "max": 33.24,
+        "min": 33.49,
+        "max": 33.49,
         "type": "variable"
       },
-      "notes": "New accounts as of 01/01/26: variable purchase APR 33.24%; variable penalty APR 39.99%; minimum interest charge $2."
+      "notes": "Synchrony’s combined JCPenney disclosure, October 1, 2026 pricing: 33.49% variable purchase APR and 39.99% variable penalty APR for new accounts. Mastercard-specific cash-advance and FX terms do not apply to this closed-loop card."
     },
     "fx_fee": {
       "percent": null,
@@ -50678,7 +52530,15 @@
       "redemption_notes": "200 points = $10 CashPass Reward.",
       "rate_type": "cashback_percent"
     },
-    "signup_bonus": null,
+    "signup_bonus": {
+      "amount": 10,
+      "unit": "JCPenney CashPass",
+      "spend_required": null,
+      "spend_currency": "USD",
+      "months": null,
+      "description": "A USD 10 store-only Welcome CashPass is credited to approved applicants who were neither existing loyalty members nor existing JCPenney credit cardholders, under the issuer’s program terms. This is not cash or a general statement credit.",
+      "as_of": "2026-12-04"
+    },
     "benefits": [],
     "travel_perks": null,
     "official_url": "https://jcpcreditcard.com/",
@@ -50686,9 +52546,10 @@
     "bin_hints": [],
     "last_verified": "2026-10-22",
     "sources": [
-      "https://jcpcreditcard.com/"
+      "https://jcpcreditcard.com/",
+      "https://apply.syf.com/cs/groups/public/documents/et_tcdoc/e090464.pdf"
     ],
-    "notes": "Issued by Synchrony Bank and usable at JCPenney stores and jcp.com. It is a closed-loop private-label card that does not run on a payment network, so network is other and network_tier is none.",
+    "notes": "Issued by Synchrony Bank and usable at JCPenney stores and jcp.com. It is a closed-loop private-label card that does not run on a payment network, so network is other and network_tier is none. On 2026-12-04 rechecked the applicable column of the linked combined agreement and the Welcome CashPass eligibility; other card details are unchanged.",
     "art_grade": "none"
   },
   {
@@ -50714,16 +52575,16 @@
     },
     "apr": {
       "purchase": {
-        "min": 33.24,
-        "max": 33.24,
+        "min": 33.49,
+        "max": 33.49,
         "type": "variable"
       },
       "cash_advance": {
-        "min": 33.24,
-        "max": 33.24,
+        "min": 33.49,
+        "max": 33.49,
         "type": "variable"
       },
-      "notes": "Purchase and cash advance APR are prime + 26.49% (33.24% as of January 1, 2026); penalty APR prime + 36.49%. Cash advance fee $10 or 5%."
+      "notes": "Synchrony’s combined JCPenney disclosure, October 1, 2026 pricing: 33.49% variable purchase APR and 39.99% variable penalty APR for new accounts. Mastercard cash advances are 33.49% variable; the disclosure separately lists cash advance and foreign transaction fees."
     },
     "fx_fee": {
       "percent": 3,
@@ -50757,13 +52618,13 @@
       "rate_type": "cashback_percent"
     },
     "signup_bonus": {
-      "amount": null,
-      "unit": null,
+      "amount": 10,
+      "unit": "JCPenney CashPass",
       "spend_required": null,
-      "spend_currency": null,
-      "months": 3,
-      "description": "5% back in CashPass Rewards on gas station and grocery store purchases for the first 90 days from account opening.",
-      "as_of": "2026-10-22"
+      "spend_currency": "USD",
+      "months": null,
+      "description": "A USD 10 store-only Welcome CashPass is credited to approved applicants who were neither existing loyalty members nor existing JCPenney credit cardholders, under the issuer’s program terms. This is not cash or a general statement credit. Separately, new JCPenney Mastercard accounts earn 5% back in CashPass Rewards on eligible gas-station and grocery-store purchases during the first 90 days after account opening. Purchases at supercenters or warehouse clubs may not qualify.",
+      "as_of": "2026-12-04"
     },
     "benefits": [],
     "travel_perks": null,
@@ -50773,9 +52634,11 @@
     "last_verified": "2026-10-22",
     "sources": [
       "https://jcpcreditcard.com/",
-      "https://www.synchronybankterms.com/syfterms/pdf/JCPenney_Mastercard_Account_Agreement_and_Pricing_Addendum.pdf"
+      "https://www.synchronybankterms.com/syfterms/pdf/JCPenney_Mastercard_Account_Agreement_and_Pricing_Addendum.pdf",
+      "https://apply.syf.com/cs/groups/public/documents/et_tcdoc/e090464.pdf",
+      "https://jcpcreditcard.com/apply/"
     ],
-    "notes": "Issued by Synchrony Bank. No Mastercard package is stated, so network_tier is none.",
+    "notes": "Issued by Synchrony Bank. No Mastercard package is stated, so network_tier is none. On 2026-12-04 rechecked the applicable column of the linked combined agreement and the Welcome CashPass eligibility; other card details are unchanged.",
     "art_grade": "none"
   },
   {
@@ -51035,16 +52898,16 @@
     },
     "apr": {
       "purchase": {
-        "min": 18.49,
-        "max": 33.24,
+        "min": 18.74,
+        "max": 33.49,
         "type": "variable"
       },
       "cash_advance": {
-        "min": 33.24,
-        "max": 33.24,
+        "min": 33.49,
+        "max": 33.49,
         "type": "variable"
       },
-      "notes": "Variable purchase APR 18.49% (Account Type 1), 30.24% (Type 2) or 33.24% (Type 3) based on creditworthiness; cash advance APR 33.24%; penalty APR 34.24%. Cash advance fee $10 or 5%."
+      "notes": "Synchrony’s combined October 1, 2026 disclosure shows account types 1, 2 and 3 at 18.74%, 30.49% and 33.49%, respectively; variable cash-advance APR 33.49%; variable penalty APR 34.49%. Other PayPal Cashback offer paths may differ. Public issuer/co-brand pricing checked 2026-12-04: standard purchase APR 18.74%–33.49%; cash advance APR 33.49%. Pricing only unless the card notes identify other rechecked fields."
     },
     "fx_fee": {
       "percent": 3,
@@ -51081,7 +52944,7 @@
     "last_verified": "2026-10-22",
     "sources": [
       "https://www.paypal.com/us/digital-wallet/manage-money/paypal-cashback-mastercard",
-      "https://www.synchronybankterms.com/gecrbterms/html/PayPalCashbackApplyTerms_combo.htm"
+      "https://www.synchronybankterms.com/syfterms/html/PayPalCashbackApplyTerms_combo.htm"
     ],
     "notes": "Issued by Synchrony Bank. The account agreement covers the PayPal Cashback Mastercard or PayPal Cashback World Mastercard; the package is assigned on approval and not stated up front, so network_tier is none. Requires a PayPal account.",
     "art_grade": "none"
@@ -55386,13 +57249,13 @@
       "redemption_notes": "Cash back can be redeemed as a statement credit, a rewards card, or directly deposited into a U.S. Bank checking or savings account. Choose and activate Cash+ Categories each quarter to earn."
     },
     "signup_bonus": {
-      "amount": 250,
-      "unit": "usd",
+      "amount": 200,
+      "unit": "USD",
       "spend_required": 1000,
       "spend_currency": "USD",
       "months": 3,
-      "description": "Earn a $250 rewards bonus after you spend $1,000 in eligible purchases within the first 90 days of account opening.",
-      "as_of": "2026-07-26"
+      "description": "Published U.S. Bank offer: up to USD 200 rewards bonus after USD 1,000 in eligible purchases within 90 days of account opening.",
+      "as_of": "2026-12-04"
     },
     "benefits": [
       {
@@ -55437,7 +57300,7 @@
       "https://www.usbank.com/credit-cards/cash-plus-visa-signature-credit-card.html",
       "https://www.usbank.com/credit-cards.html"
     ],
-    "notes": "No annual fee. 5% and 2% categories are chosen and activated each quarter; the 5% categories are capped at the first $2,000 in combined eligible purchases each quarter (then 1%). Annual fee amount and APR variable rate not displayed on page (shown as placeholders).",
+    "notes": "No annual fee. 5% and 2% categories are chosen and activated each quarter; the 5% categories are capped at the first $2,000 in combined eligible purchases each quarter (then 1%). Annual fee amount and APR variable rate not displayed on page (shown as placeholders). Welcome offer checked 2026-12-04; the exact regular purchase APR was not reverified.",
     "art_grade": "issuer"
   },
   {
@@ -58777,7 +60640,7 @@
     "segment": "personal",
     "status": "discontinued",
     "discontinued_date": "2026-02-07",
-    "replaced_by": "us-column-bilt-blue",
+    "replaced_by": "us-wells-fargo-autograph",
     "annual_fee": {
       "amount": 0,
       "currency": "USD",
@@ -58893,7 +60756,7 @@
       }
     },
     "bin_hints": [],
-    "last_verified": "2026-10-21",
+    "last_verified": "2026-12-04",
     "sources": [
       "https://www.biltrewards.com/card",
       "https://www.bilt.com/card",
@@ -58905,7 +60768,7 @@
       "https://www.uscreditcardguide.com/bilt-mastercard-credit-card/",
       "https://www.uscreditcardguide.com/wp-content/uploads/Bilt_card_art.png"
     ],
-    "notes": "Legacy Bilt Card 1.0, issued by Wells Fargo. Discontinued: Bilt states that the Wells Fargo Bilt Mastercard (card 1.0) could be used through 2026-02-06 and was retired after that date, and that all card 1.0 cards were deactivated on 2026-02-07 when the Bilt Card 2.0 lineup went live — Bilt Blue (us-column-bilt-blue, $0 annual fee), Bilt Obsidian (us-column-bilt-obsidian, $95/year) and Bilt Palladium (us-column-bilt-palladium, $495/year), all issued by Column N.A. and serviced by Cardless. The earn structure recorded here is card 1.0's: 3X dining, 2X travel, 1X on other purchases and 1X on rent (capped at 100,000 points per calendar year). The live Bilt card pages now describe the 2.0 lineup, so the pre-launch product page is cited via its 2026-01-15 Internet Archive snapshot. APR and foreign transaction fee were not visible on the fetched card 1.0 pages (honest nulls); the 2.0 tiers charge no foreign transaction fee. The image published at the old image URL is a Bilt Card 2.0 marketing banner showing the three 2.0 cards rather than the card 1.0 Wells Fargo Bilt Mastercard, so image.url is nulled and the API serves the generic fallback art. Card art provenance (checked 2026-10-21, secondary source, lower confidence): no usable official issuer image was found, so this is a local upload under the repo's option-C convention (image.provenance.source \"other\"; the sha256 is of the downloaded file). The source page is listed in secondary_sources. Match: brushed-black BILT World Elite Mastercard (card 1.0) face, visibly distinct from the Column-issued Bilt 2.0 artwork. The 4772x3029 original (sha256 dfef0d2bc1d5a0fe2b17d2cfcbfde4a9d795d3179bd48d3efa28cc25442f9d38) was downscaled to 1000 px wide (Lanczos) before upload to keep the lossless WebP reasonable; source_sha256 is of that downscaled PNG. The artwork remains the copyright of the issuer; it is for identification only and is not evidence of lifecycle or financial fields.",
+    "notes": "Legacy Bilt Card 1.0, issued by Wells Fargo. Discontinued: Bilt states that the Wells Fargo Bilt Mastercard (card 1.0) could be used through 2026-02-06 and was retired after that date, and that all card 1.0 cards were deactivated on 2026-02-07 when the Bilt Card 2.0 lineup went live — Bilt Blue (us-column-bilt-blue, $0 annual fee), Bilt Obsidian (us-column-bilt-obsidian, $95/year) and Bilt Palladium (us-column-bilt-palladium, $495/year), all issued by Column N.A. and serviced by Cardless. The earn structure recorded here is card 1.0's: 3X dining, 2X travel, 1X on other purchases and 1X on rent (capped at 100,000 points per calendar year). The live Bilt card pages now describe the 2.0 lineup, so the pre-launch product page is cited via its 2026-01-15 Internet Archive snapshot. APR and foreign transaction fee were not visible on the fetched card 1.0 pages (honest nulls); the 2.0 tiers charge no foreign transaction fee. The image published at the old image URL is a Bilt Card 2.0 marketing banner showing the three 2.0 cards rather than the card 1.0 Wells Fargo Bilt Mastercard, so image.url is nulled and the API serves the generic fallback art. Card art provenance (checked 2026-10-21, secondary source, lower confidence): no usable official issuer image was found, so this is a local upload under the repo's option-C convention (image.provenance.source \"other\"; the sha256 is of the downloaded file). The source page is listed in secondary_sources. Match: brushed-black BILT World Elite Mastercard (card 1.0) face, visibly distinct from the Column-issued Bilt 2.0 artwork. The 4772x3029 original (sha256 dfef0d2bc1d5a0fe2b17d2cfcbfde4a9d795d3179bd48d3efa28cc25442f9d38) was downscaled to 1000 px wide (Lanczos) before upload to keep the lossless WebP reasonable; source_sha256 is of that downscaled PNG. The artwork remains the copyright of the issuer; it is for identification only and is not evidence of lifecycle or financial fields. Lifecycle recheck on December 4, 2026: Bilt explicitly states that Wells Fargo accounts left open converted to Wells Fargo Autograph Visa; Bilt 2.0 required a separate application. The three Bilt-branded products are programme follow-ons, not automatic replacements for the Wells Fargo account. No current financial terms were reverified in this relationship-only update.",
     "art_grade": "issuer"
   },
   {
