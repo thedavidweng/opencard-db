@@ -51252,7 +51252,7 @@
     "issuer": "Coastal Community Bank",
     "issuer_id": "coastal-community-bank",
     "network": "visa",
-    "network_tier": "none",
+    "network_tier": "signature",
     "type": "credit",
     "segment": "personal",
     "status": "active",
@@ -51308,12 +51308,13 @@
       "url": "https://cdn.jsdelivr.net/gh/thedavidweng/opencard-db@main/images/us-robinhood-gold-card.webp"
     },
     "bin_hints": [],
-    "last_verified": "2026-10-22",
+    "last_verified": "2026-12-06",
     "sources": [
       "https://robinhood.com/creditcard/",
-      "https://cdn.robinhood.com/assets/robinhood/legal/Robinhood_Gold_Card_Rewards_Program_Rules.pdf"
+      "https://cdn.robinhood.com/assets/robinhood/legal/Robinhood_Gold_Card_Rewards_Program_Rules.pdf",
+      "https://api.robinhood.com/creditcard/legal/visa-signature-benefits"
     ],
-    "notes": "Offered by Robinhood Credit, Inc. An active annual Robinhood Gold subscription is required to get the card and to earn points; the card itself has no annual fee. The APR is not stated on the product page, so it is null. No Visa network package is stated, so network_tier is none.",
+    "notes": "Offered by Robinhood Credit, Inc. An active annual Robinhood Gold subscription is required to get the card and to earn points; the card itself has no annual fee. The APR is not stated on the product page, so it is null. Robinhood's official benefits page identifies the network package as Visa Signature.",
     "art_grade": "apple-pay"
   },
   {

@@ -454,7 +454,7 @@ us-pnc-cash-rewards-visa-signature-business,us,business,pnc,PNC,visa,signature,c
 us-pnc-cash-unlimited-visa,us,personal,pnc,PNC Bank,visa,none,credit,active,0,USD,cash_back,cashback_percent,2,,,https://www.pnc.com/en/personal-banking/banking/credit-cards/pnc-cash-unlimited-visa-credit-card.html,2026-10-22,none
 us-regions-cash-rewards-visa-signature,us,personal,regions,Regions Bank,visa,signature,credit,active,0,USD,regions_relationship_rewards,cashback_percent,1.5,200,USD,https://www.regions.com/personal-banking/credit-cards/cash-rewards-credit-card,2026-10-22,none
 us-revolut-secured-mastercard,us,personal,lead-bank,Lead Bank,mastercard,none,credit,active,0,USD,cash_back,cashback_percent,1.5,,,https://www.revolut.com/en-US/secured-creditcards/,2026-10-22,none
-us-robinhood-gold-card,us,personal,coastal-community-bank,Coastal Community Bank,visa,none,credit,active,0,USD,points,cashback_percent,3,,,https://robinhood.com/creditcard/,2026-10-22,apple-pay
+us-robinhood-gold-card,us,personal,coastal-community-bank,Coastal Community Bank,visa,signature,credit,active,0,USD,points,cashback_percent,3,,,https://robinhood.com/creditcard/,2026-12-06,apple-pay
 us-shop-your-way-5321-visa,us,personal,first-bank-trust,First Bank & Trust,visa,none,credit,active,0,USD,points,cashback_percent,1,,,https://www.shopyourway.com/credit-card,2026-10-22,none
 us-sofi-everyday-cash-rewards,us,personal,sofi,SoFi,mastercard,none,credit,active,0,USD,sofi_rewards_points,cashback_percent,1,,,https://www.sofi.com/credit-card/,2026-10-22,none
 us-sofi-smart-card,us,personal,sofi,SoFi,mastercard,none,credit,active,0,USD,sofi_member_rewards,cashback_percent,,,,https://www.sofi.com/smart-card/,2026-10-22,none
