@@ -70,11 +70,15 @@
   "benefits": [],
   "travel_perks": null,
   "official_url": "https://www.tangerine.ca/en/products/spending/creditcard/money-back",
-  "image": null,
+  "image": {
+    "url": "https://www.tangerine.ca/adobe/dynamicmedia/deliver/dm-aid--18ff11c3-32f2-402b-b325-f21ea2d67187/credit-card-money-back-card-592x648-en.jpg?quality=100&preferwebp=true",
+    "attribution": "© Tangerine Bank",
+    "local_path": null
+  },
   "bin_hints": [],
   "last_verified": "2026-10-22",
   "sources": [
     "https://www.tangerine.ca/en/products/spending/creditcard/money-back"
   ],
-  "notes": "Categories can be changed every 90 days. The issuer page does not name a network package tier, so network_tier is none."
+  "notes": "Card art verified on the issuer product page on 2026-12-06. Categories can be changed every 90 days. The issuer page does not name a network package tier, so network_tier is none."
 }
