@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.4.4](https://github.com/thedavidweng/opencard-db/compare/v0.4.3...v0.4.4) (2026-12-06)
+
+
+### Cards
+
+* **update:** us-amex-hilton-honors-surpass ([#686](https://github.com/thedavidweng/opencard-db/issues/686)) ([33bbcaf](https://github.com/thedavidweng/opencard-db/commit/33bbcaf0a265fa3f6fbed76ed35b847c6bf99747))
+* **update:** us-robinhood-gold-card ([#644](https://github.com/thedavidweng/opencard-db/issues/644)) ([d6c4230](https://github.com/thedavidweng/opencard-db/commit/d6c42303466619d6a227c49860004a45dfcc6cf3))
+* **update:** us-robinhood-gold-card ([#689](https://github.com/thedavidweng/opencard-db/issues/689)) ([76e45ac](https://github.com/thedavidweng/opencard-db/commit/76e45acb4292c859ead3b63c3103ee2675c44f99))
+* **update:** us-synchrony-paypal-cashback-mastercard ([#645](https://github.com/thedavidweng/opencard-db/issues/645)) ([c86b3fa](https://github.com/thedavidweng/opencard-db/commit/c86b3fa67b4f2e714eec92971f37878d830601f7))
+
 ## [0.4.3](https://github.com/thedavidweng/opencard-db/compare/v0.4.2...v0.4.3) (2026-12-04)
 
 
