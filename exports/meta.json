@@ -7,9 +7,9 @@
     "us"
   ],
   "art_grades": {
-    "apple-pay": 0,
-    "issuer": 243,
-    "none": 325
+    "apple-pay": 2,
+    "issuer": 245,
+    "none": 321
   },
-  "generated_at": "2026-12-06T07:46:09.473Z"
+  "generated_at": "2026-12-06T08:00:57.161Z"
 }
