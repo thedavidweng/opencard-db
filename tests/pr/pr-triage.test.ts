@@ -4,14 +4,17 @@ import { mkdtempSync, writeFileSync, rmSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import {
+  checkboxChecked,
   compareIsoDates,
   detectRegions,
   diffCardFields,
+  field,
   findDuplicatePrs,
   highImpactChanges,
   isMaintainer,
   parseTitle,
   renderDiffTable,
+  renderTriageComment,
   suggestTitle,
   triagePullRequest,
   urlHostname,
@@ -852,5 +855,103 @@ process.stdout.write(JSON.stringify(process.argv.slice(2)));
       else process.env.CARD_API_TEST_CASE = oldCase;
       rmSync(dir, { recursive: true });
     }
+  });
+});
+
+describe("cached form parsing", () => {
+  it("field returns consistent results across repeated calls (regex cache)", () => {
+    const body = "**Card ID:** `us-test-card`\n**Product page:** https://bank.example/card";
+    for (let i = 0; i < 3; i++) {
+      assert.equal(field(body, "Card ID"), "us-test-card");
+    }
+    assert.equal(field(body, "Missing Label"), null);
+    assert.equal(field("**Card ID:**\n", "Card ID"), "");
+  });
+
+  it("field escapes regex-special characters in labels", () => {
+    const body = "**Last verified (YYYY-MM-DD):** `2026-01-05`";
+    assert.equal(field(body, "Last verified (YYYY-MM-DD)"), "2026-01-05");
+  });
+
+  it("checkboxChecked matches checked boxes case-insensitively, not unchecked", () => {
+    const body = "- [x] **New card** yes\n- [ ] **Update existing card** no";
+    assert.equal(checkboxChecked(body, "New card"), true);
+    assert.equal(checkboxChecked(body, "Update existing card"), false);
+    assert.equal(checkboxChecked(body, "Not present at all"), false);
+  });
+
+  it("checkboxChecked escapes regex-special characters in text", () => {
+    const body = "- [x] A. Official issuer image URL";
+    assert.equal(checkboxChecked(body, "A. Official issuer image URL"), true);
+    assert.equal(checkboxChecked(body, "A+ Official"), false);
+  });
+});
+
+describe("renderTriageComment", () => {
+  const base = {
+    errors: [],
+    warnings: [],
+    titleOk: true,
+    suggestedTitle: null,
+    diffSections: [],
+    prAuthor: "",
+  };
+
+  it("passes with no errors and a valid title", () => {
+    const md = renderTriageComment(base);
+    assert.match(md, /PR Form check passed/);
+    assert.match(md, /<!-- opencard-form-check -->/);
+    assert.doesNotMatch(md, /What to fix/);
+  });
+
+  it("lists friendly tips when warnings exist on a passing PR", () => {
+    const md = renderTriageComment({
+      ...base,
+      warnings: [{ code: "w", severity: "warn", message: "a warning" }],
+    });
+    assert.match(md, /PR Form check passed/);
+    assert.match(md, /Friendly tips/);
+    assert.match(md, /- a warning/);
+  });
+
+  it("fails and enumerates errors, mentioning the author", () => {
+    const md = renderTriageComment({
+      ...base,
+      errors: [
+        { code: "e1", severity: "error", message: "first problem" },
+        { code: "e2", severity: "error", message: "second problem" },
+      ],
+      warnings: [{ code: "w", severity: "warn", message: "a warning" }],
+      prAuthor: "octocat",
+    });
+    assert.match(md, /PR Form check failed/);
+    assert.match(md, /@octocat/);
+    assert.match(md, /1\. first problem/);
+    assert.match(md, /Also good to know/);
+  });
+
+  it("fails when the title is invalid even with zero errors", () => {
+    const md = renderTriageComment({ ...base, titleOk: false });
+    assert.match(md, /PR Form check failed/);
+  });
+
+  it("renders diff sections and the suggested title", () => {
+    const md = renderTriageComment({
+      ...base,
+      diffSections: ["**Key field changes — `us-x`**"],
+      suggestedTitle: "card(update): us-x",
+    });
+    assert.match(md, /Card update — key field changes/);
+    assert.match(md, /Key field changes — `us-x`/);
+    assert.match(md, /Suggested title: `card\(update\): us-x`/);
+  });
+
+  it("omits the author greeting when no author is set", () => {
+    const md = renderTriageComment({
+      ...base,
+      errors: [{ code: "e", severity: "error", message: "problem" }],
+      prAuthor: "",
+    });
+    assert.doesNotMatch(md, /thanks for the pull request/);
   });
 });
