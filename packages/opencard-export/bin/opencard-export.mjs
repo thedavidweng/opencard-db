@@ -185,21 +185,22 @@ async function main() {
   }
 
   // Scan Wallet and load both card databases concurrently — the scan, the
-  // checkout read, and the remote fetch are independent I/O.
+  // checkout read, and the remote fetch are independent I/O. The scan is
+  // awaited first so a permission/empty-state error surfaces immediately
+  // instead of waiting on the (possibly stalled) remote fetch.
   spinner.start('Scanning Apple Wallet…');
   const wantRemote = !args.noRemote || process.env.OPENCARD_DB_FILE;
-  const [scanResult, localCards, remote] = await Promise.all([
-    scanCards(passesDir).then(
-      (records) => ({ records }),
-      (err) => ({ err }),
-    ),
-    repoRoot ? loadRepoCards(repoRoot) : Promise.resolve([]),
-    wantRemote ? fetchDb() : Promise.resolve(null),
-  ]);
-  spinner.stop();
-
-  if (scanResult.err) {
-    const err = scanResult.err;
+  const localP = repoRoot ? loadRepoCards(repoRoot) : Promise.resolve([]);
+  const remoteP = wantRemote ? fetchDb() : Promise.resolve(null);
+  // If the scan fails we return before awaiting these; swallow late
+  // rejections so they never surface as unhandled.
+  localP.catch(() => {});
+  remoteP.catch(() => {});
+  let records;
+  try {
+    records = await scanCards(passesDir);
+  } catch (err) {
+    spinner.stop();
     if (err && (err.code === 'EACCES' || err.code === 'EPERM')) {
       printFdaGuide(process.env);
       return 2;
@@ -229,8 +230,9 @@ async function main() {
     }
     throw err;
   }
+  spinner.stop();
+  const [localCards, remote] = await Promise.all([localP, remoteP]);
 
-  const records = scanResult.records;
   const payment = records.filter((r) => r.kind === 'payment');
   const others = records.filter((r) => r.kind !== 'payment');
 
