@@ -6,7 +6,7 @@ import {
   resetTestRateLimits,
   type MemoryKv,
 } from "../../scripts/export-handler.ts";
-import { clearCatalogCache } from "../../worker/src/router.ts";
+import { clearCatalogCache, handleRequest } from "../../worker/src/router.ts";
 import {
   compileSearchQuery,
   matchCompiledSearch,
@@ -370,6 +370,47 @@ describe("API contract /v1", () => {
       env,
     );
     assert.equal(counting.reads, 2);
+    clearCatalogCache();
+  });
+
+  it("concurrent cold-cache requests wait for the shared catalog load", async () => {
+    clearCatalogCache();
+    let reads = 0;
+    const deps = {
+      cacheKey: {},
+      store: {
+        getJson: async <T,>(key: string): Promise<T | null> => {
+          if (key === "cards:all") reads += 1;
+          await new Promise((resolve) => setTimeout(resolve, 20));
+          const raw = kv.get(key);
+          return raw ? (JSON.parse(raw) as T) : null;
+        },
+      },
+      rateLimiter: { check: async () => ({ ok: true }) },
+      config: {
+        mode: "selfhost",
+        requireClientId: false,
+        rateLimitEnabled: false,
+        perMinute: 30,
+        perDay: 500,
+        cacheMaxAge: 300,
+      },
+    } as unknown as Parameters<typeof handleRequest>[1];
+    const headers = { "User-Agent": "OpenCardTest/1.0" };
+    const urls = [
+      "https://example.test/v1/cards?limit=1",
+      "https://example.test/v1/cards?limit=2",
+      "https://example.test/v1/meta",
+      "https://example.test/v1/meta?x=1",
+    ];
+    const responses = await Promise.all(
+      urls.map((u) => handleRequest(new Request(u, { headers }), deps)),
+    );
+    assert.deepEqual(
+      responses.map((r) => r.status),
+      [200, 200, 200, 200],
+    );
+    assert.equal(reads, 1);
     clearCatalogCache();
   });
 

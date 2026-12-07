@@ -176,12 +176,14 @@ export function parsePagination(url: URL): { limit: number; offset: number } {
 
 type CachedCatalog = {
   expires: number;
-  loaded: boolean;
+  /** In-flight or settled cards:all load; concurrent requests await the same one. */
+  cardsLoad: Promise<void> | null;
   cards: Card[] | null;
   byId: Map<string, Card> | null;
   searchTexts: string[] | null;
-  meta: Meta | null | undefined;
-  indexes: Map<string, Record<string, string[]> | null>;
+  metaLoad: Promise<void> | null;
+  meta: Meta | null;
+  indexes: Map<string, Promise<Record<string, string[]> | null>>;
 };
 
 /**
@@ -206,11 +208,12 @@ function catalogEntry(
   if (!hit || hit.expires <= now) {
     hit = {
       expires: now + ttlSeconds * 1000,
-      loaded: false,
+      cardsLoad: null,
       cards: null,
       byId: null,
       searchTexts: null,
-      meta: undefined,
+      metaLoad: null,
+      meta: null,
       indexes: new Map(),
     };
     catalogCache.set(cacheKey, hit);
@@ -218,40 +221,75 @@ function catalogEntry(
   return hit;
 }
 
-async function ensureCards(
+/**
+ * Share one in-flight load per catalog entry. A rejected load is dropped so the
+ * next request retries instead of serving the failure until the TTL expires.
+ */
+function memoize<T>(
+  current: Promise<T> | null,
+  set: (p: Promise<T> | null) => void,
+  load: () => Promise<T>,
+): Promise<T> {
+  if (current) return current;
+  const pending = load();
+  set(pending);
+  pending.catch(() => set(null));
+  return pending;
+}
+
+function ensureCards(
   store: CatalogStore,
   catalog: CachedCatalog,
 ): Promise<void> {
-  if (catalog.loaded) return;
-  catalog.loaded = true;
-  const cards = await store.getJson<Card[]>("cards:all");
-  if (!cards) return;
-  catalog.cards = cards;
-  catalog.byId = new Map();
-  catalog.searchTexts = new Array(cards.length);
-  for (let i = 0; i < cards.length; i++) {
-    catalog.byId.set(cards[i].id, cards[i]);
-    catalog.searchTexts[i] = searchText(cards[i]);
-  }
+  return memoize(
+    catalog.cardsLoad,
+    (p) => {
+      catalog.cardsLoad = p;
+    },
+    async () => {
+      const cards = await store.getJson<Card[]>("cards:all");
+      if (!cards) return;
+      const byId = new Map<string, Card>();
+      const searchTexts = new Array<string>(cards.length);
+      for (let i = 0; i < cards.length; i++) {
+        byId.set(cards[i].id, cards[i]);
+        searchTexts[i] = searchText(cards[i]);
+      }
+      catalog.cards = cards;
+      catalog.byId = byId;
+      catalog.searchTexts = searchTexts;
+    },
+  );
 }
 
-async function ensureMeta(
+function ensureMeta(
   store: CatalogStore,
   catalog: CachedCatalog,
 ): Promise<void> {
-  if (catalog.meta !== undefined) return;
-  catalog.meta = await store.getJson<Meta>("meta");
+  return memoize(
+    catalog.metaLoad,
+    (p) => {
+      catalog.metaLoad = p;
+    },
+    async () => {
+      catalog.meta = await store.getJson<Meta>("meta");
+    },
+  );
 }
 
-async function loadIndex(
+function loadIndex(
   store: CatalogStore,
   catalog: CachedCatalog,
   key: string,
 ): Promise<Record<string, string[]> | null> {
-  if (catalog.indexes.has(key)) return catalog.indexes.get(key) ?? null;
-  const index = await store.getJson<Record<string, string[]>>(key);
-  catalog.indexes.set(key, index);
-  return index;
+  return memoize(
+    catalog.indexes.get(key) ?? null,
+    (p) => {
+      if (p) catalog.indexes.set(key, p);
+      else catalog.indexes.delete(key);
+    },
+    () => store.getJson<Record<string, string[]>>(key),
+  );
 }
 
 /**
