@@ -43,6 +43,7 @@ export async function checkRateLimit(
   request: Request,
   perMinute: number,
   perDay: number,
+  waitUntil?: (p: Promise<unknown>) => void,
 ): Promise<RateLimitResult> {
   const ip = encodeURIComponent(clientIp(request));
   const cache = caches.default;
@@ -75,10 +76,17 @@ export async function checkRateLimit(
     };
   }
 
-  await Promise.all([
+  // Counter writes are fire-and-forget when the runtime can schedule them
+  // off the response critical path; otherwise they are awaited as before.
+  const writes = Promise.all([
     setCount(cache, minuteKey, minuteCount + 1, 120),
     setCount(cache, dayKey, dayCount + 1, 90000),
   ]);
+  if (waitUntil) {
+    waitUntil(writes);
+  } else {
+    await writes;
+  }
 
   return {
     ok: true,

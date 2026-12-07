@@ -6,6 +6,13 @@ import {
   resetTestRateLimits,
   type MemoryKv,
 } from "../../scripts/export-handler.ts";
+import { clearCatalogCache } from "../../worker/src/router.ts";
+import {
+  compileSearchQuery,
+  matchCompiledSearch,
+  searchMatch,
+  searchText,
+} from "../../worker/src/search.ts";
 
 async function buildKv(): Promise<MemoryKv> {
   const a = await buildIndexArtifacts();
@@ -121,6 +128,9 @@ describe("API contract /v1", () => {
     const donor = byId[Object.keys(byId)[0]];
     byId["zz-test-no-image"] = { ...donor, id: "zz-test-no-image", image: null };
     kv2.set("cards:by-id", JSON.stringify(byId));
+    const all = JSON.parse(kv2.get("cards:all")!);
+    all.push({ ...donor, id: "zz-test-no-image", image: null });
+    kv2.set("cards:all", JSON.stringify(all));
     const res = await handleTestRequest(
       new Request("https://example.test/v1/cards/zz-test-no-image", {
         headers: { "X-Client-Name": "tests" },
@@ -293,4 +303,98 @@ describe("API contract /v1", () => {
     const body = await limited.json();
     assert.equal(body.error, "rate_limit_exceeded");
   });
+  it("serves all four indexes and rejects unknown ones", async () => {
+    const headers = { "User-Agent": "OpenCardTest/1.0" };
+    for (const name of ["country", "issuer", "network", "network_tier"]) {
+      const res = await handleTestRequest(
+        new Request(`https://example.test/v1/indexes/${name}`, { headers }),
+        { kv, MODE: "selfhost" },
+      );
+      assert.equal(res.status, 200);
+      const body = await res.json();
+      assert.equal(typeof body, "object");
+      assert.ok(Object.keys(body).length > 0);
+      const expected = JSON.parse(kv.get(`index:${name}`) ?? "{}");
+      assert.deepEqual(body, expected);
+    }
+    const bad = await handleTestRequest(
+      new Request("https://example.test/v1/indexes/bogus", { headers }),
+      { kv, MODE: "selfhost" },
+    );
+    assert.equal(bad.status, 400);
+    const body = await bad.json();
+    assert.equal(body.error, "bad_request");
+  });
+
+  it("returns 405 for POST requests", async () => {
+    const res = await handleTestRequest(
+      new Request("https://example.test/v1/cards", {
+        method: "POST",
+        headers: { "User-Agent": "OpenCardTest/1.0" },
+      }),
+      { kv, MODE: "selfhost" },
+    );
+    assert.equal(res.status, 405);
+    assert.equal(
+      res.headers.get("Access-Control-Allow-Origin"),
+      "*",
+    );
+    const body = await res.json();
+    assert.equal(body.error, "bad_request");
+  });
+
+  it("reuses the isolate catalog cache across requests and invalidates on clear", async () => {
+    class CountingKv extends Map<string, string> {
+      reads = 0;
+      get(key: string): string | undefined {
+        if (key === "cards:all") this.reads += 1;
+        return super.get(key);
+      }
+    }
+    const counting = new CountingKv(kv);
+    const headers = { "User-Agent": "OpenCardTest/1.0" };
+    clearCatalogCache();
+    const env = { kv: counting as MemoryKv, MODE: "selfhost" };
+    for (let i = 0; i < 3; i++) {
+      const res = await handleTestRequest(
+        new Request("https://example.test/v1/cards?limit=1", { headers }),
+        env,
+      );
+      assert.equal(res.status, 200);
+    }
+    assert.equal(counting.reads, 1);
+
+    clearCatalogCache();
+    await handleTestRequest(
+      new Request("https://example.test/v1/cards?limit=1", { headers }),
+      env,
+    );
+    assert.equal(counting.reads, 2);
+    clearCatalogCache();
+  });
+
+  it("compiled search matches searchMatch behavior", async () => {
+    const cards = JSON.parse(kv.get("cards:all") ?? "[]");
+    const queries = [
+      "amex platinum",
+      "rogers wemc",
+      "ROGERS® red",
+      "招商银行",
+      "zzqx wemc",
+      "vi infinite",
+      "",
+    ];
+    for (const q of queries) {
+      const compiled = compileSearchQuery(q);
+      for (const card of cards.slice(0, 60)) {
+        const expected = searchMatch(card, q);
+        const actual =
+          compiled === null
+            ? false
+            : matchCompiledSearch(searchText(card), compiled);
+        assert.equal(actual, expected, `parity for q=${q} card=${card.id}`);
+      }
+    }
+  });
+
 });
