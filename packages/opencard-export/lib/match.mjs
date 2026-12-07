@@ -127,27 +127,36 @@ function dbNameVariants(db) {
   return out;
 }
 
-function scoreAgainstName(wallet, dbName, dbIssuer) {
-  const wName = nameTokens(wallet.name);
-  const dName = nameTokens(dbName);
-  if (normalizeText(wallet.name) && normalizeText(wallet.name) === normalizeText(dbName)) {
+// A wallet card normalized once: the exact normalized name (for the exact-hit
+// shortcut), its meaningful name tokens (+ a Set for discriminator lookup),
+// and its canonical issuer token Set. Shared by every scoring path so the
+// wallet side of the comparison is computed a single time per scan.
+function prepWallet(wallet) {
+  const tokens = nameTokens(wallet.name);
+  return {
+    nameNorm: normalizeText(wallet.name),
+    nameTokens: tokens,
+    nameTokenSet: new Set(tokens),
+    issuerSet: new Set(normalizeIssuer(wallet.issuer)),
+  };
+}
+
+function scorePreppedAgainstName(w, dbNameNorm, dName, dIss) {
+  if (w.nameNorm && w.nameNorm === dbNameNorm) {
     return 1;
   }
-  const nameScore = jaccard(wName, dName);
+  const nameScore = jaccard(w.nameTokens, dName);
 
-  const wIss = new Set(normalizeIssuer(wallet.issuer));
-  const dIss = new Set(normalizeIssuer(dbIssuer));
   let issuerShared = false;
-  for (const t of wIss) if (dIss.has(t)) { issuerShared = true; break; }
+  for (const t of w.issuerSet) if (dIss.has(t)) { issuerShared = true; break; }
 
   let score = nameScore;
   if (issuerShared) score = Math.min(1, score + 0.15);
-  else if (wIss.size && dIss.size) score = Math.max(0, score - 0.1);
+  else if (w.issuerSet.size && dIss.size) score = Math.max(0, score - 0.1);
 
-  const wSet = new Set(wName);
   let penalty = 0;
   for (const t of dName) {
-    if (DISCRIMINATOR_TOKENS.has(t) && !wSet.has(t)) penalty += 0.2;
+    if (DISCRIMINATOR_TOKENS.has(t) && !w.nameTokenSet.has(t)) penalty += 0.2;
   }
   return Math.max(0, score - penalty);
 }
@@ -161,12 +170,63 @@ function scoreAgainstName(wallet, dbName, dbIssuer) {
  * @returns {number}
  */
 export function scoreMatch(wallet, db) {
+  const w = prepWallet(wallet);
+  const dIss = new Set(normalizeIssuer(db && db.issuer));
   let best = 0;
   for (const name of dbNameVariants(db)) {
-    const s = scoreAgainstName(wallet, name, db && db.issuer);
+    const s = scorePreppedAgainstName(w, normalizeText(name), nameTokens(name), dIss);
     if (s > best) best = s;
   }
   return best;
+}
+
+/**
+ * Pre-indexed matcher for repeated matching against the same DB: normalized
+ * name variants, name-token Sets, and issuer-token Sets are computed once per
+ * DB card instead of once per (wallet × card) pair. Produces exactly the same
+ * scores and picks as `matchCard`.
+ * @param {Array<object>} dbCards
+ * @returns {{match: (wallet:object, opts?:{threshold?:number}) => {card:object, score:number}|null,
+ *            score: (wallet:object, card:object) => number}}
+ */
+export function createCardMatcher(dbCards) {
+  const index = (dbCards || []).map((card) => ({
+    card,
+    variants: dbNameVariants(card).map((name) => ({
+      normalized: normalizeText(name),
+      tokens: nameTokens(name),
+    })),
+    issuerSet: new Set(normalizeIssuer(card && card.issuer)),
+  }));
+  const byCard = new Map(index.map((e) => [e.card, e]));
+
+  function scoreEntry(w, entry) {
+    let best = 0;
+    for (const v of entry.variants) {
+      const s = scorePreppedAgainstName(w, v.normalized, v.tokens, entry.issuerSet);
+      if (s > best) best = s;
+    }
+    return best;
+  }
+
+  return {
+    match(wallet, opts = {}) {
+      const threshold = opts.threshold ?? 0.34;
+      const w = prepWallet(wallet);
+      let best = null;
+      for (const entry of index) {
+        const score = scoreEntry(w, entry);
+        if (!best || score > best.score) best = { card: entry.card, score };
+      }
+      if (best && best.score >= threshold) return best;
+      return null;
+    },
+    score(wallet, card) {
+      const entry = byCard.get(card);
+      if (!entry) return scoreMatch(wallet, card);
+      return scoreEntry(prepWallet(wallet), entry);
+    },
+  };
 }
 
 /**

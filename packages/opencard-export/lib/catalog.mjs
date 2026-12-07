@@ -42,7 +42,7 @@ export async function findOpencardRepo(start) {
  * @param {string} repoRoot
  * @returns {Promise<object[]>}
  */
-export async function loadRepoCards(repoRoot) {
+export async function loadRepoCards(repoRoot, { concurrency = 16 } = {}) {
   const dataDir = path.join(repoRoot, 'data');
   let entries;
   try {
@@ -50,7 +50,7 @@ export async function loadRepoCards(repoRoot) {
   } catch {
     return [];
   }
-  const cards = [];
+  const files = [];
   for (const ent of entries) {
     if (!ent.isDirectory() || ent.name.startsWith('.')) continue;
     const dir = path.join(dataDir, ent.name);
@@ -61,14 +61,28 @@ export async function loadRepoCards(repoRoot) {
       continue;
     }
     for (const name of names) {
-      if (!name.endsWith('.json')) continue;
+      if (name.endsWith('.json')) files.push(path.join(dir, name));
+    }
+  }
+  // Bounded-concurrency fan-out: hundreds of small JSON reads are I/O-bound,
+  // so a window of parallel reads beats a serial loop without flooding the
+  // file descriptor table.
+  const results = new Array(files.length).fill(null);
+  let cursor = 0;
+  async function worker() {
+    while (cursor < files.length) {
+      const idx = cursor++;
       try {
-        const card = JSON.parse(await fs.readFile(path.join(dir, name), 'utf8'));
-        if (card && typeof card === 'object' && card.id) cards.push(card);
+        const card = JSON.parse(await fs.readFile(files[idx], 'utf8'));
+        if (card && typeof card === 'object' && card.id) results[idx] = card;
       } catch {
         // skip broken files; validate.ts is the place that fails the repo
       }
     }
   }
-  return cards;
+  await Promise.all(
+    Array.from({ length: Math.min(concurrency, files.length) }, () => worker()),
+  );
+  // Index-slotted so the card order matches the serial readdir order exactly.
+  return results.filter(Boolean);
 }

@@ -83,3 +83,83 @@ test('sibling products: Sapphire Preferred vs Reserve', () => {
   const res = matchCard({ name: 'Sapphire Reserve', issuer: 'Chase' }, db);
   assert.equal(res.card.id, 'us-chase-sapphire-reserve');
 });
+
+import { createCardMatcher } from '../lib/match.mjs';
+
+const FIXTURE_DB = [
+  { id: 'us-chase-sapphire-preferred', name: 'Chase Sapphire Preferred® Card', issuer: 'Chase' },
+  { id: 'us-chase-sapphire-reserve', name: 'Chase Sapphire Reserve®', issuer: 'Chase' },
+  { id: 'us-amex-gold', name: 'American Express® Gold Card', issuer: 'American Express' },
+  { id: 'us-amex-business-gold', name: 'American Express Business Gold Card', issuer: 'American Express' },
+  { id: 'us-capital-one-venture', name: 'Capital One Venture Rewards', issuer: 'Capital One' },
+  {
+    id: 'cn-cmb-classic',
+    name: 'China Merchants Bank Classic',
+    issuer: 'China Merchants Bank',
+    localized_names: { 'zh-CN': '招商银行经典卡' },
+  },
+];
+
+const FIXTURE_WALLETS = [
+  { name: 'Sapphire Preferred', issuer: 'Chase' },
+  { name: 'Sapphire Reserve', issuer: 'Chase' },
+  { name: 'Amex Gold', issuer: 'Amex' },
+  { name: 'Business Gold', issuer: 'American Express' },
+  { name: 'Venture X Rewards', issuer: 'Capital One' },
+  { name: '招商银行经典卡', issuer: 'CMB' },
+  { name: 'Totally Unrelated Store Loyalty', issuer: 'Some Shop' },
+  { name: '', issuer: '' },
+  { name: 'Gold Card', issuer: 'American Express' },
+  { name: 'Chase Sapphire Preferred Card', issuer: 'JPMorgan Chase' },
+];
+
+test('createCardMatcher.match agrees with matchCard on every fixture pair', () => {
+  const matcher = createCardMatcher(FIXTURE_DB);
+  for (const wallet of FIXTURE_WALLETS) {
+    const expected = matchCard(wallet, FIXTURE_DB);
+    const actual = matcher.match(wallet);
+    if (!expected) {
+      assert.equal(actual, null, `expected null for ${wallet.name}`);
+      continue;
+    }
+    assert.ok(actual, `expected a match for ${wallet.name}`);
+    assert.equal(actual.card.id, expected.card.id);
+    assert.equal(actual.score, expected.score);
+  }
+});
+
+test('createCardMatcher.score equals scoreMatch for every db card', () => {
+  const matcher = createCardMatcher(FIXTURE_DB);
+  for (const wallet of FIXTURE_WALLETS) {
+    for (const card of FIXTURE_DB) {
+      assert.equal(matcher.score(wallet, card), scoreMatch(wallet, card));
+    }
+  }
+});
+
+test('createCardMatcher handles empty and null DB like matchCard', () => {
+  assert.equal(createCardMatcher([]).match({ name: 'X', issuer: 'Y' }), null);
+  assert.equal(createCardMatcher(null).match({ name: 'X', issuer: 'Y' }), null);
+});
+
+test('createCardMatcher honors a custom threshold identically', () => {
+  const matcher = createCardMatcher(FIXTURE_DB);
+  for (const threshold of [0, 0.2, 0.5, 0.9, 1]) {
+    for (const wallet of FIXTURE_WALLETS) {
+      const expected = matchCard(wallet, FIXTURE_DB, { threshold });
+      const actual = matcher.match(wallet, { threshold });
+      assert.equal(
+        actual ? actual.card.id : null,
+        expected ? expected.card.id : null,
+        `threshold ${threshold} wallet ${wallet.name}`,
+      );
+    }
+  }
+});
+
+test('createCardMatcher matches localized CJK names', () => {
+  const matcher = createCardMatcher(FIXTURE_DB);
+  const m = matcher.match({ name: '招商银行经典卡', issuer: 'CMB' });
+  assert.ok(m);
+  assert.equal(m.card.id, 'cn-cmb-classic');
+});
