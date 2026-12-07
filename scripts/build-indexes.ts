@@ -83,6 +83,17 @@ export function withRepoImageUrl(card: Card, base = imageBaseUrl()): Card {
   return card;
 }
 
+/** Artifact key → output file name, shared by the index and export builds. */
+export const INDEX_FILE_MAP = {
+  meta: "meta.json",
+  "cards:all": "cards-all.json",
+  "cards:by-id": "cards-by-id.json",
+  "index:country": "index-country.json",
+  "index:issuer": "index-issuer.json",
+  "index:network": "index-network.json",
+  "index:network_tier": "index-network-tier.json",
+} as const;
+
 export type ArtGradeCounts = Record<ArtGrade, number>;
 
 export type IndexArtifacts = {
@@ -137,12 +148,6 @@ export async function buildIndexArtifacts(): Promise<IndexArtifacts> {
     pushIndex(byTier, card.network_tier, card.id);
   }
 
-  for (const map of [byCountry, byIssuer, byNetwork, byTier]) {
-    for (const key of Object.keys(map)) {
-      map[key].sort();
-    }
-  }
-
   return {
     meta: {
       schema_version: "1.0.0",
@@ -165,23 +170,20 @@ async function main(): Promise<void> {
   const outDir = path.join(repoRoot(), "dist", "indexes");
   await mkdir(outDir, { recursive: true });
 
-  const writes: [string, unknown][] = [
-    ["meta.json", artifacts.meta],
-    ["cards-all.json", artifacts["cards:all"]],
-    ["cards-by-id.json", artifacts["cards:by-id"]],
-    ["index-country.json", artifacts["index:country"]],
-    ["index-issuer.json", artifacts["index:issuer"]],
-    ["index-network.json", artifacts["index:network"]],
-    ["index-network-tier.json", artifacts["index:network_tier"]],
-  ];
+  const writes = Object.entries(INDEX_FILE_MAP) as [
+    keyof typeof INDEX_FILE_MAP,
+    string,
+  ][];
 
-  for (const [name, value] of writes) {
-    await writeFile(
-      path.join(outDir, name),
-      JSON.stringify(value, null, 2) + "\n",
-      "utf8",
-    );
-  }
+  await Promise.all(
+    writes.map(([key, name]) =>
+      writeFile(
+        path.join(outDir, name),
+        JSON.stringify(artifacts[key], null, 2) + "\n",
+        "utf8",
+      ),
+    ),
+  );
 
   console.log(
     `ok: wrote ${writes.length} index files (${artifacts.meta.card_count} cards) → dist/indexes/`,

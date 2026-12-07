@@ -27,30 +27,43 @@ export async function loadSchema(): Promise<object> {
 export async function listCardFiles(): Promise<string[]> {
   const dataDir = path.join(rootDir, "data");
   const countries = await readdir(dataDir, { withFileTypes: true });
-  const files: string[] = [];
-  for (const entry of countries) {
-    if (!entry.isDirectory()) continue;
-    if (entry.name.startsWith(".")) continue;
-    const countryDir = path.join(dataDir, entry.name);
-    const names = await readdir(countryDir);
-    for (const name of names) {
-      if (!name.endsWith(".json")) continue;
-      files.push(path.join(countryDir, name));
-    }
-  }
-  return files.sort();
+  const perCountry = await Promise.all(
+    countries
+      .filter((entry) => entry.isDirectory() && !entry.name.startsWith("."))
+      .map(async (entry) => {
+        const countryDir = path.join(dataDir, entry.name);
+        const names = await readdir(countryDir);
+        return names
+          .filter((name) => name.endsWith(".json"))
+          .map((name) => path.join(countryDir, name));
+      }),
+  );
+  return perCountry.flat().sort();
 }
+
+const CONCURRENCY = 48;
 
 export async function loadAllCards(): Promise<
   { file: string; card: Card }[]
 > {
   const files = await listCardFiles();
-  const out: { file: string; card: Card }[] = [];
-  for (const file of files) {
-    const raw = await readFile(file, "utf8");
-    out.push({ file, card: JSON.parse(raw) as Card });
+  const out: ({ file: string; card: Card } | undefined)[] = new Array(
+    files.length,
+  );
+  let next = 0;
+  async function worker(): Promise<void> {
+    while (next < files.length) {
+      const i = next++;
+      const raw = await readFile(files[i], "utf8");
+      out[i] = { file: files[i], card: JSON.parse(raw) as Card };
+    }
   }
-  return out;
+  const workers = Array.from(
+    { length: Math.min(CONCURRENCY, files.length) },
+    () => worker(),
+  );
+  await Promise.all(workers);
+  return out as { file: string; card: Card }[];
 }
 
 export function expectedIdFromPath(file: string): {
