@@ -383,4 +383,49 @@ describe("semantic lints", () => {
       await rm(dir, { recursive: true, force: true });
     }
   });
+
+  it("resolves art under images/archive/ via the readdir snapshot", async () => {
+    const { mkdtemp, writeFile, mkdir, rm } = await import("node:fs/promises");
+    const path = await import("node:path");
+    const os = await import("node:os");
+    const dir = await mkdtemp(path.join(os.tmpdir(), "oce-art-"));
+    try {
+      await mkdir(path.join(dir, "images/archive"), { recursive: true });
+      await writeFile(path.join(dir, "images/archive", "us-old.webp"), "x");
+      const historyOf = (localPath: string) => ({
+        local_path: null,
+        history: [{ local_path: localPath }],
+      });
+      const present = findMissingArtFiles(
+        [
+          {
+            file: path.join(dir, "data/us/demo.json"),
+            card: baseCard({
+              id: "us-demo",
+              image: historyOf("images/archive/us-old.webp"),
+            }),
+          },
+        ],
+        dir,
+      );
+      assert.deepEqual(present, []);
+
+      const missing = findMissingArtFiles(
+        [
+          {
+            file: path.join(dir, "data/us/ghost.json"),
+            card: baseCard({
+              id: "us-ghost",
+              image: historyOf("images/archive/us-gone.webp"),
+            }),
+          },
+        ],
+        dir,
+      );
+      assert.equal(missing.length, 1);
+      assert.match(missing[0].message, /history\[0\].*does not exist/);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
 });
