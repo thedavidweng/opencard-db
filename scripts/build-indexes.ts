@@ -123,7 +123,11 @@ function pushIndex(
 
 export async function buildIndexArtifacts(): Promise<IndexArtifacts> {
   const loaded = await loadAllCards();
-  const cards = loaded.map((x) => x.card).sort((a, b) => a.id.localeCompare(b.id));
+  // Codepoint comparison (not localeCompare): deterministic across locales,
+  // and the index buckets below inherit this order without re-sorting.
+  const cards = loaded
+    .map((x) => x.card)
+    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 
   const byId: Record<string, Card> = {};
   const byCountry: Record<string, string[]> = {};

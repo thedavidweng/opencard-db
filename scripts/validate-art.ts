@@ -87,14 +87,13 @@ export function findMissingArtFiles(
   // syscall per card. Paths outside images/ fall back to existsSync.
   const imagesDir = path.join(root, "images");
   const snapshot = new Set<string>();
-  for (const dir of [imagesDir, path.join(imagesDir, "archive")]) {
-    let names: string[] = [];
-    try {
-      names = readdirSync(dir);
-    } catch {
-      continue;
+  try {
+    for (const rel of readdirSync(imagesDir, { recursive: true })) {
+      const name = String(rel);
+      snapshot.add(path.join(imagesDir, ...name.split(/[\\/]/)));
     }
-    for (const name of names) snapshot.add(path.join(dir, name));
+  } catch {
+    // no images/ tree — every lookup under it reports missing
   }
   const present = (rel: string): boolean => {
     const abs = resolveRepoPath(root, rel);
