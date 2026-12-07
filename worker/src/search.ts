@@ -86,11 +86,28 @@ export function searchText(card: SearchableCard): string {
 
 const NON_ASCII = /[^\x00-\x7f]/;
 
-export function searchMatch(card: SearchableCard, q: string): boolean {
+export type CompiledSearchQuery = { tokens: string[] };
+
+/** Pre-normalize a query once so many cards can be matched without re-tokenizing. */
+export function compileSearchQuery(q: string): CompiledSearchQuery | null {
   const tokens = normalizeSearchText(q).split(" ").filter(Boolean);
-  if (tokens.length === 0) return false;
-  const text = ` ${searchText(card)}`;
-  return tokens.every((t) =>
+  if (tokens.length === 0) return null;
+  return { tokens };
+}
+
+/** Match a pre-computed searchText() string against a compiled query. */
+export function matchCompiledSearch(
+  precomputedText: string,
+  compiled: CompiledSearchQuery,
+): boolean {
+  const text = ` ${precomputedText}`;
+  return compiled.tokens.every((t) =>
     NON_ASCII.test(t) ? text.includes(t) : text.includes(` ${t}`),
   );
+}
+
+export function searchMatch(card: SearchableCard, q: string): boolean {
+  const compiled = compileSearchQuery(q);
+  if (!compiled) return false;
+  return matchCompiledSearch(searchText(card), compiled);
 }
