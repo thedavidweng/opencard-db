@@ -176,10 +176,11 @@ export function parsePagination(url: URL): { limit: number; offset: number } {
 
 type CachedCatalog = {
   expires: number;
+  loaded: boolean;
   cards: Card[] | null;
   byId: Map<string, Card> | null;
   searchTexts: string[] | null;
-  meta: Meta | null;
+  meta: Meta | null | undefined;
   indexes: Map<string, Record<string, string[]> | null>;
 };
 
@@ -196,44 +197,56 @@ export function clearCatalogCache(): void {
   catalogCache = new WeakMap();
 }
 
-async function loadCatalog(
-  store: CatalogStore,
+function catalogEntry(
   cacheKey: object,
   ttlSeconds: number,
-): Promise<CachedCatalog> {
+): CachedCatalog {
   const now = Date.now();
-  const hit = catalogCache.get(cacheKey);
-  if (hit && hit.expires > now) return hit;
-
-  const cards = await store.getJson<Card[]>("cards:all");
-  const meta = await store.getJson<Meta>("meta");
-  let byId: Map<string, Card> | null = null;
-  let searchTexts: string[] | null = null;
-  if (cards) {
-    byId = new Map();
-    searchTexts = new Array(cards.length);
-    for (let i = 0; i < cards.length; i++) {
-      byId.set(cards[i].id, cards[i]);
-      searchTexts[i] = searchText(cards[i]);
-    }
+  let hit = catalogCache.get(cacheKey);
+  if (!hit || hit.expires <= now) {
+    hit = {
+      expires: now + ttlSeconds * 1000,
+      loaded: false,
+      cards: null,
+      byId: null,
+      searchTexts: null,
+      meta: undefined,
+      indexes: new Map(),
+    };
+    catalogCache.set(cacheKey, hit);
   }
-  const entry: CachedCatalog = {
-    expires: now + ttlSeconds * 1000,
-    cards,
-    byId,
-    searchTexts,
-    meta,
-    indexes: hit?.indexes ?? new Map(),
-  };
-  catalogCache.set(cacheKey, entry);
-  return entry;
+  return hit;
+}
+
+async function ensureCards(
+  store: CatalogStore,
+  catalog: CachedCatalog,
+): Promise<void> {
+  if (catalog.loaded) return;
+  catalog.loaded = true;
+  const cards = await store.getJson<Card[]>("cards:all");
+  if (!cards) return;
+  catalog.cards = cards;
+  catalog.byId = new Map();
+  catalog.searchTexts = new Array(cards.length);
+  for (let i = 0; i < cards.length; i++) {
+    catalog.byId.set(cards[i].id, cards[i]);
+    catalog.searchTexts[i] = searchText(cards[i]);
+  }
+}
+
+async function ensureMeta(
+  store: CatalogStore,
+  catalog: CachedCatalog,
+): Promise<void> {
+  if (catalog.meta !== undefined) return;
+  catalog.meta = await store.getJson<Meta>("meta");
 }
 
 async function loadIndex(
   store: CatalogStore,
   catalog: CachedCatalog,
   key: string,
-  ttlSeconds: number,
 ): Promise<Record<string, string[]> | null> {
   if (catalog.indexes.has(key)) return catalog.indexes.get(key) ?? null;
   const index = await store.getJson<Record<string, string[]>>(key);
@@ -367,9 +380,10 @@ async function buildCatalogResponse(
 
   const origin = url.origin;
   const ttl = Math.min(config.cacheMaxAge, 60);
-  const catalog = await loadCatalog(store, deps.cacheKey ?? store, ttl);
+  const catalog = catalogEntry(deps.cacheKey ?? store, ttl);
 
   if (path === "/v1/meta") {
+    await ensureMeta(store, catalog);
     if (!catalog.meta) return notLoaded("Meta");
     return json(
       { ...catalog.meta, default_card_image: defaultCardImageUrl(origin) },
@@ -379,6 +393,7 @@ async function buildCatalogResponse(
   }
 
   if (path === "/v1/cards") {
+    await ensureCards(store, catalog);
     if (!catalog.cards) return notLoaded("Catalog");
     const filters = parseFilters(url);
     const filtered = catalog.cards.filter((c) => matchesFilters(c, filters));
@@ -396,6 +411,7 @@ async function buildCatalogResponse(
 
   const cardMatch = path.match(/^\/v1\/cards\/([^/]+)$/);
   if (cardMatch) {
+    await ensureCards(store, catalog);
     const id = decodeURIComponent(cardMatch[1]);
     const card = catalog.byId?.get(id);
     if (!card) {
@@ -408,6 +424,7 @@ async function buildCatalogResponse(
   }
 
   if (path === "/v1/search") {
+    await ensureCards(store, catalog);
     if (!catalog.cards || !catalog.searchTexts) return notLoaded("Catalog");
     const q = url.searchParams.get("q")?.trim() ?? "";
     const filters = parseFilters(url);
@@ -454,7 +471,7 @@ async function buildCatalogResponse(
         { "Cache-Control": "no-store", ...rateHeaders },
       );
     }
-    const index = await loadIndex(store, catalog, key, ttl);
+    const index = await loadIndex(store, catalog, key);
     if (!index) {
       return json(errorBody("not_found", "Index not loaded."), 404, {
         "Cache-Control": "no-store",
