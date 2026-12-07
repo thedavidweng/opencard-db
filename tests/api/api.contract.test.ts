@@ -414,6 +414,16 @@ describe("API contract /v1", () => {
     clearCatalogCache();
   });
 
+  it("rejects inherited property names as unknown indexes", async () => {
+    const res = await handleTestRequest(
+      new Request("https://example.test/v1/indexes/toString", {
+        headers: { "User-Agent": "OpenCardTest/1.0" },
+      }),
+      { kv, MODE: "selfhost" },
+    );
+    assert.equal(res.status, 400);
+  });
+
   it("compiled search matches searchMatch behavior", async () => {
     const cards = JSON.parse(kv.get("cards:all") ?? "[]");
     const queries = [

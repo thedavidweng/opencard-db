@@ -498,7 +498,9 @@ async function buildCatalogResponse(
       network: "index:network",
       network_tier: "index:network_tier",
     };
-    const key = keyMap[name];
+    const key = Object.prototype.hasOwnProperty.call(keyMap, name)
+      ? keyMap[name]
+      : undefined;
     if (!key) {
       return json(
         errorBody(
