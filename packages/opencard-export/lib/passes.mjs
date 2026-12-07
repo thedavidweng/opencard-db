@@ -226,36 +226,39 @@ export async function scanCards(dir = defaultCardsDir()) {
   const bundles = entries.filter(
     (e) => e.isDirectory() && e.name.endsWith('.pkpass'),
   );
-  const records = [];
-  for (const b of bundles) {
-    const bundleDir = path.join(dir, b.name);
-    let assetNames = [];
-    try {
-      assetNames = await fs.readdir(bundleDir);
-    } catch {
-      assetNames = [];
-    }
-    let passJson = null;
-    try {
-      const buf = await fs.readFile(path.join(bundleDir, 'pass.json'));
-      passJson = parsePassJson(buf);
-    } catch {
-      passJson = null;
-    }
-    const cls = classifyPass({ passJson, assetNames });
-    const info = extractInfo(passJson);
-    records.push({
-      bundle: b.name,
-      bundleDir,
-      kind: cls.kind,
-      style: cls.style,
-      exportable: cls.exportable,
-      artAsset: cls.artAsset,
-      reason: cls.reason,
-      name: info.name,
-      issuer: info.issuer,
-      suffix: info.suffix, // local-only; never serialized to disk
-    });
-  }
+  // Each bundle is independent: read them concurrently instead of serially.
+  // Wallet holds at most dozens of passes, so an unbounded fan-out is safe.
+  const records = await Promise.all(
+    bundles.map(async (b) => {
+      const bundleDir = path.join(dir, b.name);
+      let assetNames = [];
+      try {
+        assetNames = await fs.readdir(bundleDir);
+      } catch {
+        assetNames = [];
+      }
+      let passJson = null;
+      try {
+        const buf = await fs.readFile(path.join(bundleDir, 'pass.json'));
+        passJson = parsePassJson(buf);
+      } catch {
+        passJson = null;
+      }
+      const cls = classifyPass({ passJson, assetNames });
+      const info = extractInfo(passJson);
+      return {
+        bundle: b.name,
+        bundleDir,
+        kind: cls.kind,
+        style: cls.style,
+        exportable: cls.exportable,
+        artAsset: cls.artAsset,
+        reason: cls.reason,
+        name: info.name,
+        issuer: info.issuer,
+        suffix: info.suffix, // local-only; never serialized to disk
+      };
+    }),
+  );
   return records;
 }
