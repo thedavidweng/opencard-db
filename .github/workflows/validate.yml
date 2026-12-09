@@ -39,6 +39,9 @@ jobs:
         run: |
           bun install --cwd worker --frozen-lockfile
           bun run typecheck
+      - name: Dry-run the Worker bundle
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+        run: bun run --cwd worker cf deploy --dry-run --mode selfhost
       - name: Build indexes
         run: bun run build:indexes
       - name: Test

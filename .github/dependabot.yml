@@ -41,7 +41,11 @@ updates:
     schedule:
       interval: weekly
     groups:
+      cloudflare-toolchain:
+        patterns: ["cf", "@cloudflare/vite-plugin"]
+        update-types: ["minor", "patch"]
       non-major:
+        exclude-patterns: ["cf", "@cloudflare/vite-plugin"]
         update-types:
           - "minor"
           - "patch"
