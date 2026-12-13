@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.5](https://github.com/thedavidweng/opencard-db/compare/v0.4.4...v0.4.5) (2026-12-09)
+
+
+### Performance
+
+* **scripts:** parallelize pipeline IO, single-pass export serialization, extract validate-art ([#690](https://github.com/thedavidweng/opencard-db/issues/690)) ([737b267](https://github.com/thedavidweng/opencard-db/commit/737b2671f4b38b744b6fadd9c16ee9193f87e39d))
+* **worker:** unify router, isolate TTL catalog cache, compiled search ([#691](https://github.com/thedavidweng/opencard-db/issues/691)) ([d817629](https://github.com/thedavidweng/opencard-db/commit/d817629f610aab3a9671e7cf4dc0dd1c9e7e9236))
+
 ## [0.4.4](https://github.com/thedavidweng/opencard-db/compare/v0.4.3...v0.4.4) (2026-12-06)
 
 
