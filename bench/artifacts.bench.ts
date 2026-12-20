@@ -1,18 +1,5 @@
 #!/usr/bin/env node
-/**
- * Benchmark for catalog artifact layouts and KV upload strategies.
- *
- * Usage:
- *   bun bench/artifacts.bench.ts --cards 568,5680,56800 --mode current-layout \
- *     --mock-kv-latency-ms 250 --out /tmp/artifacts-before.json
- *   bun bench/artifacts.bench.ts --cards 568,5680,56800 --mode read-model \
- *     --mock-kv-latency-ms 250 --compare /tmp/artifacts-before.json
- *
- * "current-layout" models the legacy duplicated layout (cards:all plus
- * cards:by-id, pretty JSON, sequential one-key-at-a-time uploads).
- * "read-model" models the sharded catalog/v1 layout (each full card stored
- * once, compact JSON, bulk-API batches with bounded parallelism).
- */
+// Benchmark for catalog artifact layouts and KV upload strategies (see --help usage in the ticket / PR description).
 import { writeFile } from "node:fs/promises";
 import { readFileSync } from "node:fs";
 
