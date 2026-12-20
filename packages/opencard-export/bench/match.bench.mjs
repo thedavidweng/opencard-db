@@ -41,18 +41,51 @@ function pick(rng, arr) {
   return arr[Math.floor(rng() * arr.length)];
 }
 
+const PRE = ['Aero', 'Blue', 'Prime', 'Nova', 'Star', 'Peak', 'Grand', 'Atlas', 'Luna', 'Summit', 'Harbor', 'Cedar', 'Ember', 'Onyx', 'Ivory', 'Zephyr', 'Maple', 'Orbit', 'Voyage', 'Sierra', 'Echo', 'Flux', 'Amber', 'North', 'Coral', 'Azure', 'Verde', 'Solar', 'Drift', 'Halo'];
+const SUF = ['traveler', 'vantage', 'horizon', 'odyssey', 'pulse', 'wave', 'stone', 'bridge', 'point', 'mile', 'crest', 'haven', 'spark', 'trail', 'line', 'wise', 'mint', 'bolt', 'leaf', 'peak'];
+const BANK_PRE = ['First', 'Union', 'Pacific', 'Atlantic', 'Meridian', 'Pioneer', 'Heritage', 'Summit', 'Liberty', 'Cornerstone', 'Northstar', 'Harbor', 'Keystone', 'Redwood', 'Sterling'];
+const BANK_SUF = ['National Bank', 'Trust', 'Financial', 'Bank', 'Credit Union', 'Bancorp', 'Savings'];
+
+function genIssuerPool(rng, count) {
+  const pool = [...ISSUERS];
+  const seen = new Set(pool);
+  while (pool.length < count) {
+    const name = `${pick(rng, BANK_PRE)} ${pick(rng, BANK_SUF)}`;
+    if (!seen.has(name)) {
+      seen.add(name);
+      pool.push(name);
+    }
+  }
+  return pool;
+}
+
+function genLinePool(rng, count) {
+  const pool = [...LINES];
+  const seen = new Set(pool.map((l) => l.toLowerCase()));
+  while (pool.length < count) {
+    const name = pick(rng, PRE) + pick(rng, SUF);
+    if (!seen.has(name.toLowerCase())) {
+      seen.add(name.toLowerCase());
+      pool.push(name);
+    }
+  }
+  return pool;
+}
+
 function genDb(size, rng) {
+  const issuers = genIssuerPool(rng, 120);
+  const lines = genLinePool(rng, 400);
   const cards = [];
   for (let i = 0; i < size; i++) {
-    const issuer = pick(rng, ISSUERS);
+    const issuer = pick(rng, issuers);
     const isCjk = rng() < 0.15;
     let name;
     const localized = {};
     if (isCjk) {
       name = `${pick(rng, CJK)}${pick(rng, CJK_LINES)}信用卡${i % 97 === 0 ? '升级版' : ''}`.replace(/信用卡$/, '信用卡');
-      localized.en = `${issuer} ${pick(rng, LINES)} ${pick(rng, TIERS)} Card`.trim();
+      localized.en = `${issuer} ${pick(rng, lines)} ${pick(rng, TIERS)} Card`.trim();
     } else {
-      name = `${issuer} ${pick(rng, LINES)} ${pick(rng, TIERS)} Card`.replace(/\s+/g, ' ').trim();
+      name = `${issuer} ${pick(rng, lines)} ${pick(rng, TIERS)} Card`.replace(/\s+/g, ' ').trim();
       if (rng() < 0.2) localized.zh = `${pick(rng, CJK)}${pick(rng, CJK_LINES)}信用卡`;
     }
     const id = `us-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${i}`;
@@ -63,16 +96,16 @@ function genDb(size, rng) {
   return cards;
 }
 
-function genWallets(count, rng, db) {
+function genWallets(count, rng, db, issuers, lines) {
   const wallets = [];
   for (let i = 0; i < count; i++) {
     if (rng() < 0.6 && db.length) {
       const src = db[Math.floor(rng() * db.length)];
       const words = String(src.name).split(' ').filter((w) => !/^(card|credit)$/i.test(w));
       const drop = rng() < 0.5 ? 1 : 0;
-      wallets.push({ name: words.slice(drop).join(' ') || src.name, issuer: rng() < 0.8 ? src.issuer : pick(rng, ISSUERS) });
+      wallets.push({ name: words.slice(drop).join(' ') || src.name, issuer: rng() < 0.8 ? src.issuer : pick(rng, issuers) });
     } else {
-      wallets.push({ name: `${pick(rng, ISSUERS)} ${pick(rng, LINES)} ${pick(rng, TIERS)}`.trim(), issuer: pick(rng, ISSUERS) });
+      wallets.push({ name: `${pick(rng, issuers)} ${pick(rng, lines)} ${pick(rng, TIERS)}`.trim(), issuer: pick(rng, issuers) });
     }
   }
   return wallets;
@@ -90,7 +123,7 @@ function main() {
   for (const size of args.db) {
     const rng = mulberry32(args.seed * 1000 + size);
     const db = genDb(size, rng);
-    const wallets = genWallets(args.wallets, rng, db);
+    const wallets = genWallets(args.wallets, rng, db, genIssuerPool(mulberry32(args.seed * 1000 + size), 120), genLinePool(mulberry32(args.seed * 1000 + size), 400));
     const buildMs = timeIt(() => createCardMatcher(db));
     const matcher = createCardMatcher(db);
     const naiveMs = timeIt(() => {
