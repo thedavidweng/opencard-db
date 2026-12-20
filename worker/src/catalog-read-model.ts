@@ -1,37 +1,24 @@
 import {
-  activeIndexFields, legacyFilterPositions, legacySearchPositions, legacySearchTexts,
-  buildCompactSearchIndex, positionsFromIds, planList, planSearch,
+  activeIndexFields, exactIssuerCandidates, legacyFilterPositions,
+  legacySearchPositions, legacySearchTexts, buildCompactSearchIndex, positionsFromIds, planList, planSearch,
   type CardFilters, type CompactSearchDocs, type ExactIndexes, type Page,
 } from "./query-planner.ts";
 import type { Card, Meta } from "./types.ts";
-
 export interface CatalogStore { getJson<T>(key: string): Promise<T | null> }
-
 type ShardMeta = { name: string; count: number; bytes: number; sha256: string };
-type Manifest = {
-  version: number; schema_version: string; card_count: number; ids: string[];
-  shard_size: number; shards: ShardMeta[]; checksums: Record<string, string>;
-};
+type Manifest = { version: number; schema_version: string; card_count: number; ids: string[]; shard_size: number; shards: ShardMeta[]; checksums: Record<string, string> };
 type ShardState = { promise: Promise<Card[] | null> | null; shard: Card[] | null };
 type ShardedBase = {
-  kind: "sharded"; manifest: Manifest; positions: Map<string, number>; shards: ShardState[];
-  indexes: Map<string, Promise<Record<string, number[]> | null>>;
-  searchIndex: Promise<CompactSearchDocs | null> | null;
+  kind: "sharded"; manifest: Manifest; positions: Map<string, number>; shards: ShardState[]; searchIndex: Promise<CompactSearchDocs | null> | null;
+  indexes: Map<string, Promise<Record<string, number[]> | null>>; issuers: Map<string, Promise<number[] | null>>;
 };
 type LegacyBase = { kind: "legacy"; cards: Card[]; byId: Map<string, Card>; searchTexts: string[] };
 type Base = ShardedBase | LegacyBase;
-type Entry = {
-  expires: number; base: Promise<Base | null> | null;
-  legacy: Promise<LegacyBase | null> | null; meta: Promise<Meta | null> | null;
-  legacyIndexes: Map<string, Promise<Record<string, string[]> | null>>;
-};
+type Entry = { expires: number; base: Promise<Base | null> | null; legacy: Promise<LegacyBase | null> | null; meta: Promise<Meta | null> | null; legacyIndexes: Map<string, Promise<Record<string, string[]> | null>> };
 export type CardsPage = { loaded: boolean; total: number; cards: Card[] };
 export type CardResult = { loaded: boolean; card: Card | null };
-
 const MANIFEST_KEY = "catalog/v1/manifest";
-const LEGACY_INDEX_KEYS: Record<string, string> = {
-  country: "index:country", issuer_id: "index:issuer", network: "index:network", network_tier: "index:network_tier",
-};
+const LEGACY_INDEX_KEYS: Record<string, string> = { country: "index:country", issuer_id: "index:issuer", network: "index:network", network_tier: "index:network_tier" };
 const encoder = new TextEncoder();
 let catalogCache = new WeakMap<object, Entry>();
 
@@ -117,7 +104,7 @@ async function loadBase(store: CatalogStore, entry: Entry): Promise<Base | null>
     manifest.ids.forEach((id, position) => positions.set(id, position));
     if (positions.size !== manifest.ids.length) return null;
     return {
-      kind: "sharded", manifest, positions, indexes: new Map(), searchIndex: null,
+      kind: "sharded", manifest, positions, indexes: new Map(), issuers: new Map(), searchIndex: null,
       shards: manifest.shards.map(() => ({ promise: null, shard: null })),
     };
   });
@@ -149,30 +136,7 @@ async function hydratePositions(store: CatalogStore, base: ShardedBase, position
   return positions.map((p) => base.shards[Math.floor(p / size)].shard![p % size]);
 }
 
-async function loadIssuerDisplay(store: CatalogStore, base: ShardedBase): Promise<Record<string, string> | null> {
-  const value = await readChecked<Record<string, string>>(
-    store, "catalog/v1/index/issuer-display", base.manifest.checksums["index/issuer-display"]);
-  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
-  return Object.values(value).every((display) => typeof display === "string") ? value : null;
-}
-
 async function rawIndexValues(store: CatalogStore, base: ShardedBase, field: string): Promise<Record<string, number[]> | null> {
-  if (field === "issuer") {
-    const [byIssuerId, display] = await Promise.all([
-      loadIndexValues(store, base, "issuer_id"),
-      loadIssuerDisplay(store, base),
-    ]);
-    if (!byIssuerId || !display) return null;
-    const out: Record<string, number[]> = {};
-    for (const [issuerId, positions] of Object.entries(byIssuerId)) {
-      const name = display[issuerId];
-      if (typeof name !== "string") return null;
-      const key = name.toLowerCase();
-      out[key] = [...(out[key] ?? []), ...positions];
-    }
-    for (const positions of Object.values(out)) positions.sort((a, b) => a - b);
-    return out;
-  }
   const raw = field === "status"
     ? await readChecked<Record<string, string[]>>(
       store, "catalog/v1/index/status", base.manifest.checksums["index/status"])
@@ -236,17 +200,41 @@ export async function readCardById(store: CatalogStore, cacheKey: object, ttl: n
   return { loaded: !!legacy, card: legacy?.byId.get(id) ?? null };
 }
 
+async function loadDisplayIssuerPositions(store: CatalogStore, base: ShardedBase, issuer: string): Promise<number[] | null> {
+  const key = issuer.toLowerCase();
+  return memoize(base.issuers.get(key) ?? null, (p) => {
+    if (p) base.issuers.set(key, p); else base.issuers.delete(key);
+  }, async () => {
+    const search = await loadSearchIndex(store, base);
+    if (!search) return null;
+    const candidates = exactIssuerCandidates(search, issuer);
+    if (!candidates) return null;
+    const cards = await hydratePositions(store, base, candidates);
+    if (!cards) return null;
+    return candidates.filter((_, index) => cards[index].issuer.toLowerCase() === key);
+  });
+}
+
+async function plannerIndexesWithIssuer(store: CatalogStore, base: ShardedBase, filters: CardFilters): Promise<ExactIndexes | null> {
+  if (!filters.issuer) return plannerIndexes(store, base, filters);
+  const issuerPositions = await loadDisplayIssuerPositions(store, base, filters.issuer);
+  if (!issuerPositions) return null;
+  const indexes = await plannerIndexes(store, base, { ...filters, issuer: null });
+  if (!indexes) return null;
+  indexes.issuer = { [filters.issuer.toLowerCase()]: issuerPositions };
+  return indexes;
+}
+
+
 export async function readCardPage(store: CatalogStore, cacheKey: object, ttl: number, filters: CardFilters, page: Page): Promise<CardsPage> {
   const { entry } = entryContext(store, cacheKey, ttl);
-  if (!filters.issuer) {
-    const base = await loadBase(store, entry);
-    if (base?.kind === "sharded") {
-      const indexes = await plannerIndexes(store, base, filters);
-      if (indexes) {
-        const plan = planList(base.manifest.card_count, filters, indexes, page);
-        const cards = await hydratePositions(store, base, plan.positions);
-        if (cards) return { loaded: true, total: plan.total, cards };
-      }
+  const base = await loadBase(store, entry);
+  if (base?.kind === "sharded") {
+    const indexes = await plannerIndexesWithIssuer(store, base, filters);
+    if (indexes) {
+      const plan = planList(base.manifest.card_count, filters, indexes, page);
+      const cards = await hydratePositions(store, base, plan.positions);
+      if (cards) return { loaded: true, total: plan.total, cards };
     }
   }
   const legacy = await loadLegacy(store, entry);
@@ -256,18 +244,16 @@ export async function readCardPage(store: CatalogStore, cacheKey: object, ttl: n
 
 export async function readSearchPage(store: CatalogStore, cacheKey: object, ttl: number, q: string, filters: CardFilters, page: Page): Promise<CardsPage> {
   const { entry } = entryContext(store, cacheKey, ttl);
-  if (!filters.issuer) {
-    const base = await loadBase(store, entry);
-    if (base?.kind === "sharded") {
-      const [indexes, search] = await Promise.all([
-        plannerIndexes(store, base, filters),
-        loadSearchIndex(store, base),
-      ]);
-      if (indexes && search) {
-        const plan = planSearch(base.manifest.card_count, q, filters, indexes, search, page);
-        const cards = await hydratePositions(store, base, plan.positions);
-        if (cards) return { loaded: true, total: plan.total, cards };
-      }
+  const base = await loadBase(store, entry);
+  if (base?.kind === "sharded") {
+    const [indexes, search] = await Promise.all([
+      plannerIndexesWithIssuer(store, base, filters),
+      loadSearchIndex(store, base),
+    ]);
+    if (indexes && search) {
+      const plan = planSearch(base.manifest.card_count, q, filters, indexes, search, page);
+      const cards = await hydratePositions(store, base, plan.positions);
+      if (cards) return { loaded: true, total: plan.total, cards };
     }
   }
   const legacy = await loadLegacy(store, entry);
@@ -275,6 +261,7 @@ export async function readSearchPage(store: CatalogStore, cacheKey: object, ttl:
   const positions = legacySearchPositions(legacy.cards, legacy.searchTexts, q, filters);
   return legacyPage(legacy, positions, page);
 }
+
 async function readLegacyIndex(store: CatalogStore, entry: Entry, key: string): Promise<Record<string, string[]> | null> {
   return memoize(entry.legacyIndexes.get(key) ?? null, (p) => {
     if (p) entry.legacyIndexes.set(key, p); else entry.legacyIndexes.delete(key);

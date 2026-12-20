@@ -133,6 +133,26 @@ function paginate(
   return { positions, total };
 }
 
+export function exactCandidatePositions(
+  filters: CardFilters,
+  indexes: ExactIndexes,
+): number[] | null {
+  return candidatePositions(filters, indexes);
+}
+
+function exactWordPositions(search: CompactSearchDocs, token: string): number[] {
+  const index = lowerBound(search.words, token);
+  return search.words[index] === token ? search.postings[index] : [];
+}
+
+export function exactIssuerCandidates(search: CompactSearchDocs, issuer: string): number[] | null {
+  const compiled = compileSearchQuery(issuer);
+  if (!compiled) return null;
+  const positions = intersectPositions(compiled.tokens.map((token) => exactWordPositions(search, token)));
+  const phrase = ` ${compiled.tokens.join(" ")} `;
+  return positions.filter((position) => ` ${search.docs[position]} `.includes(phrase));
+}
+
 export function planList(
   totalCount: number,
   filters: CardFilters,
