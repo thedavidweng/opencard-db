@@ -73,7 +73,7 @@ function genLinePool(rng, count) {
 }
 
 function genDb(size, rng) {
-  const issuers = genIssuerPool(rng, 120);
+  const issuers = genIssuerPool(rng, 100);
   const lines = genLinePool(rng, 400);
   const cards = [];
   for (let i = 0; i < size; i++) {
@@ -123,7 +123,7 @@ function main() {
   for (const size of args.db) {
     const rng = mulberry32(args.seed * 1000 + size);
     const db = genDb(size, rng);
-    const wallets = genWallets(args.wallets, rng, db, genIssuerPool(mulberry32(args.seed * 1000 + size), 120), genLinePool(mulberry32(args.seed * 1000 + size), 400));
+    const wallets = genWallets(args.wallets, rng, db, genIssuerPool(mulberry32(args.seed * 1000 + size), 100), genLinePool(mulberry32(args.seed * 1000 + size), 400));
     const buildMs = timeIt(() => createCardMatcher(db));
     const matcher = createCardMatcher(db);
     const naiveMs = timeIt(() => {
