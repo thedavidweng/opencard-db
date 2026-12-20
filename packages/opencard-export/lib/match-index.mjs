@@ -1,7 +1,5 @@
-// Indexed matcher: inverted postings (exact name, name tokens, issuer tokens)
-// select candidates; any score > 0 requires one of those hits. Candidates are
-// scanned in original DB order (first-strictly-better ties); threshold <= 0
-// falls back to a full scan since zero-score cards can then win.
+// Indexed matcher: inverted postings select candidates in original DB order;
+// threshold <= 0 falls back to a full scan (zero-score cards can then win).
 
 import { normalizeText, normalizeIssuer, nameTokens, dbNameVariants } from './match-normalize.mjs';
 import { prepWallet, scoreMatch, DISCRIMINATOR_TOKENS } from './match-score.mjs';
@@ -65,9 +63,8 @@ function buildPostings(entries) {
   return { exactMap, tokenPostings, issuerPostings };
 }
 
-// Set-based equivalent of scorePreppedAgainstName: identical math, but the
-// token Sets and the issuer flags are computed once per card/wallet instead
-// of once per (variant x wallet) pair.
+// Identical math to scorePreppedAgainstName, with token Sets and issuer
+// flags hoisted out of the per-variant loop.
 function scoreVariantFast(w, v, issuerShared, issuerPenalty) {
   if (w.nameNorm && w.nameNorm === v.normalized) return 1;
   let score = jaccardSets(w.nameTokenSet, v.tokenSet);
@@ -99,7 +96,9 @@ export function createCardMatcher(dbCards) {
   const { exactMap, tokenPostings, issuerPostings } = buildPostings(entries);
   const scratch = new Uint8Array(entries.length);
 
-  function candidateIndexes(w) {
+  // Issuer-only overlap caps at 0.15 (zero Jaccard + bounded bonus), so those
+  // postings are skipped at higher thresholds.
+  function candidateIndexes(w, includeIssuerPostings) {
     const list = [];
     const add = (arr) => {
       if (!arr) return;
@@ -112,7 +111,9 @@ export function createCardMatcher(dbCards) {
     };
     if (w.nameNorm) add(exactMap.get(w.nameNorm));
     for (const t of w.nameTokenSet) add(tokenPostings.get(t));
-    for (const t of w.issuerSet) add(issuerPostings.get(t));
+    if (includeIssuerPostings) {
+      for (const t of w.issuerSet) add(issuerPostings.get(t));
+    }
     list.sort((a, b) => a - b);
     for (const i of list) scratch[i] = 0;
     return list;
@@ -139,7 +140,7 @@ export function createCardMatcher(dbCards) {
       if (threshold <= 0) {
         best = scanIndexes(w, entries.map((_, i) => i));
       } else {
-        best = scanIndexes(w, candidateIndexes(w));
+        best = scanIndexes(w, candidateIndexes(w, threshold <= 0.15));
       }
       if (best && best.score >= threshold) return best;
       return null;
