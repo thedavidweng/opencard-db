@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { performance } from "node:perf_hooks";
 import {
@@ -8,14 +9,7 @@ import {
 import { searchText } from "../worker/src/search.ts";
 import type { Card } from "../worker/src/types.ts";
 
-type Args = {
-  sizes: number[];
-  iterations: number;
-  routes: string[];
-  out: string;
-  compare?: string;
-};
-
+type Args = { sizes: number[]; iterations: number; routes: string[]; out: string; compare?: string };
 type Stats = {
   coldMs: number;
   coldBytes: number;
@@ -24,7 +18,6 @@ type Stats = {
   warmBytes: number;
   operations: number;
 };
-
 type BenchResults = {
   seed: number;
   iterations: number;
@@ -45,13 +38,14 @@ function parseArgs(argv: string[]): Args {
     routes: [...ROUTE_ORDER],
     out: "/tmp/worker-routes-after.json",
   };
-  for (let i = 0; i < argv.length; i++) {
-    const value = argv[++i];
-    if (argv[i - 1] === "--sizes") args.sizes = value.split(",").map(Number);
-    if (argv[i - 1] === "--iterations") args.iterations = Number(value);
-    if (argv[i - 1] === "--routes") args.routes = value.split(",");
-    if (argv[i - 1] === "--out") args.out = value;
-    if (argv[i - 1] === "--compare") args.compare = value;
+  for (let i = 0; i < argv.length; i += 2) {
+    const flag = argv[i];
+    const value = argv[i + 1];
+    if (flag === "--sizes") args.sizes = value.split(",").map(Number);
+    if (flag === "--iterations") args.iterations = Number(value);
+    if (flag === "--routes") args.routes = value.split(",");
+    if (flag === "--out") args.out = value;
+    if (flag === "--compare") args.compare = value;
   }
   return args;
 }
@@ -75,7 +69,7 @@ function makeCards(size: number): Card[] {
       status: STATUSES[i % STATUSES.length],
       annual_fee: (i % 12) * 25,
       fx_fee: (i % 4) * 0.5,
-      official_url: `https://issuer-${i % 97}.example/${id}`,
+      official_url: `https://${issuerId}.example/${id}`,
       image: { url: `https://img.example/${id}.webp`, attribution: "Bench" },
       rewards: [
         { category: "travel", rate: (i % 5) + 1, unit: "points" },
@@ -83,82 +77,56 @@ function makeCards(size: number): Card[] {
       ],
       benefits: ["bench benefit", `rotating perk ${i % 29}`],
       last_verified: "2026-01-01",
-      sources: [{ url: `https://issuer-${i % 97}.example/source`, type: "official" }],
+      sources: [{ url: `https://${issuerId}.example/source`, type: "official" }],
     });
   }
-  return cards;
+  return cards.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }
 
-function exactIndexes(cards: Card[]) {
-  const fields = ["country", "issuer_id", "network", "network_tier", "status", "issuer"];
-  const out: Record<string, Record<string, number[]>> = {};
-  for (const field of fields) out[field] = {};
-  cards.forEach((card, position) => {
-    for (const field of fields) {
-      const raw = String(card[field] ?? "");
-      const value = field === "issuer" ? raw.toLowerCase() : raw;
-      (out[field][value] ??= []).push(position);
-    }
-  });
-  return out;
-}
-
-function searchDocs(cards: Card[]) {
-  const docs = cards.map((card) => searchText(card));
-  const postingsByWord = new Map<string, number[]>();
-  docs.forEach((doc, position) => {
-    for (const word of new Set(doc.split(" ").filter(Boolean))) {
-      const postings = postingsByWord.get(word) ?? [];
-      postings.push(position);
-      postingsByWord.set(word, postings);
-    }
-  });
-  const words = [...postingsByWord.keys()].sort();
-  return {
-    version: 1,
-    docs,
-    words,
-    postings: words.map((word) => postingsByWord.get(word)!),
-  };
+function sha256(text: string): string {
+  return createHash("sha256").update(text, "utf8").digest("hex");
 }
 
 function catalogArtifacts(cards: Card[]) {
-  const shardSize = 10;
-  const shards = [];
   const kv = new Map<string, string>();
-  for (let index = 0; index < Math.ceil(cards.length / shardSize); index++) {
-    const slice = cards.slice(index * shardSize, (index + 1) * shardSize);
-    const key = `catalog/v1/shards/${String(index).padStart(6, "0")}`;
-    kv.set(
-      key,
-      JSON.stringify({
-        version: 1,
-        index,
-        cards: slice.map((card) => JSON.stringify(card)),
-      }),
-    );
-    shards.push({ key, count: slice.length });
+  const shards = [];
+  for (let index = 0; index < Math.ceil(cards.length / 10); index++) {
+    const name = String(index).padStart(6, "0");
+    const json = JSON.stringify(cards.slice(index * 10, (index + 1) * 10));
+    kv.set(`catalog/v1/shard/${name}`, json);
+    shards.push({
+      name,
+      count: JSON.parse(json).length,
+      bytes: Buffer.byteLength(json),
+      sha256: sha256(json),
+    });
   }
-  const indexes = exactIndexes(cards);
-  for (const [field, values] of Object.entries(indexes)) {
-    kv.set(
-      `catalog/v1/indexes/${field}`,
-      JSON.stringify({ version: 1, field, values }),
-    );
+  const searchDocs = JSON.stringify(cards.map((card) => ({ id: card.id, text: searchText(card) })));
+  const statusIndex: Record<string, string[]> = {};
+  const issuerDisplay: Record<string, string> = {};
+  for (const card of cards) {
+    (statusIndex[card.status] ??= []).push(card.id);
+    issuerDisplay[card.issuer_id] ??= card.issuer;
   }
-  kv.set(
-    "catalog/v1/manifest",
-    JSON.stringify({
-      version: 1,
-      card_count: cards.length,
-      shard_size: shardSize,
-      ids: cards.map((card) => card.id),
-      shards,
-      index_keys: Object.keys(indexes).map((field) => `catalog/v1/indexes/${field}`),
-      search_docs_key: "catalog/v1/search-docs",
-    }),
-  );
-  kv.set("catalog/v1/search-docs", JSON.stringify(searchDocs(cards)));
+  const statusJson = JSON.stringify(statusIndex);
+  const displayJson = JSON.stringify(issuerDisplay);
+  kv.set("catalog/v1/search-docs", searchDocs);
+  kv.set("catalog/v1/index/status", statusJson);
+  kv.set("catalog/v1/index/issuer-display", displayJson);
+  kv.set("catalog/v1/manifest", JSON.stringify({
+    version: 1,
+    schema_version: "1.0.0",
+    generated_at: "2026-01-01T00:00:00.000Z",
+    card_count: cards.length,
+    ids: cards.map((card) => card.id),
+    shard_size: 10,
+    shards,
+    checksums: {
+      "search-docs": sha256(searchDocs),
+      "index/status": sha256(statusJson),
+      "index/issuer-display": sha256(displayJson),
+    },
+  }));
   return kv;
 }
 
@@ -170,7 +138,7 @@ function buildKv(cards: Card[]): Map<string, string> {
     countries: COUNTRIES,
     generated_at: "2026-01-01T00:00:00.000Z",
   }));
-  kv.set("cards:all", JSON.stringify(cards));
+  kv.set("cards:all", JSON.stringify(cards, null, 2) + "\n");
   kv.set("cards:by-id", JSON.stringify(Object.fromEntries(cards.map((c) => [c.id, c]))));
   for (const field of ["country", "issuer", "network", "network_tier"]) {
     const legacy: Record<string, string[]> = {};
@@ -190,23 +158,14 @@ function queryFor(route: string, cards: Card[], iteration: number): string {
   if (route === "filtered-list") {
     return `/v1/cards?country=${card.country}&issuer=${encodeURIComponent(card.issuer)}&network=${card.network}&limit=50`;
   }
-  if (route === "search") return `/v1/search?q=bench%20${card.network}&limit=20`;
-  return "";
+  return `/v1/search?q=bench%20${card.network}&limit=20`;
 }
 
-async function runRoute(
-  route: string,
-  cards: Card[],
-  iteration: number,
-  deps: RouterDeps,
-): Promise<void> {
-  const paths = route === "mixed"
-    ? ["point", "list", "filtered-list", "search"]
-    : [route];
+async function runRoute(route: string, cards: Card[], iteration: number, deps: RouterDeps): Promise<void> {
+  const paths = route === "mixed" ? ["point", "list", "filtered-list", "search"] : [route];
   for (const item of paths) {
-    const path = queryFor(item, cards, iteration);
     const res = await handleRequest(
-      new Request(`https://bench.example${path}`, {
+      new Request(`https://bench.example${queryFor(item, cards, iteration)}`, {
         headers: { "User-Agent": "OpenCardBench/1.0" },
       }),
       deps,
@@ -221,21 +180,14 @@ function percentile(values: number[], p: number): number {
   return sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * p))];
 }
 
-async function measure(
-  route: string,
-  cards: Card[],
-  kv: Map<string, string>,
-  iterations: number,
-): Promise<Stats> {
-  let bytes = 0;
-  const cacheKey = {};
-  const deps: RouterDeps = {
-    cacheKey,
+function makeDeps(kv: Map<string, string>, bytes: { value: number }): RouterDeps {
+  return {
+    cacheKey: {},
     store: {
       async getJson<T>(key: string): Promise<T | null> {
         const raw = kv.get(key);
         if (!raw) return null;
-        bytes += raw.length;
+        bytes.value += raw.length;
         return JSON.parse(raw) as T;
       },
     },
@@ -248,20 +200,25 @@ async function measure(
       cacheMaxAge: 300,
     },
   };
+}
+
+async function measure(route: string, cards: Card[], kv: Map<string, string>, iterations: number): Promise<Stats> {
+  const bytes = { value: 0 };
+  const deps = makeDeps(kv, bytes);
   clearCatalogCache();
-  bytes = 0;
   const coldStart = performance.now();
   await runRoute(route, cards, 0, deps);
   const coldMs = performance.now() - coldStart;
-  const coldBytes = bytes;
+  const coldBytes = bytes.value;
+  for (let i = 0; i < iterations; i++) await runRoute(route, cards, i + 1, deps);
   const warmTimes: number[] = [];
   let warmBytes = 0;
   for (let i = 0; i < iterations; i++) {
-    bytes = 0;
+    bytes.value = 0;
     const started = performance.now();
     await runRoute(route, cards, i + 1, deps);
     warmTimes.push(performance.now() - started);
-    warmBytes += bytes;
+    warmBytes += bytes.value;
   }
   clearCatalogCache();
   return {
@@ -274,13 +231,16 @@ async function measure(
   };
 }
 
+function ratio(next: number, prev: number): string {
+  return `${(prev / Math.max(next, 0.000001)).toFixed(2)}x`;
+}
+
 function compareResults(before: BenchResults, after: BenchResults): string {
   const lines = ["size\troute\tcold bytes\tcold ms\twarm mean ms\twarm p95 ms"];
   for (const [size, routes] of Object.entries(after.results)) {
     for (const [route, stats] of Object.entries(routes)) {
       const old = before.results[size]?.[route];
       if (!old) continue;
-      const ratio = (next: number, prev: number) => `${(prev / Math.max(next, 0.000001)).toFixed(2)}x`;
       lines.push([
         size,
         route,

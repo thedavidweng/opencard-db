@@ -1,13 +1,3 @@
-/**
- * Free-text card search shared by the Worker (`/v1/search`) and the Node
- * contract-test handler (`scripts/export-handler.ts`). The site's client-side
- * search in `site/main.js` follows the same rules and alias list.
- *
- * A query matches a card when every whitespace-separated token is the start of
- * a word in the card's searchable text. Tokens containing non-ASCII letters
- * (Chinese names have no spaces between words) match anywhere in the text.
- */
-
 export type SearchableCard = {
   id: string;
   name: string;
@@ -27,7 +17,6 @@ export const NETWORK_LABELS: Record<string, string> = {
   jcb: "JCB",
 };
 
-/** Common abbreviations, keyed by network and then by network_tier ("*" = any tier). */
 export const SEARCH_ALIASES: Record<string, Record<string, string[]>> = {
   mastercard: {
     world_elite: ["wemc", "wem"],
@@ -42,7 +31,6 @@ export const SEARCH_ALIASES: Record<string, Record<string, string[]>> = {
   amex: { "*": ["amex"] },
 };
 
-/** Applied for this tier on any network. */
 export const TIER_ALIASES: Record<string, string[]> = {
   platinum: ["plat"],
 };
@@ -88,14 +76,12 @@ const NON_ASCII = /[^\x00-\x7f]/;
 
 export type CompiledSearchQuery = { tokens: string[] };
 
-/** Pre-normalize a query once so many cards can be matched without re-tokenizing. */
 export function compileSearchQuery(q: string): CompiledSearchQuery | null {
   const tokens = normalizeSearchText(q).split(" ").filter(Boolean);
   if (tokens.length === 0) return null;
   return { tokens };
 }
 
-/** Match a pre-computed searchText() string against a compiled query. */
 export function matchCompiledSearch(
   precomputedText: string,
   compiled: CompiledSearchQuery,
