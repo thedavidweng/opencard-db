@@ -112,10 +112,10 @@ async function loadLegacy(store: CatalogStore, entry: Entry): Promise<LegacyBase
 async function loadBase(store: CatalogStore, entry: Entry): Promise<Base | null> {
   return memoize(entry.base, (p) => void (entry.base = p), async () => {
     const manifest = await readJson<Manifest>(store, MANIFEST_KEY);
-    if (!validManifest(manifest)) return loadLegacy(store, entry);
+    if (!validManifest(manifest)) return null;
     const positions = new Map<string, number>();
     manifest.ids.forEach((id, position) => positions.set(id, position));
-    if (positions.size !== manifest.ids.length) return loadLegacy(store, entry);
+    if (positions.size !== manifest.ids.length) return null;
     return {
       kind: "sharded", manifest, positions, indexes: new Map(), searchIndex: null,
       shards: manifest.shards.map(() => ({ promise: null, shard: null })),

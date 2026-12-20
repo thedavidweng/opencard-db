@@ -170,6 +170,17 @@ describe("catalog read model", () => {
     }
   });
 
+  it("falls back to public index keys without reading the legacy catalog", async () => {
+    const broken = new Map(fixture.sharded);
+    broken.delete("catalog/v1/manifest");
+    const reads: string[] = [];
+    const actual = await bodyFor(depsFor(broken, reads), "/v1/indexes/country");
+    const expected = await bodyFor(depsFor(fixture.legacy), "/v1/indexes/country");
+    assert.equal(actual, expected);
+    assert.ok(reads.includes("index:country"));
+    assert.ok(!reads.includes("cards:all"));
+  });
+
   it("coalesces concurrent cold shard loads", async () => {
     const reads: string[] = [];
     const deps = depsFor(fixture.sharded, reads);
