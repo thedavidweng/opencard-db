@@ -44,7 +44,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           files=$(gh pr diff "${{ github.event.pull_request.number }}" --name-only --repo "${{ github.repository }}" || true)
-          if printf '%s\n' "$files" | grep -qiE '^images/.+\.(png|jpe?g|gif|tiff?)$'; then
+          if printf '%s\n' "$files" | grep -iE '^images/.+\.(png|jpe?g|gif|tiff?)$' >/dev/null; then
             echo "Raster image(s) in PR — will optimize."
             echo "needs_optimize=true" >> "$GITHUB_OUTPUT"
           else
@@ -107,7 +107,8 @@ jobs:
       - name: Detect changes
         id: changes
         run: |
-          if git status --porcelain | grep -q .; then
+          changes=$(git status --porcelain)
+          if [[ -n "$changes" ]]; then
             echo "dirty=true" >> "$GITHUB_OUTPUT"
           else
             echo "dirty=false" >> "$GITHUB_OUTPUT"
