@@ -126,7 +126,7 @@ async function routeRequest(request: Request, deps: RouterDeps): Promise<Respons
 
   if (deps.responseCache) {
     const cached = await deps.responseCache.match(request.url);
-    if (cached) return cached;
+    if (cached) return withRateHeaders(cached, gate.rateHeaders);
   }
   const response = await buildCatalogResponse(deps, url, path, gate.rateHeaders);
   if (response.status === 200 && deps.responseCache) {
@@ -135,6 +135,13 @@ async function routeRequest(request: Request, deps: RouterDeps): Promise<Respons
     else await put;
   }
   return response;
+}
+
+function withRateHeaders(response: Response, rateHeaders: Record<string, string>): Response {
+  if (Object.keys(rateHeaders).length === 0) return response;
+  const headers = new Headers(response.headers);
+  for (const [name, value] of Object.entries(rateHeaders)) headers.set(name, value);
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
 async function applySecurityGates(

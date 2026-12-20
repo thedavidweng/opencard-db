@@ -251,14 +251,18 @@ describe("catalog read model", () => {
       responseCache: cache,
       rateLimiter: { check: async () => {
         checks += 1;
-        return { ok: true, remainingMinute: 10, remainingDay: 100 };
+        return { ok: true, remainingMinute: 11 - checks, remainingDay: 101 - checks };
       } },
     });
     deps.config.rateLimitEnabled = true;
     const url = "https://example.test/v1/meta";
     const request = () => new Request(url, { headers: { "User-Agent": "test" } });
-    assert.equal((await handleRequest(request(), deps)).status, 200);
-    assert.equal((await handleRequest(request(), deps)).status, 200);
+    const first = await handleRequest(request(), deps);
+    const second = await handleRequest(request(), deps);
+    assert.equal(first.status, 200);
+    assert.equal(second.status, 200);
+    assert.equal(first.headers.get("X-RateLimit-Remaining-Minute"), "10");
+    assert.equal(second.headers.get("X-RateLimit-Remaining-Minute"), "9");
     assert.equal(checks, 2);
     assert.equal(cache.hits, 1);
     assert.equal(cache.puts, 1);
