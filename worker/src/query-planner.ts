@@ -228,17 +228,13 @@ export function buildCompactSearchIndex(
     docs.push(doc.text);
     for (const word of doc.text.split(" ")) {
       if (!word) continue;
-      const postings = postingsByWord.get(word) ?? [];
-      postings.push(position);
-      postingsByWord.set(word, postings);
+      const postings = postingsByWord.get(word);
+      if (!postings) postingsByWord.set(word, [position]);
+      else if (postings[postings.length - 1] !== position) postings.push(position);
     }
   }
   const words = [...postingsByWord.keys()].sort();
-  const postings = words.map((word) => {
-    const input = postingsByWord.get(word)!;
-    return input.filter((position, index) => index === 0 || input[index - 1] !== position);
-  });
-  return { docs, words, postings };
+  return { docs, words, postings: words.map((word) => postingsByWord.get(word)!) };
 }
 
 export function legacyFilterPositions(cards: Card[], filters: CardFilters): number[] {
