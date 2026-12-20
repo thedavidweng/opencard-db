@@ -92,9 +92,14 @@ export function cloudflareBulkAdapter(
         const body = await res.text();
         throw new Error(`KV bulk upload failed: HTTP ${res.status}: ${body}`);
       }
-      const json = (await res.json()) as { success?: boolean };
-      if (json.success === false) {
-        throw new Error("KV bulk upload returned success=false");
+      const json = (await res.json()) as {
+        success?: boolean;
+        errors?: unknown[];
+      };
+      if (json.success === false || (json.errors && json.errors.length > 0)) {
+        throw new Error(
+          `KV bulk upload incomplete: ${JSON.stringify(json.errors ?? "success=false")}`,
+        );
       }
     },
   };
