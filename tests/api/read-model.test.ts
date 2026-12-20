@@ -127,6 +127,7 @@ describe("catalog read model", () => {
     const paths = [
       `/v1/cards/${card}`,
       "/v1/cards?limit=17&offset=3",
+      "/v1/cards?limit=1.5&offset=0.5",
       `/v1/cards?country=us&network=visa&limit=20`,
       `/v1/search?q=${encodeURIComponent("rogers wemc")}&limit=20`,
       `/v1/search?q=${encodeURIComponent("招商银行")}&limit=20`,

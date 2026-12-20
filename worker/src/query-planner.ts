@@ -124,9 +124,10 @@ function paginate(
   totalCount: number,
   page: Page): Selection {
   const total = candidates?.length ?? totalCount;
-  const end = Math.min(total, page.offset + page.limit);
+  const start = Math.trunc(page.offset);
+  const end = Math.min(total, Math.trunc(page.offset + page.limit));
   const positions: number[] = [];
-  for (let position = page.offset; position < end; position++) {
+  for (let position = start; position < end; position++) {
     positions.push(candidates ? candidates[position] : position);
   }
   return { positions, total };
