@@ -51,6 +51,15 @@ describe("withDefaultCardImage", () => {
     assert.equal(card.image?.local_path, "images/us-real.webp");
   });
 
+  it("never mutates a shared cached card object", () => {
+    const original = { id: "us-shared", image: null, nested: { keep: true } };
+    const before = JSON.stringify(original);
+    const enriched = withDefaultCardImage(original, origin);
+    assert.equal(JSON.stringify(original), before);
+    assert.notEqual(enriched, original);
+    assert.equal(original.image, null);
+  });
+
   it("builds default URL from request origin", () => {
     assert.equal(
       defaultCardImageUrl("https://host.example"),
