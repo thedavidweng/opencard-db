@@ -74,7 +74,9 @@ function makeUpstreamCards(count: number, locals: LocalCard[], seed: number): Up
 
 function median(values: number[]): number {
   const sorted = [...values].sort((a, b) => a - b);
-  return sorted[Math.floor(sorted.length / 2)];
+  const middle = Math.floor(sorted.length / 2);
+  if (sorted.length % 2 === 1) return sorted[middle];
+  return (sorted[middle - 1] + sorted[middle]) / 2;
 }
 
 function parseArgs(argv: string[]): { upstream: number; locals: number[]; iterations: number; out?: string; compare?: string } {
