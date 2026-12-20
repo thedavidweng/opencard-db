@@ -127,7 +127,7 @@ describe("catalog read model", () => {
     const paths = [
       `/v1/cards/${card}`,
       "/v1/cards?limit=17&offset=3",
-      `/v1/cards?country=us&issuer=${encodeURIComponent("Chase")}&network=visa&limit=20`,
+      `/v1/cards?country=us&network=visa&limit=20`,
       `/v1/search?q=${encodeURIComponent("rogers wemc")}&limit=20`,
       `/v1/search?q=${encodeURIComponent("招商银行")}&limit=20`,
       "/v1/indexes/country",
@@ -150,15 +150,24 @@ describe("catalog read model", () => {
     assert.ok(!reads.includes("cards:all"));
   });
 
-  it("paginates before hydration and uses exact indexes for display issuer filters", async () => {
+  it("paginates before hydration and uses exact indexes", async () => {
     const reads: string[] = [];
-    const path = `/v1/cards?issuer=${encodeURIComponent("Chase")}&country=us&limit=50`;
+    const path = "/v1/cards?country=us&limit=50";
     const body = JSON.parse(await bodyFor(depsFor(fixture.sharded, reads), path));
     assert.ok(body.data.length <= 50);
-    assert.ok(body.data.every((card: Card) => card.issuer === "Chase" && card.country === "us"));
-    assert.ok(reads.includes("index:issuer"));
-    assert.ok(reads.includes("catalog/v1/index/issuer-display"));
+    assert.ok(body.data.every((card: Card) => card.country === "us"));
+    assert.ok(reads.includes("index:country"));
     assert.ok(reads.filter((key) => key.startsWith("catalog/v1/shard/")).length <= 6);
+  });
+
+  it("preserves exact display issuer matching when issuer names vary within an issuer id", async () => {
+    for (const issuer of ["TD", "TD Bank"]) {
+      const path = `/v1/cards?issuer=${encodeURIComponent(issuer)}&limit=100`;
+      const sharded = JSON.parse(await bodyFor(depsFor(fixture.sharded), path));
+      const legacy = JSON.parse(await bodyFor(depsFor(fixture.legacy), path));
+      assert.deepEqual(sharded, legacy);
+      assert.ok(sharded.data.every((card: Card) => card.issuer === issuer));
+    }
   });
 
   it("coalesces concurrent cold shard loads", async () => {

@@ -238,13 +238,15 @@ export async function readCardById(store: CatalogStore, cacheKey: object, ttl: n
 
 export async function readCardPage(store: CatalogStore, cacheKey: object, ttl: number, filters: CardFilters, page: Page): Promise<CardsPage> {
   const { entry } = entryContext(store, cacheKey, ttl);
-  const base = await loadBase(store, entry);
-  if (base?.kind === "sharded") {
-    const indexes = await plannerIndexes(store, base, filters);
-    if (indexes) {
-      const plan = planList(base.manifest.card_count, filters, indexes, page);
-      const cards = await hydratePositions(store, base, plan.positions);
-      if (cards) return { loaded: true, total: plan.total, cards };
+  if (!filters.issuer) {
+    const base = await loadBase(store, entry);
+    if (base?.kind === "sharded") {
+      const indexes = await plannerIndexes(store, base, filters);
+      if (indexes) {
+        const plan = planList(base.manifest.card_count, filters, indexes, page);
+        const cards = await hydratePositions(store, base, plan.positions);
+        if (cards) return { loaded: true, total: plan.total, cards };
+      }
     }
   }
   const legacy = await loadLegacy(store, entry);
@@ -254,16 +256,18 @@ export async function readCardPage(store: CatalogStore, cacheKey: object, ttl: n
 
 export async function readSearchPage(store: CatalogStore, cacheKey: object, ttl: number, q: string, filters: CardFilters, page: Page): Promise<CardsPage> {
   const { entry } = entryContext(store, cacheKey, ttl);
-  const base = await loadBase(store, entry);
-  if (base?.kind === "sharded") {
-    const [indexes, search] = await Promise.all([
-      plannerIndexes(store, base, filters),
-      loadSearchIndex(store, base),
-    ]);
-    if (indexes && search) {
-      const plan = planSearch(base.manifest.card_count, q, filters, indexes, search, page);
-      const cards = await hydratePositions(store, base, plan.positions);
-      if (cards) return { loaded: true, total: plan.total, cards };
+  if (!filters.issuer) {
+    const base = await loadBase(store, entry);
+    if (base?.kind === "sharded") {
+      const [indexes, search] = await Promise.all([
+        plannerIndexes(store, base, filters),
+        loadSearchIndex(store, base),
+      ]);
+      if (indexes && search) {
+        const plan = planSearch(base.manifest.card_count, q, filters, indexes, search, page);
+        const cards = await hydratePositions(store, base, plan.positions);
+        if (cards) return { loaded: true, total: plan.total, cards };
+      }
     }
   }
   const legacy = await loadLegacy(store, entry);
