@@ -170,6 +170,12 @@ describe("catalog read model", () => {
     }
   });
 
+  it("treats object prototype member filter values as absent", async () => {
+    const body = JSON.parse(await bodyFor(depsFor(fixture.sharded), "/v1/cards?country=constructor"));
+    assert.equal(body.total, 0);
+    assert.deepEqual(body.data, []);
+  });
+
   it("falls back to public index keys without reading the legacy catalog", async () => {
     const broken = new Map(fixture.sharded);
     broken.delete("catalog/v1/manifest");

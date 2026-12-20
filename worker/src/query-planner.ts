@@ -82,7 +82,9 @@ function exactFilterSets(filters: CardFilters, indexes: ExactIndexes): number[][
   for (const [filterKey, field] of FILTER_FIELDS) {
     const value = filters[filterKey];
     if (!value) continue;
-    sets.push(indexes[field]?.[filterValue(field, value)] ?? []);
+    const index = indexes[field];
+    const key = filterValue(field, value);
+    sets.push(index && Object.prototype.hasOwnProperty.call(index, key) ? index[key] : []);
   }
   return sets;
 }
