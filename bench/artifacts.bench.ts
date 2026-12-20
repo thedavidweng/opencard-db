@@ -2,6 +2,7 @@
 // Benchmark for catalog artifact layouts and KV upload strategies (see --help usage in the ticket / PR description).
 import { writeFile } from "node:fs/promises";
 import { readFileSync } from "node:fs";
+import { buildReadModel } from "../scripts/read-model.ts";
 
 type BenchCard = {
   id: string;
@@ -88,7 +89,7 @@ function uniqueBytes(cards: BenchCard[], pretty: boolean): number {
 function keyCount(cards: BenchCard[], mode: string): number {
   if (mode === "current-layout") return 7;
   const shards = Math.ceil(cards.length / 10);
-  return shards + 5;
+  return 7 + shards + 4;
 }
 
 async function simulateUpload(
@@ -106,7 +107,8 @@ async function simulateUpload(
     }
   } else {
     const batchSize = 10000;
-    const batches = Math.ceil(keys / batchSize);
+    const dataKeys = keys - 1;
+    const batches = Math.ceil(dataKeys / batchSize);
     await parallel(
       Array.from({ length: batches }, (_, i) => i),
       4,
@@ -115,20 +117,37 @@ async function simulateUpload(
         requests += 1;
       },
     );
+    await sleep(latencyMs);
+    requests += 1;
   }
   return { wallMs: performance.now() - start, requests };
 }
 
-async function measureDerivation(cards: BenchCard[]): Promise<number> {
-  const start = performance.now();
+// Sequential per-key upload time is modeled analytically: keys x latency,
+// since actually sleeping per key would take minutes at large card counts.
+function simulateSequential(cards: BenchCard[], mode: string, latencyMs: number): number {
+  return keyCount(cards, mode) * latencyMs;
+}
+
+function deriveLegacy(cards: BenchCard[]): void {
   const byId: Record<string, BenchCard> = {};
-  const shardSize = 10;
-  for (let i = 0; i < cards.length; i += shardSize) {
-    JSON.stringify(cards.slice(i, i + shardSize));
+  const byCountry: Record<string, string[]> = {};
+  for (const c of cards) {
+    byId[c.id] = c;
+    if (!byCountry[c.country]) byCountry[c.country] = [];
+    byCountry[c.country].push(c.id);
   }
-  for (const c of cards) byId[c.id] = c;
-  JSON.stringify(cards);
-  JSON.stringify(byId);
+  JSON.stringify(cards, null, 2);
+  JSON.stringify(byId, null, 2);
+  JSON.stringify(byCountry, null, 2);
+}
+
+async function measureDerivation(cards: BenchCard[], mode: string): Promise<number> {
+  const start = performance.now();
+  deriveLegacy(cards);
+  if (mode === "read-model") {
+    buildReadModel(cards as never, "bench");
+  }
   return performance.now() - start;
 }
 
@@ -140,6 +159,7 @@ type Row = {
   prettyBytes: number;
   uploadWallMs: number;
   uploadRequests: number;
+  sequentialWallMs: number;
   deriveMs: number;
 };
 
@@ -155,7 +175,8 @@ async function measureRow(n: number, mode: string, latency: number): Promise<Row
     prettyBytes: uniqueBytes(cards, true),
     uploadWallMs: upload.wallMs,
     uploadRequests: upload.requests,
-    deriveMs: await measureDerivation(cards),
+    sequentialWallMs: simulateSequential(cards, mode, latency),
+    deriveMs: await measureDerivation(cards, mode),
   };
 }
 
@@ -209,9 +230,13 @@ async function main(): Promise<void> {
       const base = before.rows.find((r) => r.cards === row.cards);
       if (!base) continue;
       const speedup = base.uploadWallMs / row.uploadWallMs;
+      const mechSpeedup = row.sequentialWallMs / row.uploadWallMs;
+      const deriveRatio = row.deriveMs / base.deriveMs;
       console.log(
-        `cards=${row.cards} upload speedup=${speedup.toFixed(1)}x ` +
-          `(before ${base.uploadWallMs.toFixed(0)}ms → after ${row.uploadWallMs.toFixed(0)}ms)`,
+        `cards=${row.cards} layout speedup=${speedup.toFixed(1)}x ` +
+          `(before ${base.uploadWallMs.toFixed(0)}ms → after ${row.uploadWallMs.toFixed(0)}ms) ` +
+          `mechanism speedup=${mechSpeedup.toFixed(1)}x (sequential same-key-set ${row.sequentialWallMs.toFixed(0)}ms) ` +
+          `derive ratio=${deriveRatio.toFixed(2)}x`,
       );
     }
   }
