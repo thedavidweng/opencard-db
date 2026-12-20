@@ -122,8 +122,13 @@ async function main(): Promise<void> {
   for (const localCount of args.locals) {
     results.push(await runScenario(args.upstream, localCount, args.iterations, seed));
   }
-  let before: { results?: ScenarioResult[] } = {};
-  if (args.compare) before = JSON.parse(await Bun.file(args.compare).text()) as typeof before;
+  let before: { seed?: number; results?: ScenarioResult[] } = {};
+  if (args.compare) {
+    before = JSON.parse(await Bun.file(args.compare).text()) as typeof before;
+    if (before.seed !== undefined && before.seed !== seed) {
+      throw new Error(`cannot compare seed ${before.seed} baseline with seed ${seed} results`);
+    }
+  }
   const rows = results.map((result) => {
     const baseline = before.results?.find((item) => item.locals === result.locals && item.upstream === result.upstream);
     const speedup = baseline ? baseline.medianMs / result.medianMs : null;
