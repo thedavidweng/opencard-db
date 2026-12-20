@@ -1,17 +1,10 @@
 #!/usr/bin/env node
+// Legacy/public index derivation + read-model invocation. Art-grade lineage: docs/schema-notes.md.
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { loadAllCards, repoRoot, type Card } from "./lib.ts";
+import { buildReadModel, catalogKvPairs, type CatalogArtifacts } from "./read-model.ts";
 
-/**
- * Card-art grade, derived from `image` at build time (never written into
- * data/ source files). See docs/schema-notes.md "Card art lineage & graduation".
- *   - "apple-pay": a committed local face (`image.local_path`) whose provenance
- *     source is "apple-pay" — the lossless, SHA-anchored graduated art.
- *   - "issuer":    any other art (a local face or an issuer `image.url`) without
- *     apple-pay provenance — official site artwork.
- *   - "none":      no card face at all.
- */
 export type ArtGrade = "apple-pay" | "issuer" | "none";
 
 export const ART_GRADES: readonly ArtGrade[] = [
@@ -20,41 +13,24 @@ export const ART_GRADES: readonly ArtGrade[] = [
   "none",
 ] as const;
 
-/** Derive the art grade for a single card from its `image` field. */
 export function deriveArtGrade(card: Card): ArtGrade {
   const image = card.image;
   if (!image || typeof image !== "object") return "none";
   const img = image as Record<string, unknown>;
-
   const localPath = img.local_path;
   const hasLocal = typeof localPath === "string" && localPath.length > 0;
-
   const url = img.url;
   const hasUrl = typeof url === "string" && url.length > 0;
-
   const provenance = img.provenance;
   const provSource =
     provenance && typeof provenance === "object"
       ? (provenance as Record<string, unknown>).source
       : undefined;
-
   if (hasLocal && provSource === "apple-pay") return "apple-pay";
   if (hasLocal || hasUrl) return "issuer";
   return "none";
 }
 
-/**
- * Public base URL for repo-hosted card art (`image.local_path`, e.g.
- * `images/<card-id>.webp`). Source data keeps `image.url: null` for local
- * mirrors (images/README.md); the build derives a hosted URL so exports and
- * the API serve the real art instead of the generic placeholder.
- *
- * jsDelivr `@main` (not a release tag or commit SHA): a tag would 404 for art
- * added since the last release, and a SHA would make exports
- * non-deterministic. Deploy purges the jsDelivr `@main` cache for changed
- * images, so replaced art does not linger. Forks/self-hosters can override
- * with OPENCARD_IMAGE_BASE_URL.
- */
 export const DEFAULT_IMAGE_BASE_URL =
   "https://cdn.jsdelivr.net/gh/thedavidweng/opencard-db@main";
 
@@ -63,11 +39,6 @@ export function imageBaseUrl(): string {
   return (fromEnv || DEFAULT_IMAGE_BASE_URL).replace(/\/+$/, "");
 }
 
-/**
- * Derive `image.url` from `image.local_path` when the card has a committed
- * local face but no URL. Mutates the (build-time copy of the) card. An
- * explicit `image.url` always wins.
- */
 export function withRepoImageUrl(card: Card, base = imageBaseUrl()): Card {
   const image = card.image;
   if (!image || typeof image !== "object") return card;
@@ -83,7 +54,6 @@ export function withRepoImageUrl(card: Card, base = imageBaseUrl()): Card {
   return card;
 }
 
-/** Artifact key → output file name, shared by the index and export builds. */
 export const INDEX_FILE_MAP = {
   meta: "meta.json",
   "cards:all": "cards-all.json",
@@ -110,6 +80,7 @@ export type IndexArtifacts = {
   "index:issuer": Record<string, string[]>;
   "index:network": Record<string, string[]>;
   "index:network_tier": Record<string, string[]>;
+  catalog: CatalogArtifacts;
 };
 
 function pushIndex(
@@ -121,13 +92,17 @@ function pushIndex(
   map[key].push(id);
 }
 
-export async function buildIndexArtifacts(): Promise<IndexArtifacts> {
+export async function prepareCards(): Promise<Card[]> {
   const loaded = await loadAllCards();
-  // Codepoint comparison (not localeCompare): deterministic across locales,
-  // and the index buckets below inherit this order without re-sorting.
-  const cards = loaded
+  // Codepoint comparison (not localeCompare): deterministic across locales.
+  return loaded
     .map((x) => x.card)
     .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+}
+
+export async function buildIndexArtifacts(): Promise<IndexArtifacts> {
+  const cards = await prepareCards();
+  const generatedAt = new Date().toISOString();
 
   const byId: Record<string, Card> = {};
   const byCountry: Record<string, string[]> = {};
@@ -138,7 +113,6 @@ export async function buildIndexArtifacts(): Promise<IndexArtifacts> {
   const artGrades: ArtGradeCounts = { "apple-pay": 0, issuer: 0, none: 0 };
 
   for (const card of cards) {
-    // Derived at build time — never persisted to data/ source files.
     const grade = deriveArtGrade(card);
     card.art_grade = grade;
     artGrades[grade] += 1;
@@ -158,7 +132,7 @@ export async function buildIndexArtifacts(): Promise<IndexArtifacts> {
       card_count: cards.length,
       countries: [...countries].sort(),
       art_grades: artGrades,
-      generated_at: new Date().toISOString(),
+      generated_at: generatedAt,
     },
     "cards:all": cards,
     "cards:by-id": byId,
@@ -166,7 +140,29 @@ export async function buildIndexArtifacts(): Promise<IndexArtifacts> {
     "index:issuer": byIssuer,
     "index:network": byNetwork,
     "index:network_tier": byTier,
+    catalog: buildReadModel(cards, generatedAt),
   };
+}
+
+async function writeCatalog(outDir: string, artifacts: IndexArtifacts): Promise<number> {
+  const pairs = catalogKvPairs(artifacts.catalog);
+  const base = path.join(outDir, "catalog", "v1");
+  await Promise.all(
+    [base, path.join(base, "shard"), path.join(base, "index")].map((d) =>
+      mkdir(d, { recursive: true }),
+    ),
+  );
+  await Promise.all(
+    pairs.map(async ({ key, value }) => {
+      const rel = key.replace(/^catalog\/v1\//, "");
+      const file =
+        rel === "manifest"
+          ? path.join(base, "manifest.json")
+          : path.join(base, `${rel}.json`);
+      await writeFile(file, value, "utf8");
+    }),
+  );
+  return pairs.length;
 }
 
 async function main(): Promise<void> {
@@ -188,13 +184,14 @@ async function main(): Promise<void> {
       ),
     ),
   );
+  const catalogCount = await writeCatalog(outDir, artifacts);
 
   console.log(
-    `ok: wrote ${writes.length} index files (${artifacts.meta.card_count} cards) → dist/indexes/`,
+    `ok: wrote ${writes.length} index files + ${catalogCount} catalog keys ` +
+      `(${artifacts.meta.card_count} cards) → dist/indexes/`,
   );
 }
 
-// Run when executed as CLI; when imported by tests, only export buildIndexArtifacts.
 const entry = process.argv[1] ?? "";
 if (entry.includes("build-indexes")) {
   main().catch((err: unknown) => {
