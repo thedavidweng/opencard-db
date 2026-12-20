@@ -259,4 +259,29 @@ describe("owned module conventions", () => {
       );
     }
   });
+
+  it("functions stay within the 90-line budget", async () => {
+    for (const mod of modules) {
+      const src = await readFile(new URL(`../../${mod}`, import.meta.url), "utf8");
+      const lines = src.split("\n");
+      for (let i = 0; i < lines.length; i++) {
+        if (!/(^|\s)(async\s+)?function\s|=>\s*\{\s*$/.test(lines[i])) continue;
+        let depth = 0;
+        let end = i;
+        let opened = false;
+        for (let j = i; j < lines.length; j++) {
+          depth += (lines[j].match(/\{/g) ?? []).length;
+          depth -= (lines[j].match(/\}/g) ?? []).length;
+          if (lines[j].includes("{")) opened = true;
+          end = j;
+          if (opened && depth <= 0) break;
+        }
+        assert.ok(
+          end - i + 1 <= 90,
+          `${mod}:${i + 1} function spans ${end - i + 1} lines > 90`,
+        );
+        i = end;
+      }
+    }
+  });
 });
