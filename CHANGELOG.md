@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.5.0](https://github.com/thedavidweng/opencard-db/compare/v0.4.5...v0.5.0) (2026-12-20)
+
+
+### Features
+
+* versioned catalog read-model artifacts + KV bulk upload ([#708](https://github.com/thedavidweng/opencard-db/issues/708)) ([39c5296](https://github.com/thedavidweng/opencard-db/commit/39c5296fcfca605ab01a2ed1c403da67b6c2cc9a))
+
+
+### Performance
+
+* index coverage matcher candidates ([#709](https://github.com/thedavidweng/opencard-db/issues/709)) ([2424f6e](https://github.com/thedavidweng/opencard-db/commit/2424f6ed4f46ab58e577ad09da57a79e766759fb))
+* **worker:** plan catalog queries against sharded artifacts ([#713](https://github.com/thedavidweng/opencard-db/issues/713)) ([24af81d](https://github.com/thedavidweng/opencard-db/commit/24af81d956d2336db749207e1d8759df2906c6b2))
+
 ## [0.4.5](https://github.com/thedavidweng/opencard-db/compare/v0.4.4...v0.4.5) (2026-12-09)
 
 
