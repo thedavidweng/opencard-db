@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.2](https://github.com/thedavidweng/opencard-db/compare/opencard-export-v0.4.1...opencard-export-v0.4.2) (2026-12-20)
+
+
+### Performance
+
+* candidate posting index for CLI card matcher ([#712](https://github.com/thedavidweng/opencard-db/issues/712)) ([2c0bb9e](https://github.com/thedavidweng/opencard-db/commit/2c0bb9ea49a7bfddf111a2555738078dfe55fca1))
+
 ## [0.4.1](https://github.com/thedavidweng/opencard-db/compare/opencard-export-v0.4.0...opencard-export-v0.4.1) (2026-10-22)
 
 
