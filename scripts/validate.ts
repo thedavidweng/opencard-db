@@ -11,7 +11,9 @@ const addFormats = addFormatsImport as unknown as typeof addFormatsImport.defaul
 import {
   expectedIdFromPath,
   loadAllCards,
+  loadIssuers,
   loadSchema,
+  repoRelative,
   repoRoot,
   type Card,
 } from "./lib.ts";
@@ -59,17 +61,17 @@ const SCRAPED_NAME_RE =
 
 export async function loadLintContext(): Promise<LintContext> {
   const root = repoRoot();
-  const issuersRaw = JSON.parse(
-    await readFile(path.join(root, "data/issuers.json"), "utf8"),
-  ) as { issuers: { id: string; aliases?: string[]; domains?: string[] }[] };
-  const tiersRaw = JSON.parse(
-    await readFile(path.join(root, "data/network-tiers.json"), "utf8"),
-  ) as { tiers: string[] };
+  const [issuers, tiersRaw] = await Promise.all([
+    loadIssuers(),
+    readFile(path.join(root, "data/network-tiers.json"), "utf8").then(
+      (raw) => JSON.parse(raw) as { tiers: string[] },
+    ),
+  ]);
 
-  const issuerIds = new Set(issuersRaw.issuers.map((i) => i.id));
+  const issuerIds = new Set(issuers.map((i) => i.id));
   const issuerAliases = new Map<string, string>();
   const issuerDomains = new Map<string, string[]>();
-  for (const i of issuersRaw.issuers) {
+  for (const i of issuers) {
     for (const a of i.aliases ?? []) issuerAliases.set(a, i.id);
     if (Array.isArray(i.domains) && i.domains.length > 0) {
       issuerDomains.set(
@@ -140,66 +142,61 @@ function tierProblem(tier: string, ctx: LintContext): string | null {
   return `network_tier "${tier}" is not in data/network-tiers.json — fix the tier, or extend the allowlist in the same PR if it is a real network package`;
 }
 
-/**
- * Semantic lints beyond ajv. Returns human-readable problems for one card.
- */
-export function lintCard(card: Card, ctx: LintContext): string[] {
-  const problems: string[] = [];
+function lintIssuer(card: Card, ctx: LintContext): string[] {
+  if (ctx.issuerIds.has(card.issuer_id)) return [];
+  const canonical = ctx.issuerAliases.get(card.issuer_id);
+  return [
+    canonical
+      ? `issuer_id "${card.issuer_id}" is a known alias — use canonical "${canonical}"`
+      : `issuer_id "${card.issuer_id}" is not in data/issuers.json — add the issuer there in this PR (id, name, aliases)`,
+  ];
+}
 
-  // Issuer registry
-  if (!ctx.issuerIds.has(card.issuer_id)) {
-    const canonical = ctx.issuerAliases.get(card.issuer_id);
-    problems.push(
-      canonical
-        ? `issuer_id "${card.issuer_id}" is a known alias — use canonical "${canonical}"`
-        : `issuer_id "${card.issuer_id}" is not in data/issuers.json — add the issuer there in this PR (id, name, aliases)`,
-    );
+function provenanceUrls(card: Card): { field: string; url: string }[] {
+  const provenance: { field: string; url: string }[] = [];
+  if (typeof card.official_url === "string") {
+    provenance.push({ field: "official_url", url: card.official_url });
   }
+  const sources = card.sources as unknown;
+  if (Array.isArray(sources)) {
+    sources.forEach((s, i) => {
+      if (typeof s === "string") {
+        provenance.push({ field: `sources[${i}]`, url: s });
+      }
+    });
+  }
+  return provenance;
+}
 
-  // Source-domain provenance allowlist (anti-fabrication). sources[] and
-  // official_url are the repo's provenance backbone, so an off-allowlist host
-  // is an ERROR: either the issuer registry is missing a legitimate new domain
-  // (add it to data/issuers.json in this PR) or the source is fabricated /
-  // points at the wrong issuer.
+function lintIssuerProvenance(card: Card, ctx: LintContext): string[] {
   const allowed = ctx.issuerDomains.get(card.issuer_id);
-  if (allowed && allowed.length > 0) {
-    const provenance: { field: string; url: string }[] = [];
-    if (typeof card.official_url === "string") {
-      provenance.push({ field: "official_url", url: card.official_url });
+  if (!allowed || allowed.length === 0) return [];
+  const problems: string[] = [];
+  for (const { field, url } of provenanceUrls(card)) {
+    const effective = unwrapArchiveUrl(url);
+    if (effective === null) {
+      problems.push(
+        `${field} is a malformed web.archive.org URL — use the full "https://web.archive.org/web/<timestamp>/<original-url>" form`,
+      );
+      continue;
     }
-    const sources = card.sources as unknown;
-    if (Array.isArray(sources)) {
-      sources.forEach((s, i) => {
-        if (typeof s === "string") {
-          provenance.push({ field: `sources[${i}]`, url: s });
-        }
-      });
+    let hostname: string;
+    try {
+      hostname = new URL(effective).hostname;
+    } catch {
+      continue;
     }
-    for (const { field, url } of provenance) {
-      // Archived official pages count as official: validate the inner URL.
-      const effective = unwrapArchiveUrl(url);
-      if (effective === null) {
-        problems.push(
-          `${field} is a malformed web.archive.org URL — use the full "https://web.archive.org/web/<timestamp>/<original-url>" form`,
-        );
-        continue;
-      }
-      let hostname: string;
-      try {
-        hostname = new URL(effective).hostname;
-      } catch {
-        // Malformed URL — the ajv "format": "uri" check already reports it.
-        continue;
-      }
-      if (!hostnameAllowed(hostname, allowed)) {
-        problems.push(
-          `${field} host "${hostname.toLowerCase()}" is not in the domain allowlist for issuer "${card.issuer_id}" (data/issuers.json → domains). If this is a legitimate issuer/co-brand source, add the domain to that issuer's "domains" in this same PR; otherwise the source may be fabricated or point at the wrong issuer.`,
-        );
-      }
+    if (!hostnameAllowed(hostname, allowed)) {
+      problems.push(
+        `${field} host "${hostname.toLowerCase()}" is not in the domain allowlist for issuer "${card.issuer_id}" (data/issuers.json → domains). If this is a legitimate issuer/co-brand source, add the domain to that issuer's "domains" in this same PR; otherwise the source may be fabricated or point at the wrong issuer.`,
+      );
     }
   }
+  return problems;
+}
 
-  // Tier allowlist (primary + additional networks)
+function lintNetworkTiers(card: Card, ctx: LintContext): string[] {
+  const problems: string[] = [];
   const tiers: string[] = [card.network_tier];
   const extra = card.additional_networks as
     | { network_tier: string }[]
@@ -209,26 +206,29 @@ export function lintCard(card: Card, ctx: LintContext): string[] {
     const p = tierProblem(t, ctx);
     if (p) problems.push(p);
   }
+  return problems;
+}
 
-  // Scraped page-title instead of a product name
-  if (SCRAPED_NAME_RE.test(card.name.trim())) {
-    problems.push(
-      `name "${card.name}" looks like a scraped page title, not a product name`,
-    );
-  }
+function lintProductName(card: Card): string[] {
+  if (!SCRAPED_NAME_RE.test(card.name.trim())) return [];
+  return [
+    `name "${card.name}" looks like a scraped page title, not a product name`,
+  ];
+}
 
-  // Rewards: placeholder categories, missing category rates, fraction encoding
-  const rewards = card.rewards as
-    | {
-        rate_type?: string;
-        structure?: string;
-        base_rate?: { points_per_dollar?: number | null };
-        categories?: {
-          label?: string;
-          points_per_dollar?: number | null;
-        }[];
-      }
-    | undefined;
+type RewardsForLint = {
+  rate_type?: string;
+  structure?: string;
+  base_rate?: { points_per_dollar?: number | null };
+  categories?: {
+    label?: string;
+    points_per_dollar?: number | null;
+  }[];
+};
+
+function lintRewards(card: Card): string[] {
+  const problems: string[] = [];
+  const rewards = card.rewards as RewardsForLint | undefined;
   for (const [i, cat] of (rewards?.categories ?? []).entries()) {
     const label = (cat.label ?? "").trim();
     if (PLACEHOLDER_LABEL_RE.test(label) || label.length === 0) {
@@ -255,8 +255,11 @@ export function lintCard(card: Card, ctx: LintContext): string[] {
       }
     }
   }
+  return problems;
+}
 
-  // Dates must not be in the future
+function lintDates(card: Card, ctx: LintContext): string[] {
+  const problems: string[] = [];
   const lastVerified = card.last_verified as string | undefined;
   if (lastVerified && lastVerified > ctx.today) {
     problems.push(`last_verified "${lastVerified}" is in the future`);
@@ -265,42 +268,46 @@ export function lintCard(card: Card, ctx: LintContext): string[] {
   if (asOf && asOf > ctx.today) {
     problems.push(`signup_bonus.as_of "${asOf}" is in the future`);
   }
+  return problems;
+}
 
-  // Fee currency must match the card's market
+function lintFeeCurrency(card: Card): string[] {
   const expectedCurrency = COUNTRY_CURRENCY[card.country];
   const feeCurrency = (card.annual_fee as { currency?: string } | undefined)
     ?.currency;
-  if (expectedCurrency && feeCurrency && feeCurrency !== expectedCurrency) {
-    problems.push(
-      `annual_fee.currency "${feeCurrency}" does not match country "${card.country}" (expected ${expectedCurrency})`,
-    );
+  if (!expectedCurrency || !feeCurrency || feeCurrency === expectedCurrency) {
+    return [];
   }
+  return [
+    `annual_fee.currency "${feeCurrency}" does not match country "${card.country}" (expected ${expectedCurrency})`,
+  ];
+}
 
-  // Lifecycle coherence
+function lintLifecycle(card: Card): string[] {
+  const problems: string[] = [];
   if (card.discontinued_date && card.status !== "discontinued") {
     problems.push(
       `discontinued_date set but status is "${card.status}" (expected "discontinued")`,
     );
   }
-
-  // secondary_sources are a lower-confidence tier for cards whose official
-  // pages are gone — active cards must stick to official (or archived) pages.
   const secondary = card.secondary_sources as unknown;
   if (Array.isArray(secondary) && secondary.length > 0 && card.status !== "discontinued") {
     problems.push(
       `secondary_sources are only permitted on discontinued cards — active cards must cite official pages in sources (use a web.archive.org snapshot of the official page if the live page moved)`,
     );
   }
+  return problems;
+}
 
-  // Art provenance coherence: provenance describes COMMITTED art.
-  const image = card.image as
-    | {
-        local_path?: string | null;
-        provenance?: { source?: string } | null;
-        history?: unknown[];
-      }
-    | null
-    | undefined;
+type ImageForLint = {
+  local_path?: string | null;
+  provenance?: { source?: string } | null;
+  history?: unknown[];
+} | null;
+
+function lintArt(card: Card): string[] {
+  const problems: string[] = [];
+  const image = card.image as ImageForLint | undefined;
   if (image?.provenance && !image.local_path) {
     problems.push(
       `image.provenance is set but image.local_path is null — provenance describes the committed art file; add the file (or drop the provenance block)`,
@@ -316,14 +323,16 @@ export function lintCard(card: Card, ctx: LintContext): string[] {
       }
     }
   }
-
   const imageUrl = cardImageUrl(card);
   if (imageUrl) {
     const imageUrlProblem = lintImageUrl(imageUrl);
     if (imageUrlProblem) problems.push(imageUrlProblem);
   }
+  return problems;
+}
 
-  // benefit.id uniqueness within the card
+function lintBenefitIds(card: Card): string[] {
+  const problems: string[] = [];
   const benefitIds = new Set<string>();
   for (const b of (card.benefits as { id?: string }[] | undefined) ?? []) {
     if (!b.id) continue;
@@ -332,6 +341,29 @@ export function lintCard(card: Card, ctx: LintContext): string[] {
     }
     benefitIds.add(b.id);
   }
+  return problems;
+}
+
+/**
+ * Semantic lints beyond ajv. Returns human-readable problems for one card.
+ */
+export function lintCard(card: Card, ctx: LintContext): string[] {
+  const problems: string[] = [];
+
+  problems.push(...lintIssuer(card, ctx));
+  problems.push(...lintIssuerProvenance(card, ctx));
+
+  problems.push(...lintNetworkTiers(card, ctx));
+  problems.push(...lintProductName(card));
+
+  problems.push(...lintRewards(card));
+
+  problems.push(...lintDates(card, ctx));
+  problems.push(...lintFeeCurrency(card));
+  problems.push(...lintLifecycle(card));
+
+  problems.push(...lintArt(card));
+  problems.push(...lintBenefitIds(card));
 
   return problems;
 }
@@ -346,13 +378,16 @@ function emit(file: string, message: string, errors: string[]): void {
 
 async function main(): Promise<void> {
   const root = repoRoot();
-  const schema = await loadSchema();
-  const ajv = new Ajv2020({ allErrors: true, strict: false });
-  addFormats(ajv);
-  const validate = ajv.compile(schema);
-  const ctx = await loadLintContext();
-
-  const loaded = await loadAllCards();
+  const validatePromise = loadSchema().then((schema) => {
+    const ajv = new Ajv2020({ allErrors: true, strict: false });
+    addFormats(ajv);
+    return ajv.compile(schema);
+  });
+  const [validate, ctx, loaded] = await Promise.all([
+    validatePromise,
+    loadLintContext(),
+    loadAllCards(),
+  ]);
   if (loaded.length === 0) {
     console.warn("warning: no card JSON files under data/");
   }
@@ -362,7 +397,7 @@ async function main(): Promise<void> {
   const allIds = new Set(loaded.map(({ card }) => card.id));
 
   for (const { file, card } of loaded) {
-    const rel = path.relative(root, file);
+    const rel = repoRelative(file);
 
     const ok = validate(card);
     if (!ok) {
@@ -419,11 +454,11 @@ async function main(): Promise<void> {
   for (const hit of shareHits) {
     const file = fileById.get(hit.id);
     if (!file) continue;
-    emit(path.relative(root, file), hit.message, errors);
+    emit(repoRelative(file), hit.message, errors);
   }
 
   for (const miss of findMissingArtFiles(loaded, root)) {
-    emit(path.relative(root, miss.file), miss.message, errors);
+    emit(repoRelative(miss.file), miss.message, errors);
   }
 
   if (errors.length) {

@@ -13,8 +13,7 @@
  * The core logic (`daysSince`, `findStaleCards`) is pure with an injectable
  * `today`, so it can be unit-tested without touching the clock or disk.
  */
-import path from "node:path";
-import { loadAllCards, repoRoot, type Card } from "./lib.ts";
+import { loadAllCards, repoRelative, type Card } from "./lib.ts";
 
 export type StaleCard = {
   id: string;
@@ -78,11 +77,10 @@ function parseStaleDays(raw: string | undefined): number {
 }
 
 async function main(): Promise<void> {
-  const root = repoRoot();
   const staleDays = parseStaleDays(process.env.STALE_DAYS);
   const loaded = await loadAllCards();
   const cards = loaded.map(({ file, card }) => ({
-    file: path.relative(root, file),
+    file: repoRelative(file),
     card,
   }));
   const stale = findStaleCards(cards, staleDays, new Date());

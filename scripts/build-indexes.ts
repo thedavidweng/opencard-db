@@ -83,6 +83,12 @@ export type IndexArtifacts = {
   catalog: CatalogArtifacts;
 };
 
+export type IndexArtifactsWithoutCatalog = Omit<IndexArtifacts, "catalog">;
+
+export type BuildIndexArtifactsOptions = {
+  includeCatalog?: boolean;
+};
+
 function pushIndex(
   map: Record<string, string[]>,
   key: string,
@@ -100,7 +106,20 @@ export async function prepareCards(): Promise<Card[]> {
     .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }
 
-export async function buildIndexArtifacts(): Promise<IndexArtifacts> {
+export async function buildIndexArtifacts(): Promise<IndexArtifacts>;
+export async function buildIndexArtifacts(options: {
+  includeCatalog?: true;
+}): Promise<IndexArtifacts>;
+export async function buildIndexArtifacts(options: {
+  includeCatalog: false;
+}): Promise<IndexArtifactsWithoutCatalog>;
+export async function buildIndexArtifacts(
+  options: BuildIndexArtifactsOptions,
+): Promise<IndexArtifacts | IndexArtifactsWithoutCatalog>;
+export async function buildIndexArtifacts(
+  options: BuildIndexArtifactsOptions = {},
+): Promise<IndexArtifacts | IndexArtifactsWithoutCatalog> {
+  const includeCatalog = options.includeCatalog ?? true;
   const cards = await prepareCards();
   const generatedAt = new Date().toISOString();
 
@@ -126,7 +145,7 @@ export async function buildIndexArtifacts(): Promise<IndexArtifacts> {
     pushIndex(byTier, card.network_tier, card.id);
   }
 
-  return {
+  const artifacts: IndexArtifactsWithoutCatalog = {
     meta: {
       schema_version: "1.0.0",
       card_count: cards.length,
@@ -140,6 +159,10 @@ export async function buildIndexArtifacts(): Promise<IndexArtifacts> {
     "index:issuer": byIssuer,
     "index:network": byNetwork,
     "index:network_tier": byTier,
+  };
+  if (!includeCatalog) return artifacts;
+  return {
+    ...artifacts,
     catalog: buildReadModel(cards, generatedAt),
   };
 }

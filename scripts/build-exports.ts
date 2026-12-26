@@ -128,7 +128,7 @@ export async function buildExports(): Promise<{
   cardCount: number;
   files: string[];
 }> {
-  const artifacts = await buildIndexArtifacts();
+  const artifacts = await buildIndexArtifacts({ includeCatalog: false });
   const cards = artifacts["cards:all"];
   const outDir = path.join(repoRoot(), "exports");
   await mkdir(outDir, { recursive: true });

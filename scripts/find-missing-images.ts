@@ -24,9 +24,7 @@
  *
  * Env: none. Pure read of data/ + data/issuers.json.
  */
-import { readFile } from "node:fs/promises";
-import path from "node:path";
-import { loadAllCards, repoRoot, type Card } from "./lib.ts";
+import { loadAllCards, loadIssuers, repoRelative, type Card } from "./lib.ts";
 
 type IssuerEntry = {
   issuer_id: string;
@@ -61,28 +59,12 @@ function hasImage(card: Card): boolean {
   return false;
 }
 
-async function loadIssuerNames(): Promise<Map<string, string>> {
-  const raw = await readFile(
-    path.join(repoRoot(), "data", "issuers.json"),
-    "utf8",
-  );
-  const data = JSON.parse(raw) as {
-    issuers: Array<{ id: string; name: string }>;
-  };
-  const map = new Map<string, string>();
-  for (const i of data.issuers) map.set(i.id, i.name);
-  return map;
-}
-
-function repoRelative(file: string): string {
-  const root = repoRoot();
-  const rel = path.relative(root, file);
-  return rel.split(path.sep).join("/");
-}
-
 export async function findMissingImageCards(): Promise<MissingImageReport> {
-  const all = await loadAllCards();
-  const issuerNames = await loadIssuerNames();
+  const [all, issuerRegistry] = await Promise.all([
+    loadAllCards(),
+    loadIssuers(),
+  ]);
+  const issuerNames = new Map(issuerRegistry.map((i) => [i.id, i.name]));
 
   const byIssuer = new Map<string, IssuerEntry>();
   let total = 0;
