@@ -79,7 +79,8 @@ export function truncate(s, max) {
   let w = 0;
   let out = '';
   for (const ch of clean) {
-    const cw = displayWidth(ch);
+    const cp = ch.codePointAt(0);
+    const cw = cp === 0 ? 0 : isWide(cp) ? 2 : 1;
     if (w + cw > max - 1) break;
     out += ch;
     w += cw;

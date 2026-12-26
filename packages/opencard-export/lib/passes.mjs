@@ -205,16 +205,6 @@ export function extractInfo(passJson) {
 }
 
 /**
- * Read a permission-preflight error for the Cards directory. Throws a typed
- * Error with `.code` set when access is denied so the CLI can show the FDA
- * guide. Resolves silently when the directory is readable.
- * @param {string} dir
- */
-export async function preflight(dir) {
-  await fs.readdir(dir); // throws EACCES/EPERM/ENOENT — caller inspects .code
-}
-
-/**
  * Scan a Cards directory and return a classified record per *.pkpass bundle.
  * Does NOT read pass *values* into the returned record beyond safe display
  * basics. Never copies PANs/tokens.
