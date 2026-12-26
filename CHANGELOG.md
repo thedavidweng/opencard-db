@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.1](https://github.com/thedavidweng/opencard-db/compare/v0.5.0...v0.5.1) (2026-12-26)
+
+
+### Performance
+
+* **scripts:** skip redundant export hashing and parallelize validation ([#717](https://github.com/thedavidweng/opencard-db/issues/717)) ([1460fae](https://github.com/thedavidweng/opencard-db/commit/1460fae47fd8d5dc3e5dc05d50a0022a4aebab30))
+* **site:** extract indexed search engine ([#718](https://github.com/thedavidweng/opencard-db/issues/718)) ([29f85f4](https://github.com/thedavidweng/opencard-db/commit/29f85f4f478aa9e16ba03b99ab8d613ca2f06dca))
+* **worker:** reduce catalog hot-path allocations ([#715](https://github.com/thedavidweng/opencard-db/issues/715)) ([3e77c7a](https://github.com/thedavidweng/opencard-db/commit/3e77c7af76b8aec9f422405f6a5ca655e2fc803c))
+
 ## [0.5.0](https://github.com/thedavidweng/opencard-db/compare/v0.4.5...v0.5.0) (2026-12-20)
 
 

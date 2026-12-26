@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.3](https://github.com/thedavidweng/opencard-db/compare/opencard-export-v0.4.2...opencard-export-v0.4.3) (2026-12-26)
+
+
+### Performance
+
+* **opencard-export:** deepen output and export paths ([#714](https://github.com/thedavidweng/opencard-db/issues/714)) ([18e0a69](https://github.com/thedavidweng/opencard-db/commit/18e0a6908024c0b8f8247bf2ec24e4d7d4a9c65f))
+
 ## [0.4.2](https://github.com/thedavidweng/opencard-db/compare/opencard-export-v0.4.1...opencard-export-v0.4.2) (2026-12-20)
 
 
