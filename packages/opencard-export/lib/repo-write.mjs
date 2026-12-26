@@ -71,10 +71,115 @@ export async function writeProvenanceToRepo(repoRoot, card, provenance) {
   return { written: true, path: file };
 }
 
+const EXPORT_CONCURRENCY = 8;
+
+function planExportRows(rows, targetDir) {
+  return rows.map((row, index) => {
+    const { rec, match } = row;
+    const exportable = !!(rec.exportable && rec.artAsset);
+    const baseName = exportable ? (match ? match.card.id : slugify(rec.name)) : null;
+    return {
+      row,
+      baseName,
+      // Rows that write the same primary PNG must stay serial so duplicate
+      // wallet entries overwrite copy + provenance in input order. Unrelated
+      // files are independent and can share the concurrency pool.
+      key: exportable ? path.resolve(targetDir, `${baseName}.png`) : `skip:${index}`,
+    };
+  });
+}
+
+async function mapBoundedByGroup(tasks, limit, worker) {
+  const results = new Array(tasks.length);
+  const groups = new Map();
+  tasks.forEach((task, index) => {
+    let group = groups.get(task.key);
+    if (!group) groups.set(task.key, (group = []));
+    group.push([task, index]);
+  });
+  const ordered = [...groups.values()];
+  let nextGroup = 0;
+  async function runGroups() {
+    while (nextGroup < ordered.length) {
+      const group = ordered[nextGroup];
+      nextGroup += 1;
+      for (const [task, index] of group) {
+        results[index] = await worker(task);
+      }
+    }
+  }
+  await Promise.all(
+    Array.from({ length: Math.min(limit, ordered.length) }, () => runGroups()),
+  );
+  return results;
+}
+
+async function exportOneRow({ row, baseName }, { repoRoot, targetDir, extraDir }) {
+  const { rec, match } = row;
+  if (!rec.exportable || !rec.artAsset) {
+    return {
+      name: rec.name,
+      exported: false,
+      reason: 'no extractable card-art asset (secure element)',
+    };
+  }
+  const destName = `${baseName}.png`;
+  const dest = path.join(targetDir, destName);
+  const src = path.join(rec.bundleDir, rec.artAsset);
+  try {
+    await fs.copyFile(src, dest);
+    if (extraDir) {
+      await fs.copyFile(src, path.join(extraDir, destName));
+    }
+    // Provenance block (only meaningful for a matched card: it anchors the
+    // sha into the DB card's art lineage).
+    let provenance = null;
+    if (match && row.localSha) {
+      provenance = buildProvenanceBlock({
+        sha256: row.localSha,
+        width: row.pngDims ? row.pngDims.width : null,
+        height: row.pngDims ? row.pngDims.height : null,
+        exportedAt: today(),
+      });
+    }
+    const result = {
+      name: rec.name,
+      issuer: rec.issuer,
+      dest,
+      exported: true,
+      matchedId: match ? match.card.id : null,
+      sameArt: !!(row.art && row.art.sameArt),
+      localSha: row.localSha,
+      provenance,
+    };
+    // --repo mode: write the provenance block straight into the matched
+    // card's JSON (surgical: only image.provenance, plus image.local_path
+    // when absent so the card stays validation-coherent — provenance
+    // describes a committed art file). Refuse if the card JSON is missing.
+    // Skipped when the database already carries this exact art: rewriting
+    // identical provenance contributes nothing and could clobber an
+    // alternate-sha anchor.
+    if (repoRoot && match && provenance && !(row.art && row.art.sameArt)) {
+      try {
+        result.repoWrite = await writeProvenanceToRepo(repoRoot, match.card, provenance);
+      } catch (e) {
+        result.repoWrite = { written: false, reason: e.message };
+      }
+    }
+    return result;
+  } catch (e) {
+    return {
+      name: rec.name,
+      exported: false,
+      reason: `copy failed: ${e.code || e.message}`,
+    };
+  }
+}
+
 /**
  * Copy each exportable row's art PNG into the export target(s) and, in --repo
  * mode, write the provenance block into the matched card's JSON. Returns one
- * result object per row (exported or skipped, with a reason).
+ * result object per row (exported or skipped, with a reason), in input order.
  */
 export async function exportArt(rows, { repoRoot, exportDir }) {
   // PNGs that will go into a PR must land in images/ so CI can convert
@@ -88,71 +193,10 @@ export async function exportArt(rows, { repoRoot, exportDir }) {
   await fs.mkdir(targetDir, { recursive: true });
   if (extraDir) await fs.mkdir(extraDir, { recursive: true });
 
-  const exportResults = [];
-  for (const row of rows) {
-    const { rec, match } = row;
-    if (!rec.exportable || !rec.artAsset) {
-      exportResults.push({
-        name: rec.name,
-        exported: false,
-        reason: 'no extractable card-art asset (secure element)',
-      });
-      continue;
-    }
-    const baseName = match ? match.card.id : slugify(rec.name);
-    const destName = `${baseName}.png`;
-    const dest = path.join(targetDir, destName);
-    const src = path.join(rec.bundleDir, rec.artAsset);
-    try {
-      await fs.copyFile(src, dest);
-      if (extraDir) {
-        await fs.copyFile(src, path.join(extraDir, destName));
-      }
-      // Provenance block (only meaningful for a matched card: it anchors the
-      // sha into the DB card's art lineage).
-      let provenance = null;
-      if (match && row.localSha) {
-        provenance = buildProvenanceBlock({
-          sha256: row.localSha,
-          width: row.pngDims ? row.pngDims.width : null,
-          height: row.pngDims ? row.pngDims.height : null,
-          exportedAt: today(),
-        });
-      }
-      const result = {
-        name: rec.name,
-        issuer: rec.issuer,
-        dest,
-        exported: true,
-        matchedId: match ? match.card.id : null,
-        sameArt: !!(row.art && row.art.sameArt),
-        localSha: row.localSha,
-        provenance,
-      };
-      // --repo mode: write the provenance block straight into the matched
-      // card's JSON (surgical: only image.provenance, plus image.local_path
-      // when absent so the card stays validation-coherent — provenance
-      // describes a committed art file). Refuse if the card JSON is missing.
-      // Skipped when the database already carries this exact art: rewriting
-      // identical provenance contributes nothing and could clobber an
-      // alternate-sha anchor.
-      if (repoRoot && match && provenance && !(row.art && row.art.sameArt)) {
-        try {
-          result.repoWrite = await writeProvenanceToRepo(repoRoot, match.card, provenance);
-        } catch (e) {
-          result.repoWrite = { written: false, reason: e.message };
-        }
-      }
-      exportResults.push(result);
-    } catch (e) {
-      exportResults.push({
-        name: rec.name,
-        exported: false,
-        reason: `copy failed: ${e.code || e.message}`,
-      });
-    }
-  }
-  return exportResults;
+  const tasks = planExportRows(rows, targetDir);
+  return mapBoundedByGroup(tasks, EXPORT_CONCURRENCY, (task) =>
+    exportOneRow(task, { repoRoot, targetDir, extraDir }),
+  );
 }
 
 /**
@@ -164,8 +208,12 @@ export async function buildContribution(exportResults, { repoRoot, db }) {
     (r) => r.exported && r.matchedId && r.repoWrite && r.repoWrite.written && !r.sameArt,
   );
   if (contributed.length === 0) return null;
+  const cardsById = new Map();
+  for (const card of db.cards) {
+    if (!cardsById.has(card.id)) cardsById.set(card.id, card);
+  }
   const prCards = contributed.map(
-    (r) => db.cards.find((c) => c.id === r.matchedId) || { id: r.matchedId },
+    (r) => cardsById.get(r.matchedId) || { id: r.matchedId },
   );
   const spec = buildArtPr(prCards, today());
   const files = [];
