@@ -1,11 +1,6 @@
 /* OpenCard DB site: live meta, client-side card search, copy buttons.
- * Data:
- *   - meta:    Worker /v1/meta (CORS *, 5 min cache). The browser's own
- *              User-Agent satisfies the official instance's client-id rule.
- *   - version: jsDelivr's resolver for the latest tag.
- *   - search:  exports/cards-all.json from jsDelivr @main (purged on every
- *              deploy), searched in the browser: instant, and it never
- *              touches the API's per-IP rate limit while someone types.
+ * Search reads the jsDelivr catalog in the browser: instant, and it never
+ * touches the API's per-IP rate limit while someone types.
  */
 (function () {
   "use strict";
@@ -15,27 +10,18 @@
   var CARDS_URL = "https://cdn.jsdelivr.net/gh/" + REPO + "@main/exports/cards-all.json";
   var VERSION_URL = "https://data.jsdelivr.com/v1/packages/gh/" + REPO + "/resolved?specifier=latest";
   var PAGE = 20;
-
-  var NETWORKS = { visa: "Visa", mastercard: "Mastercard", amex: "American Express", discover: "Discover", unionpay: "UnionPay", other: "Other network" };
-  var TIERS = { classic: "Classic", standard: "Standard", traditional: "Traditional", signature: "Signature", infinite: "Infinite", platinum: "Platinum", world: "World", world_elite: "World Elite", world_legend: "World Legend", diamond: "Diamond", infinite_privilege: "Infinite Privilege", gold: "Gold" };
-  // Common abbreviations by network and tier ("*" means any tier). Keep in step
-  // with SEARCH_ALIASES and TIER_ALIASES in worker/src/search.ts.
-  var ALIASES = {
-    mastercard: { world_elite: ["wemc", "wem"], world: ["wmc"], world_legend: ["wlmc"] },
-    visa: { infinite: ["vi"], infinite_privilege: ["vip"], signature: ["vs"] },
-    amex: { "*": ["amex"] }
-  };
-  var TIER_ALIASES = { platinum: ["plat"] };
-  var COUNTRIES = { us: "United States", ca: "Canada", cn: "China" };
+  var Search = window.OpenCardSearch;
+  var NETWORKS = Search.NETWORKS, TIERS = Search.TIERS, COUNTRIES = Search.COUNTRIES, STATUS = Search.STATUS;
+  var money = Search.money, fee = Search.fee, isNum = Search.isNum, text = Search.text, pct = Search.pct;
+  var longDate = Search.longDate, period = Search.period, rate = Search.rate, linkText = Search.linkText, bonusAmount = Search.bonusAmount;
+  var aprRange = Search.aprRange, amountPeriod = Search.amountPeriod, listCountries = Search.listCountries, tierName = Search.tierName;
   var COUNTRY_SHORT = { us: "US", ca: "Canada", cn: "China" };
-  var STATUS = { active: "Active", discontinued: "Discontinued", invite_only: "Invite only", unknown: "Status unknown" };
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function el(tag, cls, text) {
     var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text != null) n.textContent = text;
+    if (cls) n.className = cls; if (text != null) n.textContent = text;
     return n;
   }
   function getJSON(url) {
@@ -46,42 +32,26 @@
   }
 
   /* ---------- Live meta ---------- */
-
   var meta = { count: null, countries: null, version: null, built: null };
-
-  function order(c) { var i = ["us", "ca", "cn"].indexOf(c); return i < 0 ? 99 : i; }
-
-  function listCountries(codes) {
-    var names = codes.slice().sort(function (a, b) { return order(a) - order(b); }).map(function (c) {
-      return c === "us" ? "the US" : (COUNTRIES[c] || c.toUpperCase());
-    });
-    if (names.length < 2) return names.join("");
-    return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
-  }
-
   function renderMeta() {
     if (meta.version) {
       $all('[data-live="tag"]').forEach(function (n) { n.textContent = "v" + meta.version; });
       $all('[data-live="version"]').forEach(function (n) {
         n.textContent = "v" + meta.version;
-        n.setAttribute("aria-label", "Latest release, v" + meta.version);
-        n.hidden = false;
+        n.setAttribute("aria-label", "Latest release, v" + meta.version); n.hidden = false;
       });
     }
     if (meta.count != null) {
       var facts = meta.count.toLocaleString("en-US") + " cards" +
         (meta.countries && meta.countries.length ? " from " + listCountries(meta.countries) : "");
       $all('[data-live="facts"]').forEach(function (n) {
-        n.textContent = (meta.version ? "The latest release is v" + meta.version + ". " : "") + "The catalog holds " + facts + ".";
-        n.hidden = false;
+        n.textContent = (meta.version ? "The latest release is v" + meta.version + ". " : "") + "The catalog holds " + facts + "."; n.hidden = false;
       });
     }
     if (meta.built) {
       var d = new Date(meta.built);
       if (!isNaN(d)) {
-        $all('[data-live="built"]').forEach(function (n) {
-          n.textContent = "Catalog built " + d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) + ".";
-        });
+        $all('[data-live="built"]').forEach(function (n) { n.textContent = "Catalog built " + d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) + "."; });
       }
     }
     if (meta.count != null && input) {
@@ -106,50 +76,19 @@
   }
 
   /* ---------- Search ---------- */
-
   var input = $("#q");
   var list = $("#results");
   var more = $("#results-more");
   var status = $("#search-status");
   var examples = $("#examples");
 
-  var cards = null;      // [{card, hay, name, issuer}]
+  var engine = null;     // OpenCardSearch.createIndex result
+  var cards = null;      // engine.entries
   var loading = null;    // Promise
   var loadError = false;
   var lastQuery = "";
   var shown = PAGE;
   var timer = 0;
-
-  function norm(s) {
-    return String(s == null ? "" : s)
-      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .replace(/[®™©]/g, "")
-      .replace(/[^\p{L}\p{N}]+/gu, " ")
-      .trim();
-  }
-
-  function aliases(card) {
-    var byNetwork = ALIASES[card.network] || {};
-    return [].concat(byNetwork["*"] || [], byNetwork[card.network_tier] || [], TIER_ALIASES[card.network_tier] || []);
-  }
-
-  function index(card) {
-    var tier = card.network_tier && card.network_tier !== "none" ? TIERS[card.network_tier] || card.network_tier : "";
-    var fields = {
-      name: norm(card.name),
-      issuer: norm([card.issuer, card.issuer_id].join(" ")),
-      other: norm([
-        NETWORKS[card.network] || card.network, card.network, tier,
-        card.country, COUNTRIES[card.country], card.country === "us" ? "usa" : "",
-        card.id, STATUS[card.status], card.segment, card.type,
-        card.rewards && card.rewards.currency_label,
-        aliases(card).join(" "),
-        card.localized_names ? Object.keys(card.localized_names).map(function (k) { return card.localized_names[k]; }).join(" ") : ""
-      ].join(" "))
-    };
-    return { card: card, f: fields, words: (" " + fields.name + " " + fields.issuer + " " + fields.other + " ") };
-  }
 
   function loadCards() {
     if (cards) return Promise.resolve(cards);
@@ -157,7 +96,8 @@
     loadError = false;
     loading = getJSON(CARDS_URL).then(function (data) {
       if (!Array.isArray(data)) throw new Error("Unexpected catalog format");
-      cards = data.map(index);
+      engine = Search.createIndex(data);
+      cards = engine.entries;
       return cards;
     }).catch(function (e) {
       loadError = true;
@@ -166,102 +106,43 @@
     return loading;
   }
 
-  function hasWordPrefix(text, token) {
-    return (" " + text).indexOf(" " + token) !== -1;
-  }
-
-  function score(entry, tokens, phrase) {
-    var total = 0;
-    for (var i = 0; i < tokens.length; i++) {
-      var t = tokens[i];
-      if (hasWordPrefix(entry.f.name, t)) total += 10;
-      else if (hasWordPrefix(entry.f.issuer, t)) total += 6;
-      else if (hasWordPrefix(entry.f.other, t)) total += 3;
-      else if ((t.length >= 3 || /[^\x00-\x7f]/.test(t)) && entry.words.indexOf(t) !== -1) total += /[^\x00-\x7f]/.test(t) ? 8 : 1;
-      else return 0;
-    }
-    if (entry.f.name.indexOf(phrase) === 0) total += 12;
-    else if (hasWordPrefix(entry.f.name, phrase)) total += 6;
-    if (entry.card.status === "active") total += 2;
-    return total;
-  }
-
-  function search(q) {
-    var phrase = norm(q);
-    if (!phrase) return [];
-    var tokens = phrase.split(" ");
-    var out = [];
-    for (var i = 0; i < cards.length; i++) {
-      var s = score(cards[i], tokens, phrase);
-      if (s > 0) out.push({ s: s, e: cards[i] });
-    }
-    out.sort(function (a, b) { return b.s - a.s || a.e.card.name.localeCompare(b.e.card.name); });
-    return out.map(function (x) { return x.e.card; });
-  }
-
-  function fee(card) {
-    var f = card.annual_fee;
-    if (!f || typeof f.amount !== "number") return "Annual fee not listed";
-    var fmt = function (n) {
-      try {
-        return new Intl.NumberFormat("en-US", { style: "currency", currency: f.currency || "USD", minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(n);
-      } catch (e) { return n + " " + (f.currency || ""); }
-    };
-    if (f.amount === 0) return fmt(0) + " annual fee";
-    var s = fmt(f.amount) + " annual fee";
-    if (f.first_year === 0) s += ", " + fmt(0) + " in the first year";
-    return s;
-  }
-
   function jsonURL(id) { return API + "/v1/cards/" + encodeURIComponent(id); }
-
   function cardURL(id) {
     var u = new URL(location.href);
     if (id) u.searchParams.set("card", id); else u.searchParams.delete("card");
     u.hash = "";
     return u.pathname + u.search;
   }
-
   function sourcePath(card) {
     var slug = card.id.indexOf(card.country + "-") === 0 ? card.id.slice(card.country.length + 1) : card.id;
     return "https://github.com/" + REPO + "/blob/main/data/" + card.country + "/" + slug + ".json";
   }
 
-  function placeholder(card) {
-    var ph = el("div", "ph");
-    ph.appendChild(el("span", null, card.network && card.network !== "other" ? (NETWORKS[card.network] || "") : ""));
-    return ph;
-  }
-
-  function art(card) {
-    var box = el("div", "art");
-    var url = card.image && typeof card.image.url === "string" ? card.image.url : "";
-    // The API substitutes a generic placeholder for cards with no art; the
-    // static export leaves url null. Treat both the same.
-    if (!url || /\/v1\/assets\/default-card\./.test(url)) {
-      box.appendChild(placeholder(card));
-      return box;
+  function renderCardArt(card, opts) {
+    var modal = !!(opts && opts.modal);
+    var box = el("div", modal ? "cm-art" : "art"), url = card.image && typeof card.image.url === "string" ? card.image.url : "", ph = el("div", modal ? "cm-ph" : "ph");
+    var network = card.network && card.network !== "other" ? NETWORKS[card.network] || "" : "";
+    if (!modal || network) ph.appendChild(el("span", null, network));
+    // The API substitutes a generic placeholder for missing art; the static export leaves url null.
+    if (url && !/\/v1\/assets\/default-card\./.test(url)) {
+      var img = new Image();
+      img.alt = modal ? card.name + " card art" : "";
+      if (!modal) img.loading = "lazy";
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+      img.width = modal ? 304 : 152; img.height = modal ? 192 : 96;
+      img.onload = function () { img.className = "loaded"; };
+      img.onerror = function () { img.remove(); };
+      img.src = url;
+      box.appendChild(img);
     }
-    var img = new Image();
-    img.alt = "";
-    img.loading = "lazy";
-    img.decoding = "async";
-    img.referrerPolicy = "no-referrer";
-    img.width = 152; img.height = 96;
-    img.onload = function () { img.className = "loaded"; };
-    img.onerror = function () { img.remove(); };
-    img.src = url;
-    box.appendChild(img);
-    box.appendChild(placeholder(card)); // shown until the image loads, or if it fails
+    box.appendChild(ph);
     return box;
   }
 
   function row(card) {
-    var li = el("li", "result");
-    li.appendChild(art(card));
-
-    var main = el("div", "r-main");
-    var name = el("a", "r-name", card.name);
+    var li = el("li", "result"), main = el("div", "r-main"), name = el("a", "r-name", card.name);
+    li.appendChild(renderCardArt(card));
     name.href = cardURL(card.id);
     name.setAttribute("aria-describedby", "m-" + card.id);
     name.setAttribute("aria-haspopup", "dialog");
@@ -272,10 +153,9 @@
       openCard(card, true);
     });
     main.appendChild(name);
-
     var m = el("div", "r-meta");
     m.id = "m-" + card.id;
-    var tier = card.network_tier && card.network_tier !== "none" ? TIERS[card.network_tier] || card.network_tier : "";
+    var tier = tierName(card);
     m.appendChild(el("span", null, [card.issuer, COUNTRY_SHORT[card.country] || card.country.toUpperCase()].join(" · ")));
     m.appendChild(el("span", null, [NETWORKS[card.network] || card.network, tier].filter(Boolean).join(" ")));
     m.appendChild(el("span", null, fee(card)));
@@ -283,12 +163,9 @@
     if (card.status !== "active") m.appendChild(el("span", "status", STATUS[card.status] || card.status));
     main.appendChild(m);
     li.appendChild(main);
-
-    var links = el("div", "r-links");
-    var a1 = el("a", null, "JSON");
+    var links = el("div", "r-links"), a1 = el("a", null, "JSON"), a2 = el("a", null, "Source");
     a1.href = jsonURL(card.id); a1.target = "_blank"; a1.rel = "noopener";
     a1.setAttribute("aria-label", "API JSON for " + card.name);
-    var a2 = el("a", null, "Source");
     a2.href = sourcePath(card); a2.target = "_blank"; a2.rel = "noopener";
     a2.setAttribute("aria-label", "Source file for " + card.name + " on GitHub");
     links.appendChild(a1);
@@ -317,7 +194,6 @@
     list.hidden = false;
     more.hidden = true;
   }
-
   function showMessage(html) {
     list.textContent = "";
     var li = el("li", "empty");
@@ -342,7 +218,6 @@
     f.appendChild(p1); f.appendChild(p2);
     showMessage(f);
   }
-
   function errorState() {
     var f = document.createDocumentFragment();
     f.appendChild(el("p", null, "The catalog couldn\u2019t be loaded. Check your connection and try again."));
@@ -355,7 +230,7 @@
   }
 
   function render(q) {
-    var res = search(q);
+    var res = engine.search(q);
     if (!res.length) {
       noResults(q.trim());
       setStatus("0 cards", true);
@@ -382,11 +257,8 @@
       });
       more.appendChild(b);
       more.hidden = false;
-    } else {
-      more.hidden = true;
-    }
+    } else more.hidden = true;
   }
-
   function syncURL(q) {
     try {
       var u = new URL(location.href);
@@ -414,9 +286,7 @@
     setStatus("Loading catalog\u2026");
     loadCards().then(function () {
       if (input.value === q) render(q);
-    }).catch(function () {
-      if (input.value === q) errorState();
-    });
+    }).catch(function () { if (input.value === q) errorState(); });
   }
 
   function schedule() {
@@ -425,9 +295,7 @@
     // debounce only coalesces bursts of keystrokes.
     timer = setTimeout(run, cards ? 60 : 120);
   }
-
   function rowLinks() { return $all(".result:not(.skeleton) .r-name", list); }
-
   function focusRow(i) {
     var links = rowLinks();
     if (!links.length) return;
@@ -455,7 +323,6 @@
         if (input.value) { input.value = ""; run(); } else { input.blur(); }
       }
     });
-
     list.addEventListener("keydown", function (e) {
       var links = rowLinks();
       var i = links.indexOf(document.activeElement);
@@ -472,7 +339,6 @@
     more.addEventListener("keydown", function (e) {
       if (e.key === "ArrowUp") { e.preventDefault(); focusRow(rowLinks().length - 1); }
     });
-
     $all("a[data-q]", examples).forEach(function (b) {
       b.addEventListener("click", function (e) {
         e.preventDefault();
@@ -481,7 +347,6 @@
         run();
       });
     });
-
     document.addEventListener("keydown", function (e) {
       var t = e.target;
       var typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
@@ -492,7 +357,6 @@
         input.select();
       }
     });
-
     var initial = "";
     try { initial = new URLSearchParams(location.search).get("q") || ""; } catch (e) {}
     if (initial) { input.value = initial; run(); }
@@ -505,60 +369,12 @@
   }
 
   /* ---------- Card details ---------- */
-
   var modal = $("#card-modal");
   var modalBody = modal && $(".cm-body", modal);
   var opener = null;
   var baseTitle = document.title;
   var pressedBackdrop = false;
-
   var CREDIT = { excellent: "Excellent", good_to_excellent: "Good to excellent", good: "Good", fair: "Fair", limited: "Limited or no credit history" };
-  var PERIODS = {
-    month: "a month", monthly: "a month", quarter: "a quarter", calendar_quarter: "a calendar quarter",
-    year: "a year", calendar_year: "a calendar year", billing_cycle: "a billing cycle",
-    anniversary_year: "an account year", account_year: "an account year", per_account_year: "an account year",
-    account_anniversary_year: "an account year", first_6_months: "in the first 6 months"
-  };
-
-  function money(n, currency) {
-    try {
-      return new Intl.NumberFormat("en-US", { style: "currency", currency: currency || "USD", minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(n);
-    } catch (e) { return n.toLocaleString("en-US") + " " + (currency || ""); }
-  }
-  function isNum(n) { return typeof n === "number" && isFinite(n); }
-  function text(s) { return typeof s === "string" && s.trim() ? s.trim() : ""; }
-  function pct(n) { return (+n.toFixed(2)).toString() + "%"; }
-
-  function longDate(s) {
-    if (!text(s)) return "";
-    var d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(s) ? s + "T00:00:00Z" : s);
-    return isNaN(d) ? s : d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
-  }
-
-  function period(p) {
-    p = text(p);
-    if (!p) return "";
-    var head = p.split(",")[0].trim();
-    if (PERIODS[head]) return PERIODS[head] + p.slice(head.length);
-    if (PERIODS[p]) return PERIODS[p];
-    return /^(every|per|in|a|an|each)\b/i.test(p) ? p : "per " + p.replace(/_/g, " ");
-  }
-
-  function rate(n, rewards) {
-    if (!isNum(n)) return "";
-    var t = rewards.rate_type;
-    var cash = t === "cashback_percent" || (!t && /cash/i.test(rewards.currency || ""));
-    return cash ? pct(n) : (+n.toFixed(2)) + "x";
-  }
-
-  function linkText(url) {
-    try {
-      var u = new URL(url);
-      var path = u.pathname.replace(/\/$/, "");
-      var s = u.hostname.replace(/^www\./, "") + path;
-      return s.length > 64 ? s.slice(0, 61) + "\u2026" : s;
-    } catch (e) { return url; }
-  }
 
   function extLink(url, label) {
     if (!/^https?:\/\//i.test(url || "")) return null;
@@ -566,56 +382,19 @@
     a.href = url; a.target = "_blank"; a.rel = "noopener";
     return a;
   }
-
   function note(s) { return text(s) ? el("p", "cm-note", text(s)) : null; }
 
-  function bonusAmount(b) {
-    if (!isNum(b.amount)) return "";
-    var unit = text(b.unit);
-    if (!unit || unit === "other") return "";
-    var code = unit.match(/(^|[\s_])(usd|cad|cny)(?=$|[\s_])/i);
-    if (code) {
-      var rest = unit.replace(code[0], " ").replace(/_/g, " ").replace(/\s+/g, " ").trim();
-      return money(b.amount, code[2].toUpperCase()) + (rest ? " " + rest.toLowerCase() : "");
-    }
-    return b.amount.toLocaleString("en-US") + " " + unit.replace(/_/g, " ");
-  }
-
-  function cardArt(card) {
-    var box = el("div", "cm-art");
-    var url = card.image && typeof card.image.url === "string" ? card.image.url : "";
-    var ph = el("div", "cm-ph");
-    if (card.network && card.network !== "other" && NETWORKS[card.network]) ph.appendChild(el("span", null, NETWORKS[card.network]));
-    if (url && !/\/v1\/assets\/default-card\./.test(url)) {
-      var img = new Image();
-      img.alt = card.name + " card art";
-      img.decoding = "async";
-      img.referrerPolicy = "no-referrer";
-      img.width = 304; img.height = 192;
-      img.onload = function () { img.className = "loaded"; };
-      img.onerror = function () { img.remove(); };
-      img.src = url;
-      box.appendChild(img);
-    }
-    box.appendChild(ph);
-    return box;
-  }
-
   function details(card) {
-    var frag = document.createDocumentFragment();
-    var head = el("header", "cm-head");
-    head.appendChild(cardArt(card));
-    var titles = el("div", "cm-titles");
+    var frag = document.createDocumentFragment(), head = el("header", "cm-head"), titles = el("div", "cm-titles");
+    head.appendChild(renderCardArt(card, { modal: true }));
     var h = el("h2", null, card.name);
-    h.id = "cm-title";
-    h.tabIndex = -1;
-    titles.appendChild(h);
+    h.id = "cm-title"; h.tabIndex = -1; titles.appendChild(h);
     var names = card.localized_names || {};
     Object.keys(names).forEach(function (lang) {
       var n = text(names[lang]);
       if (n && n !== card.name) { var p = el("p", "cm-alt", n); p.lang = lang; titles.appendChild(p); }
     });
-    var tier = card.network_tier && card.network_tier !== "none" ? TIERS[card.network_tier] || card.network_tier : "";
+    var tier = tierName(card);
     var network = [NETWORKS[card.network] || card.network, tier].filter(Boolean).join(" ");
     var sub = [card.issuer, network === card.issuer ? "" : network, COUNTRIES[card.country] || (card.country || "").toUpperCase()].filter(Boolean);
     var subLine = el("p", "cm-sub");
@@ -631,29 +410,26 @@
     function add(label, parts) {
       parts = parts.filter(Boolean);
       if (!parts.length) return;
-      var row = el("div");
+      var row = el("div"), dd = el("dd");
       row.appendChild(el("dt", null, label));
-      var dd = el("dd");
       parts.forEach(function (p) { dd.appendChild(typeof p === "string" ? el("p", null, p) : p); });
-      row.appendChild(dd);
-      dl.appendChild(row);
+      row.appendChild(dd); dl.appendChild(row);
     }
 
     if (card.status && card.status !== "active") {
       var st = [STATUS[card.status] || card.status];
       if (text(card.discontinued_date)) st.push(note("Discontinued " + longDate(card.discontinued_date) + "."));
       if (text(card.replaced_by)) {
-        var next = cards && cards.filter(function (e) { return e.card.id === card.replaced_by; })[0];
+        var next = engine && engine.cardsById.get(card.replaced_by);
         var p = el("p", "cm-note", "Replaced by ");
-        var a = el("a", null, next ? next.card.name : card.replaced_by);
+        var a = el("a", null, next ? next.name : card.replaced_by);
         a.href = cardURL(card.replaced_by);
-        if (next) a.addEventListener("click", function (e) { if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); openCard(next.card, true); } });
+        if (next) a.addEventListener("click", function (e) { if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); openCard(next, true); } });
         p.appendChild(a); p.appendChild(document.createTextNode("."));
         st.push(p);
       }
       add("Status", st);
     }
-
     var f = card.annual_fee;
     if (f && isNum(f.amount)) {
       var cur = f.currency || "USD";
@@ -663,19 +439,12 @@
       add("Annual fee", feeParts);
     }
 
-    function aprRange(r) {
-      if (!r || (!isNum(r.min) && !isNum(r.max))) return "";
-      var s = isNum(r.min) && isNum(r.max) ? (r.min === r.max ? pct(r.min) : pct(r.min) + " to " + pct(r.max)) : isNum(r.min) ? "From " + pct(r.min) : "Up to " + pct(r.max);
-      return s + (r.type === "variable" ? " variable" : r.type === "fixed" ? " fixed" : "");
-    }
     var apr = card.apr || {};
     var buy = aprRange(apr.purchase), cash = aprRange(apr.cash_advance);
     if (buy) add("Purchase APR", [buy, cash ? null : note(apr.notes)]);
     if (cash) add("Cash advance APR", [cash, note(apr.notes)]);
-
     var fx = card.fx_fee;
     if (fx && isNum(fx.percent)) add("Foreign transaction fee", [fx.percent === 0 ? "None" : pct(fx.percent), fx.percent === 0 ? null : note(fx.notes)]);
-
     var r = card.rewards;
     if (r) {
       var cats = Array.isArray(r.categories) ? r.categories.filter(function (c) { return c && text(c.label); }) : [];
@@ -683,15 +452,13 @@
       if (cats.length || base) {
         var ul = el("ul", "cm-rates");
         var item = function (rt, label, cap) {
-          var li = el("li");
+          var li = el("li"), t = el("span", null, label);
           li.appendChild(el("span", "cm-rate", rt || ""));
-          var t = el("span", null, label);
           if (cap) t.appendChild(el("span", "cm-cap", cap));
-          li.appendChild(t);
-          ul.appendChild(li);
+          li.appendChild(t); ul.appendChild(li);
         };
         cats.forEach(function (c) {
-          var cap = c.cap && isNum(c.cap.amount) ? "Up to " + money(c.cap.amount, c.cap.currency || (card.annual_fee && card.annual_fee.currency)) + (period(c.cap.period) ? " " + period(c.cap.period) : "") : "";
+          var cap = c.cap && isNum(c.cap.amount) ? amountPeriod(c.cap.amount, c.cap.currency || (card.annual_fee && card.annual_fee.currency), c.cap.period) : "";
           item(rate(c.points_per_dollar, r), c.label, cap);
         });
         if (base) item(base, cats.length ? "Everything else" : "All purchases", "");
@@ -708,7 +475,6 @@
       var spend = !desc && isNum(b.spend_required) ? note("After " + money(b.spend_required, b.spend_currency) + " in purchases" + (isNum(b.months) ? " within " + b.months + " months." : ".")) : null;
       if (amt || desc) add("Signup bonus", [amt, amt ? note(desc) : desc, spend, text(b.as_of) ? note("As of " + longDate(b.as_of) + ".") : null]);
     }
-
     var list = function (items) {
       if (!items.length) return null;
       var ul = el("ul", "cm-list");
@@ -725,7 +491,7 @@
 
     var tp = card.travel_perks || {};
     var perks = [];
-    var credit = function (c) { return c && isNum(c.amount) ? "Up to " + money(c.amount, c.currency) + (text(c.period) ? " " + period(c.period) : "") : ""; };
+    var credit = function (c) { return c && isNum(c.amount) ? amountPeriod(c.amount, c.currency, c.period) : ""; };
     if (tp.lounge_access && (text(tp.lounge_access.program) || text(tp.lounge_access.notes))) {
       var visits = isNum(tp.lounge_access.visits_per_year) ? tp.lounge_access.visits_per_year + " visits a year" : "";
       perks.push(["Lounge access", [text(tp.lounge_access.program), visits, text(tp.lounge_access.notes)].filter(Boolean).join(". ").replace(/\.\./g, ".")]);
@@ -739,12 +505,9 @@
       if (text(o) && !(fx && fx.percent === 0 && /^no foreign transaction fees?\.?$/i.test(o.trim()))) perks.push([o.trim(), ""]);
     });
     add("Travel", [list(perks)]);
-
     var cr = card.credit_required;
     if (cr && (CREDIT[cr.score_band] || text(cr.notes))) add("Credit required", [CREDIT[cr.score_band] || null, CREDIT[cr.score_band] ? note(cr.notes) : text(cr.notes)]);
-
     add("Notes", [text(card.notes)]);
-
     var src = (Array.isArray(card.sources) ? card.sources : []).map(function (u) { return extLink(u); }).filter(Boolean);
     if (src.length) {
       var sl = el("ul", "cm-links");
@@ -764,7 +527,6 @@
   }
 
   function depth() { return (history.state && history.state.cardDepth) || 0; }
-
   function openCard(card, push) {
     if (!modal || typeof modal.showModal !== "function") { location.href = jsonURL(card.id); return; }
     modalBody.textContent = "";
@@ -784,10 +546,8 @@
   function cardFromURL() {
     try { return new URLSearchParams(location.search).get("card") || ""; } catch (e) { return ""; }
   }
-
   function findCard(id) {
-    var hit = cards && cards.filter(function (e) { return e.card.id === id; })[0];
-    return hit ? hit.card : null;
+    return engine && engine.cardsById.get(id) ? engine.cardsById.get(id) : null;
   }
 
   if (modal) {
@@ -824,7 +584,6 @@
       if (card) openCard(card, false);
       else if (modal.open) modal.close();
     });
-
     var deep = cardFromURL();
     if (deep) {
       loadCards().then(function () {
@@ -839,9 +598,7 @@
     }
   }
 
-
   /* ---------- Copy buttons ---------- */
-
   $all("[data-copy]").forEach(function (box) {
     var btn = $(".copy", box);
     if (!btn) return;
