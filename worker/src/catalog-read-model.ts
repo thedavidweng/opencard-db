@@ -4,7 +4,7 @@ import {
   type CardFilters, type CompactSearchDocs, type ExactIndexes, type Page,
 } from "./query-planner.ts";
 import type { Card, Meta } from "./types.ts";
-export interface CatalogStore { getJson<T>(key: string): Promise<T | null> }
+export interface CatalogStore { getJson<T>(key: string): Promise<T | null>; getText?(key: string): Promise<string | null> }
 type ShardMeta = { name: string; count: number; bytes: number; sha256: string };
 type Manifest = { version: number; schema_version: string; card_count: number; ids: string[]; shard_size: number; shards: ShardMeta[]; checksums: Record<string, string> };
 type ShardState = { promise: Promise<Card[] | null> | null; shard: Card[] | null };
@@ -55,19 +55,31 @@ async function readJson<T>(store: CatalogStore, key: string): Promise<T | null> 
   }
 }
 
-async function sha256(text: string): Promise<string> {
-  const digest = await crypto.subtle.digest("SHA-256", encoder.encode(text));
+async function sha256(bytes: Uint8Array<ArrayBuffer>): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-async function readChecked<T>(
-  store: CatalogStore,
-  key: string,
-  expected: string | undefined): Promise<T | null> {
+async function verified(bytes: Uint8Array<ArrayBuffer>, expected: string, expectedBytes?: number): Promise<boolean> {
+  return (expectedBytes === undefined || bytes.length === expectedBytes) && (await sha256(bytes)) === expected;
+}
+
+async function readChecked<T>(store: CatalogStore, key: string, expected: string | undefined, expectedBytes?: number): Promise<T | null> {
+  if (!expected) return null;
+  if (store.getText) {
+    let text: string | null;
+    try { text = await store.getText(key); } catch { return null; }
+    if (text === null || !(await verified(encoder.encode(text), expected, expectedBytes))) return null;
+    try {
+      return JSON.parse(text) as T;
+    } catch {
+      return null;
+    }
+  }
   const value = await readJson<T>(store, key);
-  if (value === null || !expected) return null;
-  const canonical = JSON.stringify(value);
-  return (await sha256(canonical)) === expected ? value : null;
+  if (value === null) return null;
+  const bytes = encoder.encode(JSON.stringify(value));
+  return (await verified(bytes, expected, expectedBytes)) ? value : null;
 }
 
 function validManifest(value: unknown): value is Manifest {
@@ -115,10 +127,8 @@ async function loadShard(store: CatalogStore, base: ShardedBase, index: number):
   if (state.shard) return state.shard;
   return memoize(state.promise, (p) => void (state.promise = p), async () => {
     const meta = base.manifest.shards[index];
-    const shard = await readChecked<Card[]>(store, `catalog/v1/shard/${meta.name}`, meta.sha256);
+    const shard = await readChecked<Card[]>(store, `catalog/v1/shard/${meta.name}`, meta.sha256, meta.bytes);
     if (!Array.isArray(shard) || shard.length !== meta.count) return null;
-    const canonical = JSON.stringify(shard);
-    if (encoder.encode(canonical).length !== meta.bytes) return null;
     const start = index * base.manifest.shard_size;
     for (let offset = 0; offset < shard.length; offset++) {
       if (shard[offset]?.id !== base.manifest.ids[start + offset]) return null;

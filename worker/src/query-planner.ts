@@ -89,40 +89,59 @@ function exactFilterSets(filters: CardFilters, indexes: ExactIndexes): number[][
   return sets;
 }
 
-const positionSets = new WeakMap<number[], Set<number>>();
-
-function membershipSet(positions: number[]): Set<number> {
-  let set = positionSets.get(positions);
-  if (!set) {
-    set = new Set(positions);
-    positionSets.set(positions, set);
+function lowerBoundFrom(values: number[], target: number, start: number): number {
+  let low = start, high = values.length, span = 1;
+  if (low >= high || values[low] >= target) return low;
+  while (low + span < high && values[low + span] < target) {
+    low += span;
+    span *= 2;
   }
-  return set;
+  high = Math.min(high, low + span);
+  for (low++; low < high;) {
+    const middle = (low + high) >>> 1;
+    if (values[middle] < target) low = middle + 1;
+    else high = middle;
+  }
+  return low;
+}
+
+function intersectSorted(left: number[], right: number[]): number[] {
+  const needles = left.length <= right.length ? left : right;
+  const haystack = left.length <= right.length ? right : left;
+  const out: number[] = [];
+  for (let offset = 0, previous = Number.NaN, index = 0; index < needles.length; index++) {
+    const value = needles[index];
+    if (value === previous) continue;
+    previous = value;
+    offset = lowerBoundFrom(haystack, value, offset);
+    if (offset >= haystack.length) break;
+    if (haystack[offset] !== value) continue;
+    out.push(value);
+    offset++;
+  }
+  return out;
 }
 
 export function intersectPositions(sets: number[][]): number[] {
   if (sets.length === 0) return [];
-  const ordered = [...sets].sort((a, b) => a.length - b.length);
-  const rest = ordered.slice(1).map(membershipSet);
-  const out: number[] = [];
-  for (const position of ordered[0]) {
-    if (rest.every((set) => set.has(position))) out.push(position);
+  let shortest = 0;
+  for (let index = 1; index < sets.length; index++) {
+    if (sets[index].length < sets[shortest].length) shortest = index;
   }
-  return out.sort((a, b) => a - b);
+  let out = sets[shortest];
+  for (let index = 0; index < sets.length && out.length > 0; index++) {
+    if (index !== shortest) out = intersectSorted(out, sets[index]);
+  }
+  return out;
 }
 
-function candidatePositions(
-  filters: CardFilters,
-  indexes: ExactIndexes): number[] | null {
+function candidatePositions(filters: CardFilters, indexes: ExactIndexes): number[] | null {
   const sets = exactFilterSets(filters, indexes);
   if (sets.length === 0) return null;
   return intersectPositions(sets);
 }
 
-function paginate(
-  candidates: number[] | null,
-  totalCount: number,
-  page: Page): Selection {
+function paginate(candidates: number[] | null, totalCount: number, page: Page): Selection {
   const total = candidates?.length ?? totalCount;
   const start = Math.trunc(page.offset);
   const end = Math.min(total, Math.trunc(page.offset + page.limit));
@@ -133,10 +152,7 @@ function paginate(
   return { positions, total };
 }
 
-export function exactCandidatePositions(
-  filters: CardFilters,
-  indexes: ExactIndexes,
-): number[] | null {
+export function exactCandidatePositions(filters: CardFilters, indexes: ExactIndexes): number[] | null {
   return candidatePositions(filters, indexes);
 }
 
@@ -153,11 +169,7 @@ export function exactIssuerCandidates(search: CompactSearchDocs, issuer: string)
   return positions.filter((position) => ` ${search.docs[position]} `.includes(phrase));
 }
 
-export function planList(
-  totalCount: number,
-  filters: CardFilters,
-  indexes: ExactIndexes,
-  page: Page): Selection {
+export function planList(totalCount: number, filters: CardFilters, indexes: ExactIndexes, page: Page): Selection {
   return paginate(candidatePositions(filters, indexes), totalCount, page);
 }
 
@@ -175,6 +187,7 @@ function lowerBound(words: string[], target: string): number {
 function asciiPrefixPositions(search: CompactSearchDocs, token: string): number[] {
   const first = lowerBound(search.words, token);
   const end = lowerBound(search.words, `${token}\uffff`);
+  if (end === first) return [];
   if (end - first === 1) return search.postings[first] ?? [];
   const matches = new Set<number>();
   for (let wordIndex = first; wordIndex < end; wordIndex++) {
@@ -201,13 +214,7 @@ function searchCandidates(q: string, search: CompactSearchDocs): number[] | null
   return intersectPositions(sets);
 }
 
-export function planSearch(
-  totalCount: number,
-  q: string,
-  filters: CardFilters,
-  indexes: ExactIndexes,
-  search: CompactSearchDocs,
-  page: Page): Selection {
+export function planSearch(totalCount: number, q: string, filters: CardFilters, indexes: ExactIndexes, search: CompactSearchDocs, page: Page): Selection {
   const textMatches = searchCandidates(q, search);
   const exactMatches = candidatePositions(filters, indexes);
   let combined: number[] | null;
@@ -217,9 +224,7 @@ export function planSearch(
   return paginate(combined, totalCount, page);
 }
 
-export function positionsFromIds(
-  values: unknown,
-  positions: Map<string, number>): Record<string, number[]> | null {
+export function positionsFromIds(values: unknown, positions: Map<string, number>): Record<string, number[]> | null {
   if (!values || typeof values !== "object" || Array.isArray(values)) return null;
   const out: Record<string, number[]> = {};
   for (const [key, ids] of Object.entries(values as Record<string, unknown>)) {

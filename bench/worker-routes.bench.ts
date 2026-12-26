@@ -181,14 +181,19 @@ function percentile(values: number[], p: number): number {
 }
 
 function makeDeps(kv: Map<string, string>, bytes: { value: number }): RouterDeps {
+  const getText = async (key: string): Promise<string | null> => {
+    const raw = kv.get(key);
+    if (raw === undefined) return null;
+    bytes.value += raw.length;
+    return raw;
+  };
   return {
     cacheKey: {},
     store: {
+      getText,
       async getJson<T>(key: string): Promise<T | null> {
-        const raw = kv.get(key);
-        if (!raw) return null;
-        bytes.value += raw.length;
-        return JSON.parse(raw) as T;
+        const raw = await getText(key);
+        return raw === null ? null : JSON.parse(raw) as T;
       },
     },
     config: {

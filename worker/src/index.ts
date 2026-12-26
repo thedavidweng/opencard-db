@@ -8,7 +8,6 @@ import {
   errorBody,
   handleRequest,
   json,
-  withCors,
   type CatalogStore,
 } from "./router.ts";
 // Env comes from .cloudflare/types/index.d.ts, generated from cloudflare.config.ts by
@@ -26,6 +25,9 @@ function intEnv(value: string | undefined, fallback: number): number {
 
 function kvStore(kv: KVNamespace): CatalogStore {
   return {
+    async getText(key: string): Promise<string | null> {
+      return kv.get(key, { type: "text", cacheTtl: 60 });
+    },
     async getJson<T>(key: string): Promise<T | null> {
       const raw = await kv.get(key, { type: "text", cacheTtl: 60 });
       if (!raw) return null;
@@ -66,11 +68,9 @@ export default {
       });
     } catch (err) {
       console.error(err);
-      return withCors(
-        json(errorBody("internal_error", "Internal server error"), 500, {
-          "Cache-Control": "no-store",
-        }),
-      );
+      return json(errorBody("internal_error", "Internal server error"), 500, {
+        "Cache-Control": "no-store",
+      });
     }
   },
 };

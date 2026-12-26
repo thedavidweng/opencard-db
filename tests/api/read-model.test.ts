@@ -69,13 +69,17 @@ async function buildFixture(): Promise<Fixture> {
 }
 
 function depsFor(kv: Kv, reads: string[] = [], extra: Partial<RouterDeps> = {}): RouterDeps {
+  const getText = async (key: string): Promise<string | null> => {
+    reads.push(key);
+    return kv.get(key) ?? null;
+  };
   return {
     cacheKey: {},
     store: {
+      getText,
       async getJson<T>(key: string): Promise<T | null> {
-        reads.push(key);
-        const raw = kv.get(key);
-        return raw ? (JSON.parse(raw) as T) : null;
+        const raw = await getText(key);
+        return raw === null ? null : JSON.parse(raw) as T;
       },
     },
     config: {
@@ -224,6 +228,31 @@ describe("catalog read model", () => {
       const expected = await bodyFor(depsFor(fixture.legacy), path);
       assert.equal(actual, expected, name);
     }
+  });
+
+  it("keeps getJson-only catalog stores backward compatible", async () => {
+    const deps = depsFor(fixture.sharded);
+    deps.store = {
+      async getJson<T>(key: string): Promise<T | null> {
+        const raw = fixture.sharded.get(key);
+        return raw ? (JSON.parse(raw) as T) : null;
+      },
+    };
+    const path = `/v1/search?q=${encodeURIComponent("rogers wemc")}&status=active&limit=20`;
+    const actual = await bodyFor(deps, path);
+    const expected = await bodyFor(depsFor(fixture.legacy), path);
+    assert.equal(actual, expected);
+  });
+
+  it("adds CORS to cached responses that lack it", async () => {
+    const cache = new MemoryCache();
+    const url = "https://example.test/v1/meta";
+    cache.values.set(url, new Response("cached", { status: 200, headers: { ETag: "cached" } }));
+    const res = await handleRequest(new Request(url, {
+      headers: { "User-Agent": "OpenCardTest/1.0" },
+    }), depsFor(fixture.sharded, [], { responseCache: cache }));
+    assert.equal(res.headers.get("Access-Control-Allow-Origin"), "*");
+    assert.equal(res.headers.get("Access-Control-Expose-Headers"), "ETag");
   });
 
   it("does not serve cached responses before the client-id gate", async () => {
