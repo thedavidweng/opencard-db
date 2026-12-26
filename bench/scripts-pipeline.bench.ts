@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // End-to-end benchmark for the data pipeline's two entry points: export building
-// and validation. Writes no persistent repository changes: exports/ is snapshotted
-// in memory and restored after the buildExports samples finish.
+// and validation. Export builds run in a temporary workspace so interrupting the
+// benchmark cannot damage the checkout's committed exports/ directory.
 import { spawn } from "node:child_process";
-import { readdir, readFile, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { readFileSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
-import { buildExports } from "../scripts/build-exports.ts";
+import { pathToFileURL } from "node:url";
 import { repoRoot } from "../scripts/lib.ts";
 
 type Stats = {
@@ -42,34 +43,36 @@ function stats(samplesMs: number[]): Stats {
   };
 }
 
-async function snapshotDirectory(dir: string): Promise<Map<string, Buffer>> {
-  const snapshot = new Map<string, Buffer>();
-  for (const name of await readdir(dir)) {
-    const file = path.join(dir, name);
-    snapshot.set(name, await readFile(file));
-  }
-  return snapshot;
-}
-
-async function restoreDirectory(
-  dir: string,
-  snapshot: Map<string, Buffer>,
-): Promise<void> {
-  await Promise.all(
-    [...snapshot.entries()].map(([name, contents]) =>
-      writeFile(path.join(dir, name), contents),
+async function createBuildWorkspace(): Promise<string> {
+  const root = repoRoot();
+  const workspace = await mkdtemp(path.join(os.tmpdir(), "opencard-bench-"));
+  await mkdir(path.join(workspace, "worker"), { recursive: true });
+  await Promise.all([
+    ...["scripts", "data", "exports"].map((name) =>
+      cp(path.join(root, name), path.join(workspace, name), {
+        recursive: true,
+      }),
     ),
-  );
+    cp(path.join(root, "worker", "src"), path.join(workspace, "worker", "src"), {
+      recursive: true,
+    }),
+  ]);
+  return workspace;
 }
 
 async function measureBuildExports(
   iterations: number,
   warmupIterations: number,
 ): Promise<Stats> {
-  const outDir = path.join(repoRoot(), "exports");
-  const snapshot = await snapshotDirectory(outDir);
+  const workspace = await createBuildWorkspace();
   const samplesMs: number[] = [];
   try {
+    const moduleUrl = pathToFileURL(
+      path.join(workspace, "scripts", "build-exports.ts"),
+    ).href;
+    const { buildExports } = (await import(
+      moduleUrl
+    )) as typeof import("../scripts/build-exports.ts");
     for (let i = 0; i < iterations + warmupIterations; i++) {
       const start = performance.now();
       await buildExports();
@@ -77,7 +80,7 @@ async function measureBuildExports(
       if (i >= warmupIterations) samplesMs.push(elapsed);
     }
   } finally {
-    await restoreDirectory(outDir, snapshot);
+    await rm(workspace, { recursive: true, force: true });
   }
   return stats(samplesMs);
 }
