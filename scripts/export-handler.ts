@@ -75,6 +75,7 @@ export async function handleTestRequest(
   return handleRequest(request, {
     cacheKey: env.kv,
     store: {
+      getText: async (key: string): Promise<string | null> => env.kv.get(key) ?? null,
       getJson: async <T,>(key: string): Promise<T | null> => {
         const raw = env.kv.get(key);
         return raw ? (JSON.parse(raw) as T) : null;

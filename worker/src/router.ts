@@ -54,6 +54,7 @@ export function json(body: unknown, status = 200, extraHeaders: Record<string, s
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
+      "Access-Control-Allow-Origin": "*",
       ...extraHeaders,
     },
   });
@@ -91,6 +92,7 @@ function defaultCardAssetResponse(): Response {
     status: 200,
     headers: {
       "Content-Type": DEFAULT_CARD_CONTENT_TYPE,
+      "Access-Control-Allow-Origin": "*",
       "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
     },
   });
@@ -100,9 +102,14 @@ export function clearCatalogCache(): void {
   clearReadModelCache();
 }
 
+function ensureCors(response: Response): Response {
+  const headers = response.headers;
+  return headers.has("Access-Control-Allow-Origin") && (!headers.has("ETag") || headers.has("Access-Control-Expose-Headers")) ? response : withCors(response);
+}
+
 export async function handleRequest(request: Request, deps: RouterDeps): Promise<Response> {
   if (request.method === "OPTIONS") return preflightResponse();
-  return withCors(await routeRequest(request, deps));
+  return ensureCors(await routeRequest(request, deps));
 }
 
 async function routeRequest(request: Request, deps: RouterDeps): Promise<Response> {
@@ -213,9 +220,10 @@ async function buildCatalogResponse(deps: RouterDeps, url: URL, path: string, ra
   }
 
   if (path === "/v1/cards") {
-    const result = await readCardPage(store, cacheKey, ttl, parseFilters(url), parsePagination(url));
+    const page = parsePagination(url);
+    const result = await readCardPage(store, cacheKey, ttl, parseFilters(url), page);
     if (!result.loaded) return notLoaded("Catalog");
-    const { limit, offset } = parsePagination(url);
+    const { limit, offset } = page;
     return json(
       {
         total: result.total,
@@ -239,15 +247,16 @@ async function buildCatalogResponse(deps: RouterDeps, url: URL, path: string, ra
 
   if (path === "/v1/search") {
     const q = url.searchParams.get("q")?.trim() ?? "";
+    const page = parsePagination(url);
     const result = await readSearchPage(
       store,
       cacheKey,
       ttl,
       q,
       parseFilters(url),
-      parsePagination(url));
+      page);
     if (!result.loaded) return notLoaded("Catalog");
-    const { limit, offset } = parsePagination(url);
+    const { limit, offset } = page;
     return json(
       {
         total: result.total,
