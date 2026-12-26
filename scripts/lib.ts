@@ -19,6 +19,26 @@ export function repoRoot(): string {
   return rootDir;
 }
 
+export function repoRelative(file: string): string {
+  return path.relative(rootDir, file).split(path.sep).join("/");
+}
+
+export type Issuer = {
+  id: string;
+  name: string;
+  aliases?: string[];
+  domains?: string[];
+  [key: string]: unknown;
+};
+
+export async function loadIssuers(): Promise<Issuer[]> {
+  const raw = await readFile(
+    path.join(rootDir, "data", "issuers.json"),
+    "utf8",
+  );
+  return (JSON.parse(raw) as { issuers: Issuer[] }).issuers;
+}
+
 export async function loadSchema(): Promise<object> {
   const raw = await readFile(path.join(rootDir, "schema.json"), "utf8");
   return JSON.parse(raw) as object;
