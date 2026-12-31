@@ -34,7 +34,7 @@ jobs:
   # edge case or non-raster somehow. Avoids wasting minutes on bun install --frozen-lockfile.
   gate:
     timeout-minutes: 60
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     outputs:
       needs_optimize: ${{ steps.check.outputs.needs_optimize }}
     steps:
