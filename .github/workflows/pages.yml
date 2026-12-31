@@ -21,8 +21,8 @@ jobs:
       contents: read
       pages: write
       id-token: write
-    timeout-minutes: 60
-    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    runs-on: ubuntu-slim
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
