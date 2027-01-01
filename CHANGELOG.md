@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.2](https://github.com/thedavidweng/opencard-db/compare/v0.5.1...v0.5.2) (2027-01-01)
+
+
+### Bug Fixes
+
+* **site:** drop accent focus bar and keep copy buttons steady ([#723](https://github.com/thedavidweng/opencard-db/issues/723)) ([39ea22d](https://github.com/thedavidweng/opencard-db/commit/39ea22d4908dea1a6726167647cf20faa2823aff))
+
 ## [0.5.1](https://github.com/thedavidweng/opencard-db/compare/v0.5.0...v0.5.1) (2026-12-26)
 
 
